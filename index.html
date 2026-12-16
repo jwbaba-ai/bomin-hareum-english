@@ -1,0 +1,3567 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF4E0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1512" media="(prefers-color-scheme: dark)">
+<title>보민·하름 영어 놀이터</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #FFF4E0;
+  --bg-dots: #F0DAB4;
+  --surface: #FFFCF5;
+  --surface-2: #FFF0D6;
+  --surface-3: #FFE6BF;
+  --ink: #3A2A22;
+  --ink-2: #7B6352;
+  --ink-3: #A38D7C;
+  --line: #EAD5B4;
+  --line-strong: #D6B688;
+  --shadow: #D9B98B;
+  --harum: #F59E0B;
+  --harum-deep: #B45309;
+  --harum-soft: #FFE7B3;
+  --harum-tint: #FFF4DC;
+  --bomin: #3B82F6;
+  --bomin-deep: #1D4ED8;
+  --bomin-soft: #DCEBFF;
+  --bomin-tint: #EEF6FF;
+  --coop: #8B5CF6;
+  --coop-deep: #5B21B6;
+  --coop-soft: #E8E0FF;
+  --coop-tint: #F4F0FF;
+  --stamp-pink: #E11D5C;
+  --review-deep: #BE134A;
+  --review-soft: #FFE3EC;
+  --review-tint: #FFF0F5;
+  --correct: #15803D;
+  --correct-bg: #E3FBEA;
+  --correct-line: #4ADE80;
+  --wrong: #BE123C;
+  --wrong-bg: #FFE4E8;
+  --wrong-line: #FB7185;
+  --stage-bg: #FFF9EC;
+  --stage-line: #EAD5B4;
+  --stage-ink: #3A2A22;
+  --on-btn: #FFFCF5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1C1512;
+    --bg-dots: #2C231D;
+    --surface: #2A211C;
+    --surface-2: #342921;
+    --surface-3: #413226;
+    --ink: #FFF1DC;
+    --ink-2: #CDB6A1;
+    --ink-3: #9B8572;
+    --line: #4A392E;
+    --line-strong: #6B5341;
+    --shadow: #110C09;
+    --harum: #FFB020;
+    --harum-deep: #FFCE7A;
+    --harum-soft: #47331A;
+    --harum-tint: #33271A;
+    --bomin: #6BA6FF;
+    --bomin-deep: #A8CBFF;
+    --bomin-soft: #1F3350;
+    --bomin-tint: #1A283C;
+    --coop: #A78BFA;
+    --coop-deep: #C9B8FF;
+    --coop-soft: #33295A;
+    --coop-tint: #241E3E;
+    --stamp-pink: #FF7AA0;
+    --review-deep: #FF9DBB;
+    --review-soft: #47242F;
+    --review-tint: #351C24;
+    --correct: #7BE8A8;
+    --correct-bg: #173A25;
+    --correct-line: #34D27B;
+    --wrong: #FDA4AF;
+    --wrong-bg: #451F2A;
+    --wrong-line: #FB7185;
+    --stage-bg: #F3E6CE;
+    --stage-line: #C9B48F;
+    --stage-ink: #3A2A22;
+    --on-btn: #FFF1DC;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 130px;
+}
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dots) 1.3px, transparent 1.6px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+a { color: inherit; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, h4, p { margin: 0; }
+.mono { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+.svg-ico { width: 1em; height: 1em; display: inline-block; vertical-align: middle; flex: 0 0 auto; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 3px solid var(--line);
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 8px 14px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.brand-badge {
+  flex: 0 0 auto;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  background: #FFE7B3;
+  border: 2.5px solid #E0A84A;
+  border-radius: 13px;
+  transform: rotate(-4deg);
+  box-shadow: 0 3px 0 #D6B688;
+}
+.brand-badge svg { width: 29px; height: 29px; }
+.brand-copy { flex: 1 1 auto; min-width: 0; }
+.brand-copy h1 {
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1rem, 4.6vw, 1.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-copy p {
+  display: none;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sound-toggle {
+  flex: 0 0 auto;
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2.5px solid var(--line);
+}
+.sound-toggle svg { width: 20px; height: 20px; }
+.sound-toggle.off { opacity: 0.45; }
+.sound-toggle.off::after {
+  content: '';
+  position: absolute;
+  width: 26px; height: 3px;
+  background: var(--ink-2);
+  border-radius: 2px;
+  transform: rotate(-45deg);
+}
+.sound-toggle { position: relative; }
+.stamp-chip {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px 3px 4px;
+  background: var(--surface);
+  border: 2.5px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.stamp-chip-ico {
+  width: 23px; height: 23px;
+  display: grid; place-items: center;
+  background: var(--harum-soft);
+  border-radius: 50%;
+}
+.stamp-chip-ico svg { width: 16px; height: 16px; }
+.stamp-chip b { font-size: 0.8rem; color: var(--ink); }
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+  padding: 1px 0 3px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 3px;
+  padding: 7px 5px;
+  border-radius: 999px;
+  border: 2.5px solid transparent;
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+  position: relative;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.tab svg { width: 18px; height: 18px; }
+@media (max-width: 440px) {
+  .brand { gap: 7px; }
+  .stamp-chip { padding: 3px 8px 3px 4px; gap: 3px; }
+  .stamp-chip > span:not(.stamp-chip-ico) { display: none; }
+  .brand-badge { width: 36px; height: 36px; border-radius: 12px; }
+  .brand-badge svg { width: 26px; height: 26px; }
+  .sound-toggle { width: 32px; height: 32px; }
+}
+@media (max-width: 360px) {
+  .tab { font-size: 0.75rem; gap: 2px; padding: 6px 3px; }
+  .tab svg { width: 16px; height: 16px; }
+}
+.tab:active { transform: translateY(1px); }
+.tab.active { background: var(--tab-bg); color: var(--tab-fg); box-shadow: 0 3px 0 rgba(0,0,0,0.14); }
+.tab[data-tab="harum"] { --tab-bg: #B45309; --tab-fg: #FFFFFF; }
+.tab[data-tab="bomin"] { --tab-bg: #1D4ED8; --tab-fg: #FFFFFF; }
+.tab[data-tab="coop"] { --tab-bg: #6D28D9; --tab-fg: #FFFFFF; }
+.tab[data-tab="review"] { --tab-bg: #BE134A; --tab-fg: #FFFFFF; }
+.tab[data-tab="stamps"] { --tab-bg: #7A4522; --tab-fg: #FFFFFF; }
+.tab-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem; font-weight: 800;
+  min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 999px;
+  background: #E11D48; color: #FFFFFF;
+  display: inline-flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+@media (prefers-color-scheme: dark) {
+  .tab[data-tab="harum"] { --tab-bg: #FFC15E; --tab-fg: #2A1A00; }
+  .tab[data-tab="bomin"] { --tab-bg: #93BEFF; --tab-fg: #0E2340; }
+  .tab[data-tab="coop"] { --tab-bg: #C4B5FD; --tab-fg: #231A4A; }
+  .tab[data-tab="review"] { --tab-bg: #FF9DBB; --tab-fg: #3A0F1E; }
+  .tab[data-tab="stamps"] { --tab-bg: #F0C68E; --tab-fg: #2C1C0C; }
+}
+
+/* ---------- Layout ---------- */
+.main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 14px calc(48px + env(safe-area-inset-bottom));
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 50px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--on-btn);
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.2;
+  text-align: center;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--ink) 55%, var(--bg));
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 55%, var(--bg)); }
+.btn-big { width: 100%; }
+.btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 48px;
+  padding: 9px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 2.5px solid var(--line-strong);
+  color: var(--ink);
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  box-shadow: 0 4px 0 var(--shadow);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.btn-secondary:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--shadow); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2.5px solid var(--line);
+  color: var(--ink-2);
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.88rem;
+  box-shadow: 0 3px 0 var(--shadow);
+  white-space: nowrap;
+}
+.btn-ghost:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--shadow); }
+.btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.btn-row--one { grid-template-columns: minmax(0, 1fr); }
+.result-actions { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+/* ---------- Theme accents ---------- */
+.quiz--harum { --accent: var(--harum); --accent-deep: var(--harum-deep); --accent-soft: var(--harum-soft); --accent-tint: var(--harum-tint); }
+.quiz--bomin { --accent: var(--bomin); --accent-deep: var(--bomin-deep); --accent-soft: var(--bomin-soft); --accent-tint: var(--bomin-tint); }
+.quiz--coop { --accent: var(--coop); --accent-deep: var(--coop-deep); --accent-soft: var(--coop-soft); --accent-tint: var(--coop-tint); }
+.quiz--review { --accent: var(--stamp-pink); --accent-deep: var(--review-deep); --accent-soft: var(--review-soft); --accent-tint: var(--review-tint); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 14px;
+  padding: 16px 16px 16px;
+  border-radius: 28px;
+  border: 3px solid var(--line);
+  background: var(--hero-bg, var(--surface-2));
+  box-shadow: 0 6px 0 var(--shadow);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -36px; bottom: -42px;
+  width: 136px; height: 136px;
+  border-radius: 50%;
+  border: 15px dotted var(--hero-dot, var(--line-strong));
+  opacity: 0.45;
+  pointer-events: none;
+}
+.hero-harum { --hero-bg: var(--harum-tint); --hero-dot: var(--harum); }
+.hero-bomin { --hero-bg: var(--bomin-tint); --hero-dot: var(--bomin); }
+.hero-coop { --hero-bg: var(--coop-tint); --hero-dot: var(--coop); }
+.hero-review { --hero-bg: var(--review-tint); --hero-dot: var(--stamp-pink); }
+.hero-stamps { --hero-bg: var(--surface-2); --hero-dot: var(--harum); }
+.hero-mascot {
+  width: clamp(68px, 20vw, 88px);
+  height: clamp(68px, 20vw, 88px);
+  display: grid; place-items: center;
+  background: #FFF8E8;
+  border: 3px solid rgba(90, 60, 30, 0.12);
+  border-radius: 24px;
+  transform: rotate(-4deg);
+  box-shadow: 0 4px 0 rgba(90, 60, 30, 0.12);
+  flex: 0 0 auto;
+}
+.hero-mascot > svg { width: 74%; height: 74%; }
+.hero-mascot.duo { display: flex; gap: 2px; background: #FFF8E8; }
+.hero-mascot.duo .duo-face { width: 44%; height: 74%; display: grid; place-items: center; }
+.hero-mascot.duo .duo-face svg { width: 100%; height: 100%; }
+.hero-mascot.duo .duo-plus { font-family: Jua, sans-serif; font-size: 1rem; color: #8A6F5C; margin-top: 14px; }
+.hero-copy { min-width: 0; position: relative; z-index: 1; }
+.role-chip {
+  display: inline-block;
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.76rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft, var(--surface-2));
+  color: var(--accent-deep, var(--ink-2));
+  border: 2px solid color-mix(in srgb, var(--accent, var(--line-strong)) 45%, transparent);
+}
+.hero h2 {
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 5vw, 1.85rem);
+  line-height: 1.2;
+  margin: 5px 0 3px;
+}
+.hero p { color: var(--ink-2); font-size: 0.9rem; line-height: 1.45; }
+.hero-stats {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+.stat {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--surface);
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  padding: 7px 10px;
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 1px;
+}
+.stat b { font-size: 1.05rem; line-height: 1.15; }
+.stat-of { font-size: 0.72rem; color: var(--ink-3); font-weight: 400; }
+.stat span:last-child { font-size: 0.72rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+/* ---------- Section head / set cards ---------- */
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 8px;
+  margin: 20px 4px 10px;
+}
+.section-head h3 { font-family: Jua, 'Pretendard', sans-serif; font-weight: 400; font-size: 1.2rem; }
+.section-note { font-size: 0.78rem; color: var(--ink-3); text-align: right; }
+
+.set-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.set-card {
+  --set: var(--harum);
+  --set-soft: var(--surface-2);
+  --set-tint: var(--surface);
+  --set-deep: var(--ink);
+  position: relative;
+  display: flex; flex-direction: column; align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  text-align: left;
+  padding: 12px 12px 11px;
+  background: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 var(--shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+@supports (background: color-mix(in srgb, red 20%, white)) {
+  .set-card {
+    --set-soft: color-mix(in srgb, var(--set) 18%, var(--surface));
+    --set-tint: color-mix(in srgb, var(--set) 9%, var(--surface));
+    --set-deep: color-mix(in srgb, var(--set) 74%, var(--ink));
+  }
+}
+.set-card:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--shadow); }
+.set-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 6px; min-width: 0; }
+.day-chip {
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--set-soft);
+  color: var(--set-deep);
+  border: 2px solid var(--set);
+  white-space: nowrap;
+}
+.set-stamp-mark {
+  display: inline-flex; align-items: center; gap: 2px;
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.68rem;
+  color: var(--set-deep);
+  white-space: nowrap;
+}
+.set-stamp-mark svg { width: 14px; height: 14px; }
+.set-icon {
+  display: grid; place-items: center;
+  width: 100%; height: 72px;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  background: var(--set-tint);
+  border: 2px dashed var(--line);
+  color: var(--set-deep);
+}
+.set-icon svg { width: 52px; height: 52px; }
+.icon-text { font-family: Jua, 'Pretendard', sans-serif; font-size: 2.05rem; line-height: 1; }
+.set-title { font-family: Jua, 'Pretendard', sans-serif; font-size: 1.05rem; line-height: 1.25; color: var(--ink); }
+.set-sub { font-size: 0.77rem; line-height: 1.35; color: var(--ink-2); }
+.set-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; margin-top: 8px; }
+.score-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border: 1.5px solid var(--line);
+  white-space: nowrap;
+}
+.score-chip.new { background: var(--set-soft); color: var(--set-deep); border-color: var(--set); }
+.q-count { font-size: 0.7rem; color: var(--ink-3); margin-left: auto; }
+
+.daily-card {
+  --set: var(--harum);
+  --set-soft: var(--surface-2);
+  --set-deep: var(--ink);
+  width: 100%;
+  margin-top: 12px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  text-align: left;
+  background: var(--surface);
+  border: 3px dashed var(--line-strong);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 var(--shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+@supports (background: color-mix(in srgb, red 20%, white)) {
+  .daily-card {
+    --set-soft: color-mix(in srgb, var(--set) 18%, var(--surface));
+    --set-deep: color-mix(in srgb, var(--set) 72%, var(--ink));
+  }
+}
+.daily-card:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--shadow); }
+.daily-icon {
+  flex: 0 0 auto;
+  width: 50px; height: 50px;
+  display: grid; place-items: center;
+  background: var(--set-soft);
+  border-radius: 16px;
+  border: 2px solid var(--set);
+}
+.daily-icon svg { width: 34px; height: 34px; }
+.daily-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.daily-title { font-family: Jua, 'Pretendard', sans-serif; font-size: 1.05rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.daily-date { font-family: 'Pretendard', sans-serif; font-size: 0.72rem; color: var(--ink-3); }
+.daily-sub { font-size: 0.78rem; color: var(--ink-2); line-height: 1.35; }
+.daily-go {
+  flex: 0 0 auto;
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.88rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--set-soft);
+  color: var(--set-deep);
+  border: 2px solid var(--set);
+  white-space: nowrap;
+}
+
+/* ---------- Coop view ---------- */
+.mission-card {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px;
+  background: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 6px 0 var(--shadow);
+}
+.mission-art {
+  position: relative;
+  min-height: 168px;
+  border-radius: 20px;
+  border: 3px solid var(--coop-soft);
+  background: var(--coop-tint);
+  overflow: hidden;
+  display: grid; place-items: center;
+}
+.mission-art::after {
+  content: '';
+  position: absolute;
+  left: 10%; right: 10%; bottom: 30px;
+  border-top: 4px dashed color-mix(in srgb, var(--coop) 45%, transparent);
+  opacity: 0.8;
+}
+.mission-sky { position: relative; width: 100%; height: 160px; display: grid; place-items: center; }
+.mission-rocket { width: 96px; height: 96px; transform: rotate(-32deg) translate(6px, -4px); filter: drop-shadow(0 6px 0 rgba(60, 40, 20, 0.12)); position: relative; z-index: 2; }
+.mission-spark { position: absolute; }
+.mission-spark svg { width: 100%; height: 100%; display: block; }
+.mission-spark.s1 { width: 22px; height: 22px; left: 16%; top: 20%; opacity: 0.85; }
+.mission-spark.s2 { width: 15px; height: 15px; right: 18%; top: 16%; opacity: 0.7; }
+.mission-spark.s3 { width: 18px; height: 18px; right: 12%; bottom: 22%; opacity: 0.75; }
+.mission-spark.s4 { width: 12px; height: 12px; left: 22%; bottom: 18%; opacity: 0.6; }
+.mission-body { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.mission-body h3 { font-family: Jua, 'Pretendard', sans-serif; font-weight: 400; font-size: 1.2rem; }
+.mission-steps { display: flex; flex-direction: column; gap: 8px; }
+.mission-steps li {
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: 0.9rem; line-height: 1.45; color: var(--ink);
+  background: var(--surface-2);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 9px 11px;
+}
+.step-num {
+  flex: 0 0 auto;
+  width: 23px; height: 23px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--coop);
+  color: #FFFFFF;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem; font-weight: 800;
+  margin-top: 1px;
+}
+.turn-inline {
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-weight: 400;
+  padding: 1px 8px;
+  border-radius: 999px;
+  margin-right: 3px;
+  display: inline-block;
+  border: 2px solid transparent;
+}
+.turn-inline.harum { background: var(--harum-soft); color: var(--harum-deep); border-color: var(--harum); }
+.turn-inline.bomin { background: var(--bomin-soft); color: var(--bomin-deep); border-color: var(--bomin); }
+
+/* ---------- Wrong review view ---------- */
+.wrong-block {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 5px 0 var(--shadow);
+  min-width: 0;
+}
+.wrong-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px;
+}
+.wrong-owner {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 1.08rem;
+  min-width: 0;
+}
+.owner-avatar {
+  flex: 0 0 auto;
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+}
+.owner-avatar svg { width: 24px; height: 24px; }
+.wrong-count {
+  font-size: 0.78rem; font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  white-space: nowrap;
+}
+.wrong-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.wrong-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 10px;
+  background: var(--surface-2);
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  min-width: 0;
+}
+.wrong-icon {
+  flex: 0 0 auto;
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  background: var(--stage-bg);
+  border: 2px solid var(--stage-line);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.wrong-icon svg { width: 30px; height: 30px; }
+.wrong-icon .wrong-times {
+  position: absolute; right: 2px; bottom: 1px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.56rem; font-weight: 800; color: #3A2A22;
+  background: #FFFDF5; border-radius: 4px; padding: 0 2px;
+}
+.wrong-letter { font-family: Jua, sans-serif; font-size: 1.4rem; color: #3A2A22; line-height: 1; }
+.wrong-body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.wrong-prompt { font-size: 0.86rem; line-height: 1.4; color: var(--ink); }
+.wrong-answer { font-size: 0.78rem; color: var(--ink-2); }
+.wrong-answer b { font-family: Jua, 'Pretendard', sans-serif; font-weight: 400; color: var(--accent-deep); }
+.wrong-empty {
+  font-size: 0.88rem; color: var(--ink-2);
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+}
+.empty-card {
+  margin-top: 16px;
+  padding: 20px 16px;
+  text-align: center;
+  background: var(--surface);
+  border: 3px dashed var(--line-strong);
+  border-radius: 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.empty-card .empty-art { width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; gap: 0; }
+.empty-card .empty-art svg { width: 76px; height: 76px; }
+.empty-card p { font-size: 0.9rem; color: var(--ink-2); }
+.empty-card .btn-row { width: 100%; margin-top: 4px; }
+
+/* ---------- Stamp board ---------- */
+.stamp-books { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.book {
+  min-width: 0;
+  padding: 14px;
+  background: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 5px 0 var(--shadow);
+}
+.book-head { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; min-width: 0; }
+.book-avatar {
+  flex: 0 0 auto;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  background: var(--accent-soft);
+  border: 2.5px solid var(--accent);
+  border-radius: 13px;
+}
+.book-avatar svg { width: 29px; height: 29px; }
+.book-title { min-width: 0; flex: 1 1 auto; }
+.book-title h3 { font-family: Jua, 'Pretendard', sans-serif; font-weight: 400; font-size: 1.08rem; line-height: 1.25; }
+.book-title p { font-size: 0.76rem; color: var(--ink-2); line-height: 1.35; }
+.book-count {
+  flex: 0 0 auto;
+  font-size: 0.85rem; font-weight: 800;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.book--6 { --stamp-size: 82px; --slot-cols: 3; }
+.book--4 { --stamp-size: 100px; --slot-cols: 2; }
+.book--coop { --stamp-size: 98px; --slot-cols: 1; }
+.slots {
+  display: grid;
+  grid-template-columns: repeat(var(--slot-cols, 3), minmax(0, 1fr));
+  gap: 12px 6px;
+}
+.stamp-slot { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; text-align: center; }
+.slot-title { font-family: Jua, 'Pretendard', sans-serif; font-size: 0.78rem; line-height: 1.25; color: var(--ink); }
+.slot-sub { font-size: 0.68rem; color: var(--ink-3); line-height: 1.2; }
+
+.stamp {
+  --sc: var(--stamp-pink);
+  --size: var(--stamp-size, 92px);
+  width: var(--size); height: var(--size);
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 3.5px solid var(--sc);
+  color: var(--sc);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0;
+  text-align: center;
+  position: relative;
+  transform: rotate(-8deg);
+  background: var(--surface);
+  background: color-mix(in srgb, var(--sc) 10%, var(--surface));
+  box-shadow: 0 0 0 2px var(--surface);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4.5px color-mix(in srgb, var(--sc) 38%, transparent);
+  padding: 4px;
+  overflow: hidden;
+}
+.stamp::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 2px dashed currentColor;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.stamp-day { font-family: 'JetBrains Mono', monospace; font-size: 0.52rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.1; opacity: 0.85; }
+.stamp-name { font-family: Jua, 'Pretendard', sans-serif; font-size: 0.8rem; line-height: 1.15; padding: 0 2px; }
+.stamp-star { font-size: 0.62rem; line-height: 1; margin-top: 1px; }
+.stamp.is-locked {
+  --sc: var(--line-strong);
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+  opacity: 0.75;
+  transform: rotate(-3deg);
+}
+.stamp.is-locked::before { display: none; }
+.stamp-q { font-family: Jua, 'Pretendard', sans-serif; font-size: 1.4rem; line-height: 1; opacity: 0.6; }
+.stamp.big { --size: 132px; --sc: var(--stamp-pink); }
+.stamp.big .stamp-day { font-size: 0.68rem; }
+.stamp.big .stamp-name { font-size: 1.06rem; }
+.stamp.big .stamp-star { font-size: 0.86rem; }
+.stamp.big.is-new { animation: stampIn 0.62s cubic-bezier(0.18, 1.5, 0.4, 1) both; }
+.stamp-land {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  margin: 16px 0 4px;
+}
+.stamp-msg { font-size: 0.86rem; color: var(--ink-2); }
+
+.coop-stamp-body {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  justify-content: center;
+}
+.coop-stamp-info { display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; min-width: 0; }
+.coop-best { font-size: 0.9rem; color: var(--ink-2); }
+.coop-best b { font-family: 'JetBrains Mono', monospace; color: var(--ink); }
+
+/* ---------- Quiz ---------- */
+.quiz { max-width: 720px; margin: 0 auto; }
+.quiz-head { display: flex; align-items: center; gap: 10px; margin: 2px 2px 10px; }
+.quiz-meta { margin-left: auto; min-width: 0; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+.quiz-set {
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 1rem; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: min(50vw, 380px);
+}
+.quiz-count { font-size: 0.8rem; font-weight: 700; color: var(--ink-2); }
+.dots { display: flex; gap: 5px; margin: 0 2px 14px; }
+.seg {
+  flex: 1 1 0; min-width: 4px; height: 9px;
+  border-radius: 999px;
+  background: var(--line);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.seg.ok { background: var(--correct-line); }
+.seg.bad { background: var(--wrong-line); }
+.seg.now { background: var(--accent); transform: scaleY(1.35); }
+
+.gauge {
+  margin: 0 2px 12px;
+  padding: 8px 12px 8px;
+  background: var(--coop-tint);
+  border: 3px solid var(--coop-soft);
+  border-radius: 20px;
+}
+.gauge-sky { position: relative; height: 38px; }
+.gauge-rocket {
+  position: absolute; bottom: -4px;
+  width: 34px; height: 34px;
+  transform: translateX(-50%) rotate(42deg);
+  transition: left 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+  filter: drop-shadow(0 3px 0 rgba(60, 40, 20, 0.12));
+}
+.gauge-rocket svg { width: 100%; height: 100%; display: block; }
+.gauge-track {
+  display: flex; align-items: center; justify-content: space-between; gap: 2px;
+  padding-top: 6px;
+  border-top: 3px dashed color-mix(in srgb, var(--coop) 45%, transparent);
+}
+.gstar { width: clamp(18px, 5.4vw, 27px); height: clamp(18px, 5.4vw, 27px); flex: 0 0 auto; opacity: 0.28; filter: grayscale(0.85); transition: opacity 0.25s ease, filter 0.25s ease; }
+.gstar.on { opacity: 1; filter: none; }
+.gauge-label { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; font-size: 0.78rem; color: var(--ink-2); }
+.gauge-label b { font-size: 0.86rem; color: var(--ink); }
+
+.turn-banner {
+  display: flex; align-items: center; gap: 9px;
+  margin: 0 2px 12px;
+  padding: 8px 12px;
+  border-radius: 18px;
+  border: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+.turn-banner.turn-harum { --accent: var(--harum); --accent-soft: var(--harum-soft); --accent-deep: var(--harum-deep); }
+.turn-banner.turn-bomin { --accent: var(--bomin); --accent-soft: var(--bomin-soft); --accent-deep: var(--bomin-deep); }
+.turn-avatar {
+  flex: 0 0 auto;
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  background: var(--surface-close, #FFF8E8);
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+.turn-avatar svg { width: 27px; height: 27px; }
+.turn-copy { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.turn-copy b { font-family: Jua, 'Pretendard', sans-serif; font-weight: 400; font-size: 1.05rem; color: var(--accent-deep); }
+.turn-copy span { font-size: 0.78rem; color: var(--ink-2); }
+
+.qcard {
+  background: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: 28px;
+  padding: 15px 13px 16px;
+  box-shadow: 0 6px 0 var(--shadow);
+}
+.stage {
+  background: var(--stage-bg);
+  border: 3px solid var(--stage-line);
+  border-radius: 22px;
+  padding: 14px 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  color: var(--stage-ink);
+}
+.pic { width: clamp(104px, 32vw, 142px); height: clamp(104px, 32vw, 142px); display: block; filter: drop-shadow(0 4px 0 rgba(60, 40, 20, 0.08)); }
+.pic.stage-pic { width: clamp(72px, 20vw, 94px); height: clamp(72px, 20vw, 94px); }
+.letter-card {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: #FFFDF5;
+  border: 3px solid #D6B688;
+  border-radius: 24px;
+  padding: 8px 34px 10px;
+  box-shadow: 0 4px 0 #D6B688;
+  color: #3A2A22;
+}
+.letter-big { font-family: Jua, 'Pretendard', sans-serif; font-size: clamp(4rem, 18vw, 5.7rem); line-height: 1.08; }
+.letter-big.ko-big { font-size: clamp(2.5rem, 11.5vw, 3.5rem); line-height: 1.15; padding: 4px 0; }
+.letter-tag {
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.8rem;
+  color: #7B6352;
+  background: #FFE9C2;
+  border-radius: 999px;
+  padding: 1px 11px;
+}
+.word-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.tile {
+  width: clamp(34px, 9.6vw, 46px);
+  height: clamp(42px, 11.6vw, 54px);
+  display: grid; place-items: center;
+  background: #FFFDF5;
+  border: 2.5px solid #D6B688;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #D6B688;
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: clamp(1.25rem, 4.8vw, 1.65rem);
+  color: #3A2A22;
+  line-height: 1;
+}
+.tile.blank {
+  border-style: dashed;
+  border-color: #E15B64;
+  color: #E15B64;
+  background: #FFF1F1;
+  box-shadow: 0 3px 0 #F3B6B6;
+}
+.meaning-chip {
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.88rem;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #FFFDF5;
+  border: 2px solid #D6B688;
+  color: #3A2A22;
+}
+.phrase-bubble {
+  position: relative;
+  max-width: 100%;
+  text-align: center;
+  background: #FFFDF5;
+  border: 3px solid #D6B688;
+  border-radius: 22px;
+  padding: 11px 22px 12px;
+  box-shadow: 0 4px 0 #D6B688;
+  color: #3A2A22;
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: clamp(1.5rem, 6.2vw, 2.1rem);
+  line-height: 1.3;
+}
+.phrase-bubble::after {
+  content: '';
+  position: absolute;
+  left: 28px; bottom: -11px;
+  width: 17px; height: 17px;
+  background: #FFFDF5;
+  border-right: 3px solid #D6B688;
+  border-bottom: 3px solid #D6B688;
+  transform: rotate(45deg);
+}
+.phrase-bubble.sentence { font-size: clamp(1.22rem, 4.8vw, 1.65rem); padding: 11px 16px 12px; box-shadow: 0 4px 0 #D6B688; }
+.sentence-stage { gap: 8px; }
+.sub-ko {
+  font-size: 0.88rem;
+  color: #7B6352;
+  background: #FFFDF5;
+  border: 2px solid #E4CFA9;
+  border-radius: 999px;
+  padding: 3px 12px;
+  text-align: center;
+}
+.blank {
+  display: inline-block;
+  min-width: 2.1em;
+  height: 0.95em;
+  border-bottom: 4px solid #E15B64;
+  margin: 0 0.16em;
+  vertical-align: -0.06em;
+  border-radius: 1px;
+}
+.dialogue { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 520px; }
+.dlg-row { display: flex; align-items: flex-end; gap: 7px; min-width: 0; }
+.dlg-row.me { justify-content: flex-end; }
+.dlg-avatar {
+  flex: 0 0 auto;
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: #FFE9C2;
+  border: 2px solid #D6B688;
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.86rem;
+  color: #5B3A22;
+}
+.dlg-avatar.me { background: #DCEBFF; border-color: #9CC1F5; color: #1D4ED8; }
+.dlg-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; max-width: 82%; }
+.dlg-row.me .dlg-col { align-items: flex-end; }
+.dlg-name { font-size: 0.7rem; color: #8A6F5C; padding: 0 4px; }
+.dlg-bubble {
+  background: #FFFDF5;
+  border: 2.5px solid #D6B688;
+  border-radius: 16px;
+  border-bottom-left-radius: 5px;
+  padding: 8px 12px;
+  font-family: Pretendard, sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.98rem, 3.6vw, 1.12rem);
+  line-height: 1.4;
+  color: #3A2A22;
+  text-align: left;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.dlg-row.me .dlg-bubble {
+  background: #EAF3FF;
+  border-color: #9CC1F5;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 5px;
+}
+.count-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.count-row .pic { width: 54px; height: 54px; }
+.count-row.count-1 .pic { width: 108px; height: 108px; }
+.count-row.count-3 .pic { width: 66px; height: 66px; }
+.count-row.count-5 .pic { width: 50px; height: 50px; }
+
+.prompt {
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.14rem, 4.4vw, 1.34rem);
+  line-height: 1.38;
+  text-align: center;
+  margin: 0 2px 10px;
+  color: var(--ink);
+}
+.qcard > .stage + .prompt { margin-top: 2px; }
+.say-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 0 auto 12px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  border: 2.5px solid var(--accent);
+  color: var(--accent-deep);
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+.say-btn svg { width: 20px; height: 20px; }
+.say-btn:active { transform: translateY(1px); }
+
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.choice {
+  position: relative;
+  min-height: 56px;
+  min-width: 0;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 9px 10px;
+  border-radius: 18px;
+  border: 3px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: clamp(1.02rem, 4vw, 1.22rem);
+  line-height: 1.28;
+  box-shadow: 0 4px 0 var(--shadow);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.choice:active:not([disabled]) { transform: translateY(3px); box-shadow: 0 1px 0 var(--shadow); }
+.choice[disabled] { cursor: default; }
+.choice.correct {
+  background: var(--correct-bg);
+  border-color: var(--correct-line);
+  color: var(--correct);
+  box-shadow: 0 4px 0 var(--correct-line);
+}
+.choice.wrong {
+  background: var(--wrong-bg);
+  border-color: var(--wrong-line);
+  color: var(--wrong);
+  box-shadow: 0 4px 0 var(--wrong-line);
+}
+.choice.dim { opacity: 0.45; }
+.choice.correct::after, .choice.wrong::after {
+  position: absolute;
+  top: 4px; right: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.choice.correct::after { content: '✓'; }
+.choice.wrong::after { content: '✕'; }
+.choices.letters .choice { min-height: 62px; font-size: clamp(1.5rem, 6vw, 1.95rem); }
+.choices.long { grid-template-columns: minmax(0, 1fr); }
+.choices.long .choice { font-size: clamp(0.96rem, 3.7vw, 1.08rem); min-height: 52px; font-family: Pretendard, sans-serif; font-weight: 600; }
+
+.feedback {
+  margin-top: 14px;
+  padding: 13px 13px 13px;
+  border-radius: 20px;
+  border: 3px solid var(--correct-line);
+  background: var(--correct-bg);
+  animation: popIn 0.25s ease both;
+  text-align: left;
+}
+.feedback.bad { border-color: var(--wrong-line); background: var(--wrong-bg); }
+.fb-title { font-family: Jua, 'Pretendard', sans-serif; font-weight: 400; font-size: 1.18rem; line-height: 1.25; color: var(--correct); margin-bottom: 4px; }
+.feedback.bad .fb-title { color: var(--wrong); }
+.fb-answer { font-size: 0.92rem; margin-bottom: 4px; color: var(--ink); }
+.fb-answer b { font-family: Jua, 'Pretendard', sans-serif; font-weight: 400; font-size: 1.04rem; color: var(--correct); }
+.feedback.bad .fb-answer b { color: var(--wrong); }
+.fb-explain { font-size: 0.93rem; line-height: 1.5; color: var(--ink); }
+.fb-extra { margin-top: 6px; font-size: 0.8rem; color: var(--ink-2); line-height: 1.4; }
+.fb-next { width: 100%; margin-top: 12px; }
+
+/* ---------- Results ---------- */
+.result { max-width: 720px; margin: 0 auto; }
+.result-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 15px 18px;
+  text-align: center;
+  background: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: 30px;
+  box-shadow: 0 6px 0 var(--shadow);
+}
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: -46px; right: -46px;
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  border: 16px dotted var(--accent-soft);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.result-card > * { position: relative; z-index: 1; }
+.result h2 {
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.55rem, 6vw, 2.1rem);
+  line-height: 1.2;
+  margin: 7px 0 4px;
+}
+.result-sub { color: var(--ink-2); font-size: 0.9rem; margin-bottom: 8px; }
+.result-sub b { font-family: 'JetBrains Mono', monospace; color: var(--ink); font-size: 1.02rem; }
+.big-score { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: clamp(2.5rem, 9vw, 3.4rem); line-height: 1.1; color: var(--accent-deep); }
+.big-score small { font-size: 0.42em; opacity: 0.7; font-weight: 700; }
+.score-stars { display: flex; justify-content: center; flex-wrap: wrap; gap: 3px; margin: 4px 0 8px; }
+.score-star { width: 22px; height: 22px; opacity: 0.22; filter: grayscale(1); }
+.score-star.on { opacity: 1; filter: none; }
+.praise { font-family: Jua, 'Pretendard', sans-serif; font-size: 1.05rem; line-height: 1.4; color: var(--ink); margin: 2px auto 2px; max-width: 34em; }
+.perfect-line { font-size: 0.85rem; color: var(--correct); margin-top: 10px; }
+.wrong-link {
+  display: block; width: 100%;
+  margin-top: 12px;
+  padding: 11px 12px;
+  text-align: center;
+  border-radius: 16px;
+  border: 2.5px dashed var(--wrong-line);
+  background: var(--wrong-bg);
+  color: var(--wrong);
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.wrong-link:active { transform: translateY(1px); }
+
+.duo-scores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 12px; }
+.duo-score {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 10px 6px 9px;
+  border-radius: 18px;
+  border: 2.5px solid var(--line);
+  background: var(--surface-2);
+  min-width: 0;
+}
+.duo-score.harum { border-color: var(--harum); background: var(--harum-tint); }
+.duo-score.bomin { border-color: var(--bomin); background: var(--bomin-tint); }
+.duo-score.total { border-color: var(--coop); background: var(--coop-tint); }
+.duo-avatar { width: 38px; height: 38px; display: grid; place-items: center; }
+.duo-avatar svg { width: 36px; height: 36px; }
+.duo-name { font-family: Jua, 'Pretendard', sans-serif; font-size: 0.84rem; color: var(--ink-2); }
+.duo-score b { font-size: 1.35rem; line-height: 1.15; }
+.duo-score small { font-size: 0.68rem; opacity: 0.65; }
+.badge-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px;
+  border-radius: 20px;
+  border: 3px solid var(--coop);
+  background: var(--coop-tint);
+  text-align: left;
+  margin-top: 4px;
+}
+.badge-medal { flex: 0 0 auto; width: 58px; height: 58px; display: grid; place-items: center; }
+.badge-medal svg { width: 56px; height: 56px; }
+.badge-label { font-size: 0.72rem; color: var(--ink-2); }
+.badge-name { font-family: Jua, 'Pretendard', sans-serif; font-size: 1.15rem; line-height: 1.25; color: var(--coop-deep); }
+.badge-desc { font-size: 0.82rem; color: var(--ink-2); line-height: 1.4; margin-top: 2px; }
+.praise-list { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; text-align: left; }
+.praise-list p {
+  font-size: 0.88rem; line-height: 1.4;
+  padding: 8px 11px;
+  background: var(--surface-2);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+}
+.praise-list b { font-family: Jua, 'Pretendard', sans-serif; font-weight: 400; margin-right: 4px; }
+.coop-rocket-big { width: 86px; height: 86px; margin: 0 auto; transform: rotate(18deg); }
+.coop-rocket-big svg { width: 100%; height: 100%; }
+
+.review-summary { display: flex; gap: 8px; margin: 12px 0 10px; }
+.review-summary .stat { align-items: center; text-align: center; padding: 10px 8px; }
+.review-summary .stat b { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; color: var(--accent-deep); }
+
+/* ---------- Prompt box & toast ---------- */
+.prompt-box {
+  margin-top: 16px;
+  padding: 14px 13px;
+  border-radius: 22px;
+  background: var(--surface-2);
+  border: 2.5px dashed var(--line-strong);
+  text-align: center;
+}
+.prompt-box > p { font-size: 0.84rem; color: var(--ink-2); margin-bottom: 9px; }
+.prompt-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  max-width: 100%;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2.5px solid var(--line-strong);
+  color: var(--ink);
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--shadow);
+}
+.prompt-link:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--shadow); }
+.prompt-hint { display: block; margin-top: 9px; font-size: 0.76rem; color: var(--ink-3); line-height: 1.4; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  z-index: 90;
+  max-width: min(86vw, 420px);
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-btn);
+  font-size: 0.86rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Transfer (other device) ---------- */
+.transfer-card {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 5px 0 var(--shadow);
+  --accent: var(--coop);
+  --accent-deep: var(--coop-deep);
+  --accent-soft: var(--coop-soft);
+}
+.transfer-head { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; min-width: 0; }
+.transfer-stats { display: flex; gap: 8px; margin-bottom: 12px; }
+.transfer-stats .stat { align-items: center; text-align: center; }
+.transfer-stats .stat b { font-size: 1.3rem; color: var(--coop-deep); }
+.transfer-actions { display: flex; flex-direction: column; gap: 10px; }
+.transfer-actions .btn-row { margin-top: 0; }
+.transfer-link-box {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 10px;
+  border-radius: 18px;
+  border: 2.5px dashed var(--line-strong);
+  background: var(--surface-2);
+}
+.transfer-link-label {
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.84rem; color: var(--ink-2); text-align: left;
+}
+.transfer-link-input {
+  width: 100%; min-width: 0;
+  padding: 9px 11px;
+  border-radius: 13px;
+  border: 2.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  direction: ltr;
+}
+.transfer-link-input:focus { outline: 2.5px solid var(--coop); outline-offset: 1px; }
+.transfer-hint { margin-top: 10px; font-size: 0.76rem; color: var(--ink-3); line-height: 1.45; text-align: left; }
+
+.file-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; opacity: 0;
+}
+
+.tm-backdrop {
+  position: fixed; inset: 0; z-index: 120;
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px 14px calc(18px + env(safe-area-inset-bottom));
+  background: rgba(30, 20, 12, 0.55);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.tm-backdrop[hidden] { display: none; }
+.tm-card {
+  width: min(100%, 440px);
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  padding: 20px 16px 16px;
+  border-radius: 26px;
+  background: var(--surface);
+  border: 3px solid var(--line-strong);
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.12), 0 18px 40px rgba(0, 0, 0, 0.28);
+  text-align: center;
+  --accent: var(--coop);
+  --accent-deep: var(--coop-deep);
+  --accent-soft: var(--coop-soft);
+  animation: popIn 0.22s ease;
+}
+.tm-card h2 {
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  margin: 8px 0 6px;
+}
+.tm-desc { font-size: 0.88rem; color: var(--ink-2); line-height: 1.5; margin-bottom: 12px; }
+.tm-desc b { color: var(--ink); }
+.tm-stats { display: flex; gap: 8px; margin-bottom: 14px; }
+.tm-stats .stat { align-items: center; text-align: center; }
+.tm-stats .stat b { font-size: 1.35rem; color: var(--coop-deep); }
+.tm-actions { display: flex; flex-direction: column; gap: 10px; }
+body.tm-open { overflow: hidden; }
+
+/* ---------- Animations ---------- */
+@keyframes popIn { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes stampIn {
+  0% { opacity: 0; transform: scale(2.3) rotate(22deg); }
+  65% { opacity: 1; transform: scale(0.94) rotate(-13deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+@keyframes starPop { 0% { transform: scale(0.4); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.gstar.on { animation: starPop 0.35s ease; }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(4deg); } }
+.hero-mascot, .mission-rocket, .coop-rocket-big { animation: floaty 3.6s ease-in-out infinite; }
+
+/* ---------- Responsive (wide screens / tablets) ---------- */
+@media (min-width: 560px) {
+  .brand-copy p { display: block; }
+}
+@media (min-width: 620px) {
+  .choices.long { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coop-stamp-body { justify-content: flex-start; }
+  .coop-stamp-info { align-items: flex-start; text-align: left; }
+}
+@media (min-width: 760px) {
+  .topbar-inner { flex-direction: row; align-items: center; gap: 18px; padding: 10px 24px; }
+  .brand { flex: 1 1 auto; }
+  .tabs { flex: 0 1 auto; margin-left: auto; padding: 0; overflow: visible; }
+  .tab { flex: 0 0 auto; min-width: auto; font-size: 0.9rem; padding: 8px 13px; gap: 5px; }
+  .tab svg { width: 20px; height: 20px; }
+  .main { padding: 24px 24px calc(60px + env(safe-area-inset-bottom)); }
+  .hero { grid-template-columns: auto minmax(0, 1fr) auto; padding: 20px 22px; gap: 16px 18px; }
+  .hero-stats { grid-column: auto; flex: 0 0 auto; }
+  .hero-stats .stat { min-width: 112px; }
+  .set-grid { gap: 14px; }
+  .set-grid--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .set-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mission-card { grid-template-columns: 250px minmax(0, 1fr); align-items: center; padding: 18px; }
+  .stamp-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stamp-books .book--coop { grid-column: 1 / -1; }
+  .book--6 { --stamp-size: 96px; }
+  .book--4 { --stamp-size: 108px; }
+  .qcard { padding: 20px 20px 20px; }
+  .quiz-head { margin-bottom: 12px; }
+  .result-card { padding: 28px 24px 24px; }
+}
+@media (min-width: 980px) {
+  .book--6 { --stamp-size: 108px; }
+  .book--4 { --stamp-size: 124px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Inline SVG illustration symbols (offline, self-contained) ===== -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-apple" viewBox="0 0 120 120">
+    <path d="M60 36 C48 24 24 28 22 56 C20 84 40 102 60 102 C80 102 100 84 98 56 C96 28 72 24 60 36 Z" fill="#FF5F57"/>
+    <path d="M60 34 C61 24 64 18 70 14" fill="none" stroke="#7C4A2D" stroke-width="5" stroke-linecap="round"/>
+    <path d="M69 22 C78 10 96 12 100 20 C90 30 76 30 69 22 Z" fill="#57C15D"/>
+    <ellipse cx="44" cy="54" rx="7" ry="10" transform="rotate(-25 44 54)" fill="#FFFFFF" opacity=".5"/>
+    <circle cx="48" cy="68" r="3" fill="#5B2A2A"/>
+    <circle cx="72" cy="68" r="3" fill="#5B2A2A"/>
+    <path d="M54 78 Q60 84 66 78" fill="none" stroke="#5B2A2A" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-banana" viewBox="0 0 120 120">
+    <path d="M26 34 C22 70 46 102 86 98 C96 97 98 86 88 84 C60 80 42 58 40 34 C39 24 27 24 26 34 Z" fill="#FFD84D"/>
+    <path d="M34 46 C36 68 52 86 76 92" fill="none" stroke="#FFF3B0" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+    <path d="M38 36 C42 62 60 80 86 86" fill="none" stroke="#F2B705" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    <circle cx="33" cy="30" r="5" fill="#8B5A2B"/>
+    <circle cx="92" cy="91" r="4" fill="#8B5A2B"/>
+  </symbol>
+  <symbol id="i-orange" viewBox="0 0 120 120">
+    <circle cx="60" cy="66" r="38" fill="#FF9F1C"/>
+    <circle cx="60" cy="66" r="38" fill="none" stroke="#F08A00" stroke-width="3" opacity=".5"/>
+    <path d="M62 30 C74 18 92 18 98 24 C90 36 74 38 62 30 Z" fill="#4CAF50"/>
+    <path d="M60 32 C60 24 62 20 64 16" fill="none" stroke="#7C4A2D" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="48" cy="56" r="2.5" fill="#F08A00" opacity=".6"/>
+    <circle cx="72" cy="52" r="2.5" fill="#F08A00" opacity=".6"/>
+    <circle cx="70" cy="76" r="2.5" fill="#F08A00" opacity=".6"/>
+    <circle cx="48" cy="78" r="2.5" fill="#F08A00" opacity=".6"/>
+    <ellipse cx="46" cy="52" rx="6" ry="4" transform="rotate(-30 46 52)" fill="#FFFFFF" opacity=".45"/>
+  </symbol>
+  <symbol id="i-fish" viewBox="0 0 120 120">
+    <path d="M92 62 L114 44 L114 80 Z" fill="#2F8FE0"/>
+    <path d="M48 38 L62 20 L70 38 Z" fill="#2F8FE0"/>
+    <ellipse cx="58" cy="62" rx="38" ry="26" fill="#4FB3FF"/>
+    <path d="M46 80 Q58 90 70 80" fill="none" stroke="#2F8FE0" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+    <circle cx="42" cy="56" r="8" fill="#FFFFFF"/>
+    <circle cx="40" cy="57" r="4" fill="#1F3B57"/>
+    <path d="M26 68 Q34 74 42 70" fill="none" stroke="#1F3B57" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="20" cy="36" r="5" fill="none" stroke="#9DD8FF" stroke-width="3"/>
+    <circle cx="14" cy="22" r="3" fill="none" stroke="#9DD8FF" stroke-width="2.5"/>
+  </symbol>
+  <symbol id="i-dog" viewBox="0 0 120 120">
+    <ellipse cx="30" cy="46" rx="14" ry="26" transform="rotate(-18 30 46)" fill="#A3642F"/>
+    <ellipse cx="90" cy="46" rx="14" ry="26" transform="rotate(18 90 46)" fill="#A3642F"/>
+    <circle cx="60" cy="66" r="36" fill="#D99A57"/>
+    <circle cx="76" cy="60" r="12" fill="#B9793D" opacity=".55"/>
+    <ellipse cx="60" cy="78" rx="22" ry="16" fill="#FFF1DC"/>
+    <circle cx="46" cy="60" r="4.5" fill="#3B2516"/>
+    <circle cx="74" cy="60" r="4.5" fill="#3B2516"/>
+    <ellipse cx="60" cy="72" rx="7" ry="5" fill="#3B2516"/>
+    <path d="M60 77 Q56 86 48 82 M60 77 Q64 86 72 82" fill="none" stroke="#3B2516" stroke-width="3" stroke-linecap="round"/>
+    <path d="M55 84 Q60 96 65 84 Z" fill="#FF6B81"/>
+  </symbol>
+  <symbol id="i-cat" viewBox="0 0 120 120">
+    <path d="M24 48 L28 14 L54 32 Z" fill="#F7A64B"/>
+    <path d="M96 48 L92 14 L66 32 Z" fill="#F7A64B"/>
+    <path d="M30 40 L32 24 L44 34 Z" fill="#FFC9C9"/>
+    <path d="M90 40 L88 24 L76 34 Z" fill="#FFC9C9"/>
+    <circle cx="60" cy="68" r="36" fill="#F7A64B"/>
+    <path d="M52 34 L52 44 M60 32 L60 42 M68 34 L68 44" stroke="#D9822B" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="46" cy="64" r="4.5" fill="#3B2516"/>
+    <circle cx="74" cy="64" r="4.5" fill="#3B2516"/>
+    <path d="M60 72 L56 76 L64 76 Z" fill="#FF7B9C"/>
+    <path d="M60 78 Q56 84 50 81 M60 78 Q64 84 70 81" fill="none" stroke="#3B2516" stroke-width="3" stroke-linecap="round"/>
+    <path d="M20 66 L34 68 M20 76 L34 74 M100 66 L86 68 M100 76 L86 74" stroke="#3B2516" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+    <circle cx="34" cy="76" r="5" fill="#FF9F9F" opacity=".5"/>
+    <circle cx="86" cy="76" r="5" fill="#FF9F9F" opacity=".5"/>
+  </symbol>
+  <symbol id="i-bus" viewBox="0 0 120 120">
+    <rect x="12" y="34" width="96" height="52" rx="12" fill="#FFC53D"/>
+    <rect x="12" y="62" width="96" height="10" fill="#F2A600" opacity=".65"/>
+    <rect x="22" y="42" width="22" height="18" rx="4" fill="#CDEFFF"/>
+    <rect x="49" y="42" width="22" height="18" rx="4" fill="#CDEFFF"/>
+    <rect x="76" y="42" width="22" height="18" rx="4" fill="#CDEFFF"/>
+    <rect x="22" y="68" width="18" height="8" rx="3" fill="#FF6B6B"/>
+    <circle cx="34" cy="88" r="11" fill="#3B3B3B"/>
+    <circle cx="34" cy="88" r="4.5" fill="#E5E5E5"/>
+    <circle cx="86" cy="88" r="11" fill="#3B3B3B"/>
+    <circle cx="86" cy="88" r="4.5" fill="#E5E5E5"/>
+    <circle cx="104" cy="56" r="4" fill="#FFF3B0"/>
+  </symbol>
+  <symbol id="i-sun" viewBox="0 0 120 120">
+    <g stroke="#FFB300" stroke-width="8" stroke-linecap="round">
+      <line x1="60" y1="10" x2="60" y2="20"/>
+      <line x1="60" y1="10" x2="60" y2="20" transform="rotate(45 60 60)"/>
+      <line x1="60" y1="10" x2="60" y2="20" transform="rotate(90 60 60)"/>
+      <line x1="60" y1="10" x2="60" y2="20" transform="rotate(135 60 60)"/>
+      <line x1="60" y1="10" x2="60" y2="20" transform="rotate(180 60 60)"/>
+      <line x1="60" y1="10" x2="60" y2="20" transform="rotate(225 60 60)"/>
+      <line x1="60" y1="10" x2="60" y2="20" transform="rotate(270 60 60)"/>
+      <line x1="60" y1="10" x2="60" y2="20" transform="rotate(315 60 60)"/>
+    </g>
+    <circle cx="60" cy="60" r="33" fill="#FFD23F"/>
+    <circle cx="48" cy="56" r="3.5" fill="#7A4A00"/>
+    <circle cx="72" cy="56" r="3.5" fill="#7A4A00"/>
+    <path d="M50 68 Q60 78 70 68" fill="none" stroke="#7A4A00" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="40" cy="66" r="5" fill="#FF9F6B" opacity=".5"/>
+    <circle cx="80" cy="66" r="5" fill="#FF9F6B" opacity=".5"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 120 120">
+    <path d="M60 20 L72 47 L100 50 L79 70 L85 99 L60 84 L35 99 L41 70 L20 50 L48 47 Z" fill="#FFD23F" stroke="#FFB300" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M52 44 Q56 38 64 36" fill="none" stroke="#FFF3B0" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 120 120">
+    <path d="M12 40 C28 32 46 34 60 44 C74 34 92 32 108 40 L108 94 C92 86 74 88 60 98 C46 88 28 86 12 94 Z" fill="#4C9AFF"/>
+    <path d="M18 44 C32 38 46 40 58 48 L58 90 C46 82 32 80 18 86 Z" fill="#FFFDF5"/>
+    <path d="M102 44 C88 38 74 40 62 48 L62 90 C74 82 88 80 102 86 Z" fill="#FFFDF5"/>
+    <path d="M60 46 L60 94" stroke="#2F6FD6" stroke-width="4" stroke-linecap="round"/>
+    <g stroke="#BBD4F5" stroke-width="4" stroke-linecap="round">
+      <line x1="26" y1="54" x2="50" y2="58"/>
+      <line x1="26" y1="66" x2="50" y2="70"/>
+      <line x1="26" y1="78" x2="44" y2="80"/>
+      <line x1="70" y1="58" x2="94" y2="54"/>
+      <line x1="70" y1="70" x2="94" y2="66"/>
+      <line x1="76" y1="80" x2="94" y2="78"/>
+    </g>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 120 120">
+    <rect x="52" y="6" width="16" height="12" rx="4" fill="#FF8C61"/>
+    <circle cx="60" cy="64" r="42" fill="#FF8C61"/>
+    <circle cx="60" cy="64" r="32" fill="#FFFDF5"/>
+    <g stroke="#E7B08F" stroke-width="3" stroke-linecap="round">
+      <line x1="60" y1="36" x2="60" y2="40"/>
+      <line x1="88" y1="64" x2="84" y2="64"/>
+      <line x1="60" y1="92" x2="60" y2="88"/>
+      <line x1="32" y1="64" x2="36" y2="64"/>
+    </g>
+    <line x1="60" y1="64" x2="60" y2="42" stroke="#3B2A22" stroke-width="5" stroke-linecap="round"/>
+    <line x1="60" y1="64" x2="82" y2="64" stroke="#3B2A22" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="60" cy="64" r="4.5" fill="#FF5A5F"/>
+  </symbol>
+  <symbol id="i-house" viewBox="0 0 120 120">
+    <rect x="76" y="26" width="12" height="22" rx="3" fill="#B5713A"/>
+    <path d="M10 62 L60 18 L110 62 Z" fill="#FF6B6B" stroke="#FF6B6B" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="26" y="58" width="68" height="48" rx="6" fill="#FFE0A3"/>
+    <rect x="51" y="76" width="18" height="30" rx="4" fill="#B5713A"/>
+    <circle cx="55" cy="91" r="2" fill="#FFE0A3"/>
+    <circle cx="80" cy="76" r="9" fill="#9EDCFF" stroke="#7C4A2D" stroke-width="3"/>
+  </symbol>
+  <symbol id="i-blob" viewBox="0 0 120 120">
+    <path d="M60 14 C80 14 104 30 104 62 C104 88 84 106 60 106 C36 106 16 88 16 62 C16 32 42 14 60 14 Z" fill="currentColor" stroke="rgba(0,0,0,.12)" stroke-width="3"/>
+    <ellipse cx="44" cy="40" rx="10" ry="6" transform="rotate(-25 44 40)" fill="#FFFFFF" opacity=".45"/>
+    <circle cx="47" cy="60" r="8" fill="#FFFFFF"/>
+    <circle cx="73" cy="60" r="8" fill="#FFFFFF"/>
+    <circle cx="48" cy="61" r="4" fill="#3B2A22"/>
+    <circle cx="74" cy="61" r="4" fill="#3B2A22"/>
+    <path d="M50 76 Q60 86 70 76" fill="none" stroke="#3B2A22" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  </symbol>
+  <symbol id="i-chick" viewBox="0 0 120 120">
+    <path d="M60 34 Q54 22 62 16 Q66 24 66 34 Z" fill="#FFD23F" stroke="#F2B705" stroke-width="2.5" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="68" rx="36" ry="34" fill="#FFD23F"/>
+    <ellipse cx="60" cy="80" rx="22" ry="16" fill="#FFE999"/>
+    <circle cx="47" cy="60" r="5" fill="#3B2A22"/>
+    <circle cx="73" cy="60" r="5" fill="#3B2A22"/>
+    <circle cx="48.5" cy="58.5" r="1.8" fill="#FFFFFF"/>
+    <circle cx="74.5" cy="58.5" r="1.8" fill="#FFFFFF"/>
+    <circle cx="36" cy="70" r="5" fill="#FF9F9F" opacity=".6"/>
+    <circle cx="84" cy="70" r="5" fill="#FF9F9F" opacity=".6"/>
+    <path d="M52 68 Q60 60 68 68 Q60 80 52 68 Z" fill="#FF8A3D"/>
+    <path d="M48 101 L44 108 M48 101 L52 108 M72 101 L68 108 M72 101 L76 108" fill="none" stroke="#FF8A3D" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-owl" viewBox="0 0 120 120">
+    <path d="M28 44 L24 14 L50 30 Z" fill="#3F6FD8"/>
+    <path d="M92 44 L96 14 L70 30 Z" fill="#3F6FD8"/>
+    <ellipse cx="60" cy="66" rx="34" ry="37" fill="#5B8DEF"/>
+    <ellipse cx="60" cy="80" rx="22" ry="19" fill="#E8F1FF"/>
+    <circle cx="45" cy="56" r="15" fill="#FFFFFF" stroke="#3F6FD8" stroke-width="3"/>
+    <circle cx="75" cy="56" r="15" fill="#FFFFFF" stroke="#3F6FD8" stroke-width="3"/>
+    <circle cx="47" cy="57" r="6" fill="#1E2A4A"/>
+    <circle cx="73" cy="57" r="6" fill="#1E2A4A"/>
+    <circle cx="49" cy="55" r="2" fill="#FFFFFF"/>
+    <circle cx="75" cy="55" r="2" fill="#FFFFFF"/>
+    <path d="M60 62 L53 71 Q60 78 67 71 Z" fill="#FFB020"/>
+    <path d="M50 100 L44 108 M50 100 L56 108 M70 100 L64 108 M70 100 L76 108" fill="none" stroke="#FFB020" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-rocket" viewBox="0 0 120 120">
+    <path d="M50 98 Q60 122 70 98 Q60 106 50 98 Z" fill="#FFB020"/>
+    <path d="M42 78 L24 106 L42 94 Z" fill="#FF6B6B"/>
+    <path d="M78 78 L96 106 L78 94 Z" fill="#FF6B6B"/>
+    <path d="M60 12 C72 26 78 40 78 56 L78 90 Q78 98 70 98 L50 98 Q42 98 42 90 L42 56 C42 40 48 26 60 12 Z" fill="#FFF4E0" stroke="#E8D2B0" stroke-width="3"/>
+    <path d="M60 12 C68 21 73 31 75 42 L45 42 C47 31 52 21 60 12 Z" fill="#FF6B6B"/>
+    <circle cx="60" cy="66" r="11" fill="#7ED0FF" stroke="#3B6CFF" stroke-width="4"/>
+    <rect x="52" y="90" width="16" height="10" rx="4" fill="#FF6B6B"/>
+  </symbol>
+  <symbol id="i-bubble" viewBox="0 0 120 120">
+    <path d="M16 30 Q16 18 28 18 H92 Q104 18 104 30 V74 Q104 86 92 86 H58 L36 106 V86 H28 Q16 86 16 74 Z" fill="#FFE6B3" stroke="#E0A84A" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="42" cy="52" r="5" fill="#C88A22"/>
+    <circle cx="60" cy="52" r="5" fill="#C88A22"/>
+    <circle cx="78" cy="52" r="5" fill="#C88A22"/>
+  </symbol>
+  <symbol id="i-speaker" viewBox="0 0 120 120">
+    <path d="M16 46 H34 L56 26 V94 L34 74 H16 Z" fill="#FF7A59" stroke="#FF7A59" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M68 44 Q80 60 68 76" fill="none" stroke="#FF7A59" stroke-width="6" stroke-linecap="round"/>
+    <path d="M82 32 Q102 60 82 88" fill="none" stroke="#FF7A59" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-pencil" viewBox="0 0 120 120">
+    <g transform="rotate(35 60 60)">
+      <rect x="48" y="8" width="24" height="14" rx="5" fill="#FF8FA3"/>
+      <rect x="48" y="20" width="24" height="7" fill="#B8C4D0"/>
+      <rect x="48" y="25" width="24" height="52" fill="#FFC53D"/>
+      <rect x="48" y="25" width="8" height="52" fill="#FFD968"/>
+      <path d="M48 77 L60 106 L72 77 Z" fill="#F4D2A0"/>
+      <path d="M55 92 L60 106 L65 92 Z" fill="#3B2A22"/>
+    </g>
+  </symbol>
+  <symbol id="i-desk" viewBox="0 0 120 120">
+    <rect x="12" y="36" width="96" height="14" rx="5" fill="#D99A57"/>
+    <rect x="22" y="50" width="10" height="52" rx="3" fill="#B5713A"/>
+    <rect x="88" y="50" width="10" height="52" rx="3" fill="#B5713A"/>
+    <rect x="38" y="52" width="44" height="16" rx="4" fill="#F0B97B"/>
+    <circle cx="60" cy="60" r="3.5" fill="#B5713A"/>
+    <line x1="12" y1="42" x2="108" y2="42" stroke="#C28648" stroke-width="3" opacity=".5"/>
+  </symbol>
+  <symbol id="i-school" viewBox="0 0 120 120">
+    <line x1="60" y1="20" x2="60" y2="4" stroke="#8A6F5C" stroke-width="4" stroke-linecap="round"/>
+    <path d="M60 4 L82 10 L60 16 Z" fill="#FF6B6B"/>
+    <path d="M8 52 L60 16 L112 52 Z" fill="#FF8A5B" stroke="#FF8A5B" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="18" y="50" width="84" height="58" rx="6" fill="#FFE6B3"/>
+    <rect x="50" y="76" width="20" height="32" rx="3" fill="#B5713A"/>
+    <circle cx="30" cy="68" r="8" fill="#9EDCFF" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="90" cy="68" r="8" fill="#9EDCFF" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="60" cy="42" r="7" fill="#FFFDF5" stroke="#B5713A" stroke-width="3"/>
+  </symbol>
+  <symbol id="i-rain" viewBox="0 0 120 120">
+    <path d="M34 70 Q16 70 16 55 Q16 40 34 40 Q38 24 56 24 Q76 22 82 40 Q100 42 100 57 Q100 70 86 70 Z" fill="#A9C7E8"/>
+    <path d="M40 80 L34 98 M60 80 L54 98 M80 80 L74 98" fill="none" stroke="#4FB3FF" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-heart" viewBox="0 0 120 120">
+    <path d="M60 104 C26 80 12 58 12 40 C12 24 24 14 38 14 C48 14 56 20 60 30 C64 20 72 14 82 14 C96 14 108 24 108 40 C108 58 94 80 60 104 Z" fill="#FF6B81"/>
+    <ellipse cx="40" cy="44" rx="8" ry="5" transform="rotate(-30 40 44)" fill="#FFFFFF" opacity=".45"/>
+  </symbol>
+  <symbol id="i-lines" viewBox="0 0 120 120">
+    <rect x="16" y="18" width="88" height="84" rx="12" fill="#FFF1D6" stroke="#D9B98A" stroke-width="4"/>
+    <g stroke="#C9A06A" stroke-width="6" stroke-linecap="round">
+      <line x1="30" y1="42" x2="90" y2="42"/>
+      <line x1="30" y1="60" x2="80" y2="60"/>
+      <line x1="30" y1="78" x2="62" y2="78"/>
+    </g>
+    <circle cx="86" cy="80" r="6" fill="#FF8A5B"/>
+  </symbol>
+  <symbol id="i-dice" viewBox="0 0 120 120">
+    <rect x="16" y="16" width="88" height="88" rx="20" fill="#FFFDF5" stroke="#D6B688" stroke-width="5"/>
+    <circle cx="60" cy="60" r="9" fill="#FF6B6B"/>
+    <circle cx="36" cy="36" r="7" fill="#3B2A22"/>
+    <circle cx="84" cy="36" r="7" fill="#3B2A22"/>
+    <circle cx="36" cy="84" r="7" fill="#3B2A22"/>
+    <circle cx="84" cy="84" r="7" fill="#3B2A22"/>
+  </symbol>
+  <symbol id="i-medal" viewBox="0 0 120 120">
+    <path d="M44 68 L32 106 L60 92 L88 106 L76 68 Z" fill="#FF6B81"/>
+    <circle cx="60" cy="46" r="30" fill="#FFC53D" stroke="#E8A317" stroke-width="5"/>
+    <path d="M60 30 L66 41 L78 42 L69 51 L72 63 L60 57 L48 63 L51 51 L42 42 L54 41 Z" fill="#FFF7D6"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#i-chick"/></svg></span>
+      <div class="brand-copy">
+        <h1>보민·하름 영어 놀이터</h1>
+        <p>그림도 단어도 신나게 놀며 배워요!</p>
+      </div>
+      <button type="button" class="sound-toggle" id="soundToggle" data-action="toggle-sound" aria-label="효과음 켜기 또는 끄기" aria-pressed="true" title="효과음">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-speaker"/></svg>
+      </button>
+      <div class="stamp-chip" title="모은 도장">
+        <span class="stamp-chip-ico" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#i-star"/></svg></span>
+        <span>도장</span><b class="mono" id="stampChip">0/11</b>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="학습 메뉴">
+      <button type="button" class="tab" data-tab="harum"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-chick"/></svg><span>하름</span></button>
+      <button type="button" class="tab" data-tab="bomin"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-owl"/></svg><span>보민</span></button>
+      <button type="button" class="tab" data-tab="coop"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-rocket"/></svg><span>함께</span></button>
+      <button type="button" class="tab" data-tab="review"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-book"/></svg><span>복습</span><span class="tab-badge" id="wrongBadge" hidden>0</span></button>
+      <button type="button" class="tab" data-tab="stamps"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-medal"/></svg><span>도장판</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="main"></main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="transferModal" class="tm-backdrop" hidden></div>
+<input type="file" id="backupFileInput" class="file-hidden" accept=".json,application/json" aria-label="백업 파일 불러오기" tabindex="-1">
+
+<script>
+(function () {
+  'use strict';
+
+  // ============================================================
+  //  Small helpers
+  // ============================================================
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function svgIcon(id, cls) {
+    return '<svg class="svg-ico ' + (cls || '') + '" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-' + id + '"/></svg>';
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function seededShuffle(arr, seedStr) {
+    var rand = rng(hashStr(seedStr));
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function dateStr(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function koreanDate(d) {
+    var days = ['일', '월', '화', '수', '목', '금', '토'];
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + days[d.getDay()] + '요일';
+  }
+  function formatShortDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s));
+    return m ? parseInt(m[2], 10) + '/' + parseInt(m[3], 10) : '';
+  }
+  function nameOf(owner) { return owner === 'harum' ? '하름' : '보민'; }
+
+  // ============================================================
+  //  localStorage (only ever written on answers / completions)
+  // ============================================================
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, String(v)); return true; } catch (e) { return false; } },
+    del: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} },
+    keys: function () {
+      try {
+        var out = [];
+        for (var i = 0; i < window.localStorage.length; i++) {
+          var k = window.localStorage.key(i);
+          if (k) out.push(k);
+        }
+        return out;
+      } catch (e) { return []; }
+    }
+  };
+
+  function scoreKey(owner, setId) { return owner + '_score_' + setId; }
+  function wrongKey(owner, qId) { return 'wrong_' + owner + '_' + qId; }
+  function stampKey(owner, setId) { return owner === 'coop' ? 'stamp_coop' : 'stamp_' + owner + '_' + setId; }
+  function getScore(owner, setId) {
+    var raw = store.get(scoreKey(owner, setId));
+    if (raw === null) return null;
+    var n = parseInt(raw, 10);
+    return isNaN(n) ? null : n;
+  }
+  function saveBestScore(owner, setId, correct) {
+    var prev = getScore(owner, setId);
+    if (prev === null || correct > prev) store.set(scoreKey(owner, setId), correct);
+  }
+  function getStamp(owner, setId) { return store.get(stampKey(owner, setId)); }
+  function countStamps() {
+    return store.keys().filter(function (k) {
+      return k.indexOf('stamp_harum_') === 0 || k.indexOf('stamp_bomin_') === 0 || k === 'stamp_coop';
+    }).length;
+  }
+  function refreshStampCount() {
+    var n = countStamps();
+    store.set('stamp_count', n);
+    return n;
+  }
+  function awardStamp(owner, setId) {
+    var key = stampKey(owner, setId);
+    var existed = store.get(key) !== null;
+    if (!existed) {
+      store.set(key, dateStr());
+      refreshStampCount();
+    }
+    return !existed;
+  }
+  function getCoopBest() {
+    var raw = store.get('coop_stars');
+    if (raw === null) return 0;
+    var n = parseInt(raw, 10);
+    return isNaN(n) ? 0 : n;
+  }
+  function getWrongQuestions(owner) {
+    return QUESTIONS[owner].filter(function (q) { return store.get(wrongKey(owner, q.id)) !== null; });
+  }
+  function dailySetId(owner) { return (owner === 'harum' ? 'h' : 'b') + '-daily-' + dateStr(); }
+
+  // ============================================================
+  //  Course / set definitions
+  // ============================================================
+  var SETS = {
+    harum: [
+      { id: 'h-d1', day: 1, title: '알파벳 친구들', sub: '대문자·소문자 짝짓기', icon: 'Aa', color: '#E15B64', stampName: '알파벳' },
+      { id: 'h-d2', day: 2, title: '첫소리 탐험', sub: '그림 보고 첫 글자 찾기', icon: 'i-speaker', color: '#E8A317', stampName: '첫소리' },
+      { id: 'h-d3', day: 3, title: '그림 단어 · 과일과 동물', sub: '사과·바나나·강아지·고양이', icon: 'i-apple', color: '#4CAF50', stampName: '과일·동물' },
+      { id: 'h-d4', day: 4, title: '그림 단어 · 색깔과 숫자', sub: '빨강·파랑·노랑, 하나·셋·다섯', icon: 'i-star', color: '#F06292', stampName: '색깔·숫자' },
+      { id: 'h-d5', day: 5, title: '사물 친구들', sub: '버스·해·별·책·시계·집', icon: 'i-bus', color: '#4A90E2', stampName: '사물' },
+      { id: 'h-d6', day: 6, title: '인사말 친구들', sub: 'Hello! Thank you! How are you?', icon: 'i-bubble', color: '#8E6CEF', stampName: '인사말' }
+    ],
+    bomin: [
+      { id: 'b-d1', day: 1, title: '필수 단어', sub: '학교·친구·연필·책상·가족·날씨', icon: 'i-book', color: '#0E9F8E', stampName: '필수 단어' },
+      { id: 'b-d2', day: 2, title: '스펠링 빈칸', sub: '빠진 알파벳을 채워요', icon: 'i-pencil', color: '#E07A1F', stampName: '스펠링' },
+      { id: 'b-d3', day: 3, title: '문장 완성', sub: 'I like ___. · It’s sunny.', icon: 'i-lines', color: '#3B82F6', stampName: '문장 완성' },
+      { id: 'b-d4', day: 4, title: '생활 대화', sub: '질문에 알맞게 대답해요', icon: 'i-bubble', color: '#D9538F', stampName: '생활 대화' }
+    ]
+  };
+
+  var COURSE = {
+    harum: {
+      name: '하름', role: '예비 초1 · 하름 코스', mascot: 'chick',
+      heroTitle: '하름의 영어 첫걸음',
+      heroDesc: '알파벳, 첫소리, 그림 단어, 인사말까지 — 하루에 한 Day씩 신나게!',
+      sectionNote: '한 Day에 6~8문제 · 골라서 풀어요'
+    },
+    bomin: {
+      name: '보민', role: '예비 초3 · 보민 코스', mascot: 'owl',
+      heroTitle: '보민의 문장 탐험대',
+      heroDesc: '초3 필수 단어, 스펠링 빈칸, 문장 완성, 생활 대화까지 차근차근!',
+      sectionNote: '한 Day에 6~8문제 · 골라서 풀어요'
+    }
+  };
+
+  var QUESTIONS = { harum: [], bomin: [] };
+  function addQ(owner, q) { q.owner = owner; QUESTIONS[owner].push(q); }
+
+  // ---------- 하름 코스: 예비 초1 ----------
+  // Day 1 — 알파벳 대·소문자 짝짓기 (6)
+  addQ('harum', { id: 'h-d1-1', day: 1, layout: 'letter', letter: 'A', letterTag: '대문자', prompt: '대문자 A와 짝이 되는 소문자를 골라요.', choices: ['a', 'e', 'o', 'u'], answer: 0, speak: 'A, a', explain: '대문자 A의 짝은 소문자 a예요. 위는 뾰족하고 아래는 동글동글, 모양이 닮았지요!' });
+  addQ('harum', { id: 'h-d1-2', day: 1, layout: 'letter', letter: 'b', letterTag: '소문자', prompt: '소문자 b와 짝이 되는 대문자를 골라요.', choices: ['B', 'D', 'P', 'Q'], answer: 0, speak: 'B, b', explain: '소문자 b는 대문자 B와 짝이에요. 배가 볼록한 모양이 똑 닮았어요!' });
+  addQ('harum', { id: 'h-d1-3', day: 1, layout: 'letter', letter: 'G', letterTag: '대문자', prompt: '대문자 G와 짝이 되는 소문자를 골라요.', choices: ['g', 'q', 'j', 'p'], answer: 0, speak: 'G, g', explain: '대문자 G는 아래로 갈고리가 있는 소문자 g와 짝이에요.' });
+  addQ('harum', { id: 'h-d1-4', day: 1, layout: 'letter', letter: 'm', letterTag: '소문자', prompt: '소문자 m과 짝이 되는 대문자를 골라요.', choices: ['M', 'N', 'W', 'H'], answer: 0, speak: 'M, m', explain: '소문자 m은 대문자 M과 짝이에요. 뾰족한 산 두 개처럼 생겼지요!' });
+  addQ('harum', { id: 'h-d1-5', day: 1, layout: 'letter', letter: 'S', letterTag: '대문자', prompt: '대문자 S와 짝이 되는 소문자를 골라요.', choices: ['s', 'z', 'c', 'x'], answer: 0, speak: 'S, s', explain: '대문자 S를 작고 동글동글하게 쓰면 소문자 s가 돼요.' });
+  addQ('harum', { id: 'h-d1-6', day: 1, layout: 'letter', letter: 't', letterTag: '소문자', prompt: '소문자 t와 짝이 되는 대문자를 골라요.', choices: ['T', 'F', 'L', 'I'], answer: 0, speak: 'T, t', explain: '소문자 t는 대문자 T와 짝이에요. 기둥이 길쭉하게 하나 있지요!' });
+
+  // Day 2 — 파닉스 첫소리 (6)
+  addQ('harum', { id: 'h-d2-1', day: 2, layout: 'phonics', pic: 'apple', word: '_pple', prompt: '그림을 보고 apple의 첫 글자를 골라요.', choices: ['A', 'B', 'C', 'S'], answer: 0, speak: 'apple', explain: 'apple은 ‘애’ 소리로 시작해요. 첫 글자는 A예요!' });
+  addQ('harum', { id: 'h-d2-2', day: 2, layout: 'phonics', pic: 'dog', word: '_og', prompt: '그림을 보고 dog의 첫 글자를 골라요.', choices: ['D', 'B', 'P', 'T'], answer: 0, speak: 'dog', explain: 'dog은 ‘드’ 소리로 시작해요. 첫 글자는 D예요!' });
+  addQ('harum', { id: 'h-d2-3', day: 2, layout: 'phonics', pic: 'cat', word: '_at', prompt: '그림을 보고 cat의 첫 글자를 골라요.', choices: ['C', 'K', 'G', 'S'], answer: 0, speak: 'cat', explain: 'cat은 ‘크’ 소리로 시작해요. 첫 글자는 C예요!' });
+  addQ('harum', { id: 'h-d2-4', day: 2, layout: 'phonics', pic: 'bus', word: '_us', prompt: '그림을 보고 bus의 첫 글자를 골라요.', choices: ['B', 'P', 'V', 'D'], answer: 0, speak: 'bus', explain: 'bus는 ‘브’ 소리로 시작해요. 첫 글자는 B예요!' });
+  addQ('harum', { id: 'h-d2-5', day: 2, layout: 'phonics', pic: 'sun', word: '_un', prompt: '그림을 보고 sun의 첫 글자를 골라요.', choices: ['S', 'C', 'Z', 'T'], answer: 0, speak: 'sun', explain: 'sun은 ‘스’ 소리로 시작해요. 첫 글자는 S예요!' });
+  addQ('harum', { id: 'h-d2-6', day: 2, layout: 'phonics', pic: 'book', word: '_ook', prompt: '그림을 보고 book의 첫 글자를 골라요.', choices: ['B', 'D', 'P', 'R'], answer: 0, speak: 'book', explain: 'book은 ‘브’ 소리로 시작해요. 첫 글자는 B예요!' });
+
+  // Day 3 — 그림 단어: 과일과 동물 (6)
+  addQ('harum', { id: 'h-d3-1', day: 3, layout: 'picture', pic: 'apple', prompt: '이 그림은 영어로 뭐라고 할까요?', choices: ['apple', 'banana', 'orange', 'dog'], answer: 0, speak: 'apple', explain: '빨간 사과는 영어로 apple(애플)이에요.' });
+  addQ('harum', { id: 'h-d3-2', day: 3, layout: 'picture', pic: 'banana', prompt: '그림을 보고 알맞은 영어 단어를 골라요.', choices: ['banana', 'apple', 'orange', 'fish'], answer: 0, speak: 'banana', explain: '노란 바나나는 영어로 banana(버내너)예요.' });
+  addQ('harum', { id: 'h-d3-3', day: 3, layout: 'picture', pic: 'orange', prompt: '이 그림은 영어로 뭐라고 할까요?', choices: ['orange', 'apple', 'banana', 'milk'], answer: 0, speak: 'orange', explain: '동그랗고 주황색인 오렌지는 영어로 orange(오렌지)예요.' });
+  addQ('harum', { id: 'h-d3-4', day: 3, layout: 'picture', pic: 'dog', prompt: '그림을 보고 알맞은 영어 단어를 골라요.', choices: ['dog', 'cat', 'fish', 'bus'], answer: 0, speak: 'dog', explain: '강아지는 영어로 dog(도그)예요.' });
+  addQ('harum', { id: 'h-d3-5', day: 3, layout: 'picture', pic: 'cat', prompt: '이 그림은 영어로 뭐라고 할까요?', choices: ['cat', 'dog', 'fish', 'book'], answer: 0, speak: 'cat', explain: '고양이는 영어로 cat(캣)이에요.' });
+  addQ('harum', { id: 'h-d3-6', day: 3, layout: 'picture', pic: 'fish', prompt: '그림을 보고 알맞은 영어 단어를 골라요.', choices: ['fish', 'bird', 'dog', 'cat'], answer: 0, speak: 'fish', explain: '물고기는 영어로 fish(피시)예요.' });
+
+  // Day 4 — 그림 단어: 색깔과 숫자 (6)
+  addQ('harum', { id: 'h-d4-1', day: 4, layout: 'color', pic: 'blob', color: '#EF4444', prompt: '이 색깔을 영어로 뭐라고 할까요?', choices: ['red', 'blue', 'yellow', 'green'], answer: 0, speak: 'red', explain: '빨간색은 영어로 red(레드)예요.' });
+  addQ('harum', { id: 'h-d4-2', day: 4, layout: 'color', pic: 'blob', color: '#3B82F6', prompt: '이 색깔을 영어로 뭐라고 할까요?', choices: ['blue', 'red', 'yellow', 'purple'], answer: 0, speak: 'blue', explain: '파란색은 영어로 blue(블루)예요.' });
+  addQ('harum', { id: 'h-d4-3', day: 4, layout: 'color', pic: 'blob', color: '#FACC15', prompt: '이 색깔을 영어로 뭐라고 할까요?', choices: ['yellow', 'green', 'orange', 'pink'], answer: 0, speak: 'yellow', explain: '노란색은 영어로 yellow(옐로)예요.' });
+  addQ('harum', { id: 'h-d4-4', day: 4, layout: 'count', pic: 'star', count: 3, prompt: '별이 모두 몇 개 있을까요? 영어로 골라요.', choices: ['three', 'two', 'five', 'four'], answer: 0, speak: 'three', explain: '별이 하나, 둘, 셋! 세 개예요. 영어로 three(쓰리)라고 해요.' });
+  addQ('harum', { id: 'h-d4-5', day: 4, layout: 'count', pic: 'apple', count: 5, prompt: '사과가 모두 몇 개 있을까요? 영어로 골라요.', choices: ['five', 'four', 'six', 'three'], answer: 0, speak: 'five', explain: '사과가 하나, 둘, 셋, 넷, 다섯! 다섯 개예요. 영어로 five(파이브)예요.' });
+  addQ('harum', { id: 'h-d4-6', day: 4, layout: 'count', pic: 'sun', count: 1, prompt: '해가 모두 몇 개 있을까요? 영어로 골라요.', choices: ['one', 'two', 'three', 'ten'], answer: 0, speak: 'one', explain: '해가 한 개예요. 하나는 영어로 one(원)이에요.' });
+
+  // Day 5 — 그림 단어: 사물 친구들 (6)
+  addQ('harum', { id: 'h-d5-1', day: 5, layout: 'picture', pic: 'bus', prompt: '이 그림은 영어로 뭐라고 할까요?', choices: ['bus', 'book', 'box', 'dog'], answer: 0, speak: 'bus', explain: '버스는 영어로 bus(버스)예요.' });
+  addQ('harum', { id: 'h-d5-2', day: 5, layout: 'picture', pic: 'sun', prompt: '그림을 보고 알맞은 영어 단어를 골라요.', choices: ['sun', 'star', 'moon', 'sky'], answer: 0, speak: 'sun', explain: '해는 영어로 sun(썬)이에요.' });
+  addQ('harum', { id: 'h-d5-3', day: 5, layout: 'picture', pic: 'star', prompt: '이 그림은 영어로 뭐라고 할까요?', choices: ['star', 'sun', 'clock', 'book'], answer: 0, speak: 'star', explain: '별은 영어로 star(스타)예요.' });
+  addQ('harum', { id: 'h-d5-4', day: 5, layout: 'picture', pic: 'book', prompt: '그림을 보고 알맞은 영어 단어를 골라요.', choices: ['book', 'clock', 'desk', 'bus'], answer: 0, speak: 'book', explain: '책은 영어로 book(북)이에요.' });
+  addQ('harum', { id: 'h-d5-5', day: 5, layout: 'picture', pic: 'clock', prompt: '이 그림은 영어로 뭐라고 할까요?', choices: ['clock', 'book', 'cup', 'cat'], answer: 0, speak: 'clock', explain: '시계는 영어로 clock(클락)이에요.' });
+  addQ('harum', { id: 'h-d5-6', day: 5, layout: 'picture', pic: 'house', prompt: '그림을 보고 알맞은 영어 단어를 골라요.', choices: ['house', 'horse', 'bus', 'box'], answer: 0, speak: 'house', explain: '집은 영어로 house(하우스)예요.' });
+
+  // Day 6 — 짧은 인사말 (8)
+  addQ('harum', { id: 'h-d6-1', day: 6, layout: 'phrase', phrase: 'Hello!', prompt: '‘Hello!’는 무슨 뜻일까요?', choices: ['안녕!', '잘 가!', '고마워!', '잘 자!'], answer: 0, speak: 'Hello!', explain: 'Hello!는 친구를 만났을 때 하는 ‘안녕!’ 인사예요.' });
+  addQ('harum', { id: 'h-d6-2', day: 6, layout: 'phrase', phrase: 'Thank you!', prompt: '‘Thank you!’는 무슨 뜻일까요?', choices: ['고마워!', '안녕!', '미안해!', '맛있어!'], answer: 0, speak: 'Thank you!', explain: 'Thank you!는 고마울 때 하는 ‘고마워!’예요.' });
+  addQ('harum', { id: 'h-d6-3', day: 6, layout: 'phrase', phrase: 'Goodbye!', prompt: '‘Goodbye!’는 무슨 뜻일까요?', choices: ['잘 가!', '고마워!', '안녕!', '맛있어!'], answer: 0, speak: 'Goodbye!', explain: 'Goodbye!는 헤어질 때 하는 ‘잘 가!’ 인사예요.' });
+  addQ('harum', { id: 'h-d6-4', day: 6, layout: 'phrase', phrase: 'Good morning!', prompt: '‘Good morning!’은 언제 하는 인사일까요?', choices: ['아침에 만났을 때', '밤에 잘 때', '배고플 때', '헤어질 때'], answer: 0, speak: 'Good morning!', explain: 'Good morning!은 아침에 만났을 때 하는 ‘좋은 아침이야!’라는 인사예요.' });
+  addQ('harum', { id: 'h-d6-5', day: 6, layout: 'text', prompt: '친구가 선물을 줬어요. 뭐라고 말할까요?', choices: ['Thank you!', 'Goodbye!', 'Good night!', 'Hello?'], answer: 0, speak: 'Thank you!', explain: '선물을 받으면 Thank you!라고 고맙다고 말해요.' });
+  addQ('harum', { id: 'h-d6-6', day: 6, layout: 'text', prompt: '아침에 친구를 만났어요. 뭐라고 인사할까요?', choices: ['Good morning!', 'Good night!', 'Thank you!', 'Goodbye!'], answer: 0, speak: 'Good morning!', explain: '아침에 만나면 Good morning!이라고 인사해요.' });
+  addQ('harum', { id: 'h-d6-7', day: 6, layout: 'phrase', phrase: 'How are you?', prompt: '‘How are you?’는 무슨 뜻일까요?', choices: ['어떻게 지내?', '이름이 뭐야?', '몇 살이야?', '무슨 색이야?'], answer: 0, speak: 'How are you?', explain: 'How are you?는 ‘어떻게 지내?’라고 안부를 물어보는 말이에요.' });
+  addQ('harum', { id: 'h-d6-8', day: 6, layout: 'text', prompt: '친구가 ‘How are you?’라고 물어요. 뭐라고 대답할까요?', choices: ["I'm fine, thank you.", "I'm seven.", "It's a cat.", "Good night."], answer: 0, speak: "I'm fine, thank you.", explain: "How are you?라고 물어보면 I'm fine, thank you.라고 대답해요. ‘잘 지내, 고마워!’라는 뜻이에요." });
+
+  // ---------- 보민 코스: 예비 초3 ----------
+  // Day 1 — 초3 필수 단어 (6)
+  addQ('bomin', { id: 'b-d1-1', day: 1, layout: 'text', ko: '학교', prompt: '‘학교’를 영어로 뭐라고 할까요?', choices: ['school', 'store', 'house', 'station'], answer: 0, speak: 'school', explain: '학교는 영어로 school(스쿨)이에요.' });
+  addQ('bomin', { id: 'b-d1-2', day: 1, layout: 'text', ko: '친구', prompt: '‘친구’를 영어로 뭐라고 할까요?', choices: ['friend', 'family', 'teacher', 'brother'], answer: 0, speak: 'friend', explain: '친구는 영어로 friend(프렌드)예요.' });
+  addQ('bomin', { id: 'b-d1-3', day: 1, layout: 'text', ko: '연필', prompt: '‘연필’을 영어로 뭐라고 할까요?', choices: ['pencil', 'ruler', 'eraser', 'notebook'], answer: 0, speak: 'pencil', explain: '연필은 영어로 pencil(펜슬)이에요.' });
+  addQ('bomin', { id: 'b-d1-4', day: 1, layout: 'text', ko: '책상', prompt: '‘책상’을 영어로 뭐라고 할까요?', choices: ['desk', 'chair', 'door', 'window'], answer: 0, speak: 'desk', explain: '책상은 영어로 desk(데스크)예요.' });
+  addQ('bomin', { id: 'b-d1-5', day: 1, layout: 'text', ko: '가족', prompt: '‘가족’을 영어로 뭐라고 할까요?', choices: ['family', 'friend', 'weather', 'sister'], answer: 0, speak: 'family', explain: '가족은 영어로 family(패밀리)예요.' });
+  addQ('bomin', { id: 'b-d1-6', day: 1, layout: 'text', ko: '날씨', prompt: '‘날씨’를 영어로 뭐라고 할까요?', choices: ['weather', 'water', 'week', 'winter'], answer: 0, speak: 'weather', explain: '날씨는 영어로 weather(웨더)예요.' });
+
+  // Day 2 — 스펠링 빈칸 채우기 (8)
+  addQ('bomin', { id: 'b-d2-1', day: 2, layout: 'spell', word: 'A P _ L E', meaning: '사과', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['P', 'B', 'D', 'T'], answer: 0, speak: 'apple', explain: 'apple은 A-P-P-L-E예요. 빈칸에는 P가 들어가요!' });
+  addQ('bomin', { id: 'b-d2-2', day: 2, layout: 'spell', word: 'B _ O K', meaning: '책', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['O', 'A', 'U', 'E'], answer: 0, speak: 'book', explain: 'book은 B-O-O-K예요. 빈칸에는 O가 들어가요!' });
+  addQ('bomin', { id: 'b-d2-3', day: 2, layout: 'spell', word: 'C _ T', meaning: '고양이', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['A', 'O', 'E', 'U'], answer: 0, speak: 'cat', explain: 'cat은 C-A-T예요. 빈칸에는 A가 들어가요!' });
+  addQ('bomin', { id: 'b-d2-4', day: 2, layout: 'spell', word: 'S C H _ O L', meaning: '학교', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['O', 'U', 'A', 'E'], answer: 0, speak: 'school', explain: 'school은 S-C-H-O-O-L이에요. 빈칸에는 O가 들어가요!' });
+  addQ('bomin', { id: 'b-d2-5', day: 2, layout: 'spell', word: 'F R _ E N D', meaning: '친구', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['I', 'E', 'A', 'O'], answer: 0, speak: 'friend', explain: 'friend는 F-R-I-E-N-D예요. 빈칸에는 I가 들어가요!' });
+  addQ('bomin', { id: 'b-d2-6', day: 2, layout: 'spell', word: 'W E _ T H E R', meaning: '날씨', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['A', 'E', 'I', 'O'], answer: 0, speak: 'weather', explain: 'weather는 W-E-A-T-H-E-R예요. 빈칸에는 A가 들어가요!' });
+  addQ('bomin', { id: 'b-d2-7', day: 2, layout: 'spell', word: 'H _ U S E', meaning: '집', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['O', 'U', 'A', 'E'], answer: 0, speak: 'house', explain: 'house는 H-O-U-S-E예요. 빈칸에는 O가 들어가요!' });
+  addQ('bomin', { id: 'b-d2-8', day: 2, layout: 'spell', word: 'P E N C _ L', meaning: '연필', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['I', 'E', 'A', 'U'], answer: 0, speak: 'pencil', explain: 'pencil은 P-E-N-C-I-L이에요. 빈칸에는 I가 들어가요!' });
+
+  // Day 3 — 문장 완성 (8)
+  addQ('bomin', { id: 'b-d3-1', day: 3, layout: 'sentence', phrase: 'I like ___.', sub: '나는 사과를 좋아해요.', pic: 'apple', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['apples', 'cats', 'dogs', 'books'], answer: 0, speak: 'I like apples.', explain: '사과는 apple인데, 여러 개를 좋아한다고 할 때는 apples라고 해요. I like apples!' });
+  addQ('bomin', { id: 'b-d3-2', day: 3, layout: 'sentence', phrase: "What's this? — It's a ___.", sub: '이게 뭐야? — 고양이야.', pic: 'cat', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['cat', 'dog', 'bus', 'book'], answer: 0, speak: "It's a cat.", explain: "‘이게 뭐야?’ 하고 물으면 It's a ...로 대답해요. 고양이는 cat!" });
+  addQ('bomin', { id: 'b-d3-3', day: 3, layout: 'sentence', phrase: "It's ___.", sub: '날씨가 맑아요.', pic: 'sun', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['sunny', 'rainy', 'snowy', 'windy'], answer: 0, speak: "It's sunny.", explain: "해가 반짝반짝! 맑은 날씨는 It's sunny.예요." });
+  addQ('bomin', { id: 'b-d3-4', day: 3, layout: 'sentence', phrase: 'I ___ a pencil.', sub: '나는 연필을 가지고 있어요.', pic: 'pencil', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['have', 'has', 'am', 'are'], answer: 0, speak: 'I have a pencil.', explain: '‘나는 ~을 가지고 있어요’는 I have ~예요. I 다음에는 have를 써요.' });
+  addQ('bomin', { id: 'b-d3-5', day: 3, layout: 'sentence', phrase: 'This is my ___.', sub: '이것은 내 책상이에요.', pic: 'desk', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['desk', 'chair', 'book', 'clock'], answer: 0, speak: 'This is my desk.', explain: '‘이것은 내 ~예요’는 This is my + 물건! 책상은 desk예요.' });
+  addQ('bomin', { id: 'b-d3-6', day: 3, layout: 'sentence', phrase: 'I can see a ___.', sub: '나는 강아지가 보여요.', pic: 'dog', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['dog', 'cat', 'bus', 'fish'], answer: 0, speak: 'I can see a dog.', explain: '‘나는 ~가 보여요’는 I can see ~예요. 강아지는 dog!' });
+  addQ('bomin', { id: 'b-d3-7', day: 3, layout: 'sentence', phrase: 'Open your ___.', sub: '책을 펴세요.', pic: 'book', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['book', 'bag', 'desk', 'door'], answer: 0, speak: 'Open your book.', explain: 'Open your book은 ‘책을 펴세요’라는 뜻이에요.' });
+  addQ('bomin', { id: 'b-d3-8', day: 3, layout: 'sentence', phrase: "It's ___.", sub: '비가 와요.', pic: 'rain', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['rainy', 'sunny', 'snowy', 'windy'], answer: 0, speak: "It's rainy.", explain: "비가 올 때는 It's rainy.예요. rain에 y를 붙여 rainy라고 해요." });
+
+  // Day 4 — 생활 대화 이어주기 (8)
+  addQ('bomin', { id: 'b-d4-1', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '민아', side: 'them', text: "Hello! I'm Mina. What's your name?" }, { who: '나', side: 'me', text: '___' }], choices: ["I'm Bomin.", "I'm fine.", "It's sunny.", 'Thank you.'], answer: 0, speak: "I'm Bomin.", explain: "이름을 물어보면 I'm + 내 이름으로 대답해요. I'm Bomin!" });
+  addQ('bomin', { id: 'b-d4-2', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '준호', side: 'them', text: 'How are you?' }, { who: '나', side: 'me', text: '___' }], choices: ["I'm fine, thank you.", "I'm nine.", "It's a cat.", 'Goodbye!'], answer: 0, speak: "I'm fine, thank you.", explain: "How are you?는 ‘어떻게 지내?’라는 뜻이에요. I'm fine, thank you.라고 대답해요." });
+  addQ('bomin', { id: 'b-d4-3', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', pic: 'apple', dialogue: [{ who: '민아', side: 'them', text: "What's this?" }, { who: '나', side: 'me', text: '___' }], choices: ["It's an apple.", "It's a cat.", "I'm fine.", "It's rainy."], answer: 0, speak: "It's an apple.", explain: "What's this?에는 It's + 물건으로 대답해요. 사과는 It's an apple!" });
+  addQ('bomin', { id: 'b-d4-4', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '친구', side: 'them', text: 'Thank you!' }, { who: '나', side: 'me', text: '___' }], choices: ["You're welcome.", 'Hello!', "I'm fine.", 'Good night.'], answer: 0, speak: "You're welcome.", explain: "고맙다는 말을 들으면 You're welcome! ‘천만에요’라고 대답해요." });
+  addQ('bomin', { id: 'b-d4-5', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '민아', side: 'them', text: 'Nice to meet you.' }, { who: '나', side: 'me', text: '___' }], choices: ['Nice to meet you, too.', 'Thank you.', 'See you.', "I'm sorry."], answer: 0, speak: 'Nice to meet you, too.', explain: '처음 만난 인사에는 too를 붙여서 Nice to meet you, too.라고 대답해요.' });
+  addQ('bomin', { id: 'b-d4-6', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', pic: 'rain', dialogue: [{ who: '친구', side: 'them', text: "How's the weather?" }, { who: '나', side: 'me', text: '___' }], choices: ["It's rainy.", "It's sunny.", "It's a pencil.", "I'm hungry."], answer: 0, speak: "It's rainy.", explain: "How's the weather?는 ‘날씨가 어때?’라는 뜻이에요. 비가 오면 It's rainy!" });
+  addQ('bomin', { id: 'b-d4-7', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', pic: 'clock', dialogue: [{ who: '선생님', side: 'them', text: 'What time is it?' }, { who: '나', side: 'me', text: '___' }], choices: ["It's three o'clock.", "It's a clock.", "It's sunny.", "I'm nine."], answer: 0, speak: "It's three o'clock.", explain: "시간을 물어보면 It's + 숫자 + o'clock이라고 해요. 시계를 보니 3시! It's three o'clock." });
+  addQ('bomin', { id: 'b-d4-8', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '친구', side: 'them', text: 'See you tomorrow!' }, { who: '나', side: 'me', text: '___' }], choices: ['See you!', 'Good morning!', "I'm fine.", "You're welcome."], answer: 0, speak: 'See you!', explain: "헤어질 때 ‘또 만나!’는 See you!라고 해요." });
+
+  function totalStampSlots() { return SETS.harum.length + SETS.bomin.length + 1; }
+
+  // ============================================================
+  //  Sound (AudioContext guarded) & speech (speechSynthesis guarded)
+  // ============================================================
+  var audioCtx = null;
+  function soundOn() { return store.get('sound_off') !== '1'; }
+  function getAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function tone(freq, start, dur, type, vol) {
+    var ctx = getAudio();
+    if (!ctx) return;
+    try {
+      var osc = ctx.createOscillator();
+      var g = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.value = freq;
+      var t0 = ctx.currentTime + (start || 0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.06, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.15));
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + (dur || 0.15) + 0.03);
+    } catch (e) {}
+  }
+  function playSound(kind) {
+    if (!soundOn()) return;
+    if (kind === 'correct') { tone(659.25, 0, 0.14, 'triangle', 0.07); tone(880, 0.09, 0.22, 'triangle', 0.07); }
+    else if (kind === 'wrong') { tone(392, 0, 0.16, 'sine', 0.05); tone(293.66, 0.12, 0.22, 'sine', 0.05); }
+    else if (kind === 'win') {
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, i * 0.11, 0.28, 'triangle', 0.065); });
+    }
+    else if (kind === 'stamp') { tone(170, 0, 0.12, 'square', 0.05); tone(540, 0.04, 0.2, 'triangle', 0.05); }
+    else if (kind === 'tap') { tone(660, 0, 0.05, 'sine', 0.03); }
+  }
+
+  function speechSupported() {
+    return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+  }
+
+  // ------------------------------------------------------------
+  //  Pronunciation audio
+  //  The iPhone app's web view has no speechSynthesis, so every
+  //  "발음 듣기" line ships as a small mp3 in audio/ (voice Aoede,
+  //  0.85x, trimmed). SPEAK_AUDIO_MAP is generated from the speak
+  //  strings of the question bank - keep the two in sync.
+  // ------------------------------------------------------------
+  var SPEAK_AUDIO_MAP = {
+    "A, a": "./audio/s00.mp3",
+    "B, b": "./audio/s01.mp3",
+    "G, g": "./audio/s02.mp3",
+    "M, m": "./audio/s03.mp3",
+    "S, s": "./audio/s04.mp3",
+    "T, t": "./audio/s05.mp3",
+    "apple": "./audio/s06.mp3",
+    "dog": "./audio/s07.mp3",
+    "cat": "./audio/s08.mp3",
+    "bus": "./audio/s09.mp3",
+    "sun": "./audio/s10.mp3",
+    "book": "./audio/s11.mp3",
+    "banana": "./audio/s12.mp3",
+    "orange": "./audio/s13.mp3",
+    "fish": "./audio/s14.mp3",
+    "red": "./audio/s15.mp3",
+    "blue": "./audio/s16.mp3",
+    "yellow": "./audio/s17.mp3",
+    "three": "./audio/s18.mp3",
+    "five": "./audio/s19.mp3",
+    "one": "./audio/s20.mp3",
+    "star": "./audio/s21.mp3",
+    "clock": "./audio/s22.mp3",
+    "house": "./audio/s23.mp3",
+    "Hello!": "./audio/s24.mp3",
+    "Thank you!": "./audio/s25.mp3",
+    "Goodbye!": "./audio/s26.mp3",
+    "Good morning!": "./audio/s27.mp3",
+    "How are you?": "./audio/s28.mp3",
+    "I'm fine, thank you.": "./audio/s29.mp3",
+    "school": "./audio/s30.mp3",
+    "friend": "./audio/s31.mp3",
+    "pencil": "./audio/s32.mp3",
+    "desk": "./audio/s33.mp3",
+    "family": "./audio/s34.mp3",
+    "weather": "./audio/s35.mp3",
+    "I like apples.": "./audio/s36.mp3",
+    "It's a cat.": "./audio/s37.mp3",
+    "It's sunny.": "./audio/s38.mp3",
+    "I have a pencil.": "./audio/s39.mp3",
+    "This is my desk.": "./audio/s40.mp3",
+    "I can see a dog.": "./audio/s41.mp3",
+    "Open your book.": "./audio/s42.mp3",
+    "It's rainy.": "./audio/s43.mp3",
+    "I'm Bomin.": "./audio/s44.mp3",
+    "It's an apple.": "./audio/s45.mp3",
+    "You're welcome.": "./audio/s46.mp3",
+    "Nice to meet you, too.": "./audio/s47.mp3",
+    "It's three o'clock.": "./audio/s48.mp3",
+    "See you!": "./audio/s49.mp3"
+  };
+
+  var speakAudio = null;
+  var speakSeq = 0;
+
+  function stopSpeaking() {
+    speakSeq++;
+    if (speakAudio) {
+      try { speakAudio.pause(); } catch (e1) {}
+    }
+    try {
+      if (speechSupported()) window.speechSynthesis.cancel();
+    } catch (e2) {}
+  }
+
+  function speakWithTTS(text) {
+    if (!speechSupported()) {
+      showToast('이 기기에서는 발음 듣기를 할 수 없어요.');
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.82;
+      u.pitch = 1.04;
+      try {
+        var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        var en = null;
+        for (var i = 0; i < voices.length; i++) {
+          if (voices[i].lang === 'en-US') { en = voices[i]; break; }
+        }
+        if (!en) {
+          for (var j = 0; j < voices.length; j++) {
+            if (voices[j].lang && voices[j].lang.indexOf('en') === 0) { en = voices[j]; break; }
+          }
+        }
+        if (en) u.voice = en;
+      } catch (e2) {}
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      showToast('발음을 들려주지 못했어요.');
+    }
+  }
+
+  // Plays the bundled clip for this line and starts it inside the tap that
+  // asked for it, so iOS lets the audio run. speechSynthesis is only a
+  // fallback for a line without a clip or a clip that will not play.
+  function speak(text) {
+    var src = Object.prototype.hasOwnProperty.call(SPEAK_AUDIO_MAP, text) ? SPEAK_AUDIO_MAP[text] : '';
+    if (!src) { speakWithTTS(text); return; }
+    try {
+      if (!speakAudio) {
+        speakAudio = new Audio();
+        speakAudio.preload = 'auto';
+      }
+      var seq = ++speakSeq;
+      var fallback = function () {
+        if (seq !== speakSeq) return;
+        try { speakAudio.onerror = null; speakAudio.pause(); } catch (e1) {}
+        speakWithTTS(text);
+      };
+      speakAudio.onerror = fallback;
+      try { speakAudio.pause(); } catch (e2) {}
+      speakAudio.src = src;
+      try { speakAudio.currentTime = 0; } catch (e3) {}
+      var played = speakAudio.play();
+      if (played && typeof played.then === 'function') played.then(null, fallback);
+    } catch (e) {
+      speakWithTTS(text);
+    }
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  // ============================================================
+  //  Backup / transfer between devices
+  // ============================================================
+  var BACKUP_APP = 'bomin-harum-english';
+  var BACKUP_VERSION = 1;
+  var TRANSFER_KEY_PREFIXES = ['harum_score_', 'bomin_score_', 'wrong_harum_', 'wrong_bomin_', 'stamp_'];
+  var TRANSFER_KEY_EXACT = ['coop_stars', 'sound_off'];
+
+  function isTransferKey(k) {
+    if (typeof k !== 'string' || !k) return false;
+    if (TRANSFER_KEY_EXACT.indexOf(k) >= 0) return true;
+    for (var i = 0; i < TRANSFER_KEY_PREFIXES.length; i++) {
+      if (k.indexOf(TRANSFER_KEY_PREFIXES[i]) === 0) return true;
+    }
+    return false;
+  }
+
+  function collectTransferData() {
+    var data = {};
+    var keys = store.keys();
+    for (var i = 0; i < keys.length; i++) {
+      if (!isTransferKey(keys[i])) continue;
+      var v = store.get(keys[i]);
+      if (typeof v === 'string') data[keys[i]] = v;
+    }
+    return data;
+  }
+
+  function transferStats(data) {
+    var stamps = 0, wrong = 0, keys = 0;
+    for (var k in data) {
+      if (!Object.prototype.hasOwnProperty.call(data, k)) continue;
+      keys++;
+      if (k === 'stamp_coop' || k.indexOf('stamp_harum_') === 0 || k.indexOf('stamp_bomin_') === 0) stamps++;
+      else if (k.indexOf('wrong_harum_') === 0 || k.indexOf('wrong_bomin_') === 0) wrong++;
+    }
+    return { stamps: stamps, wrong: wrong, keys: keys };
+  }
+
+  function buildBackupPayload() {
+    return {
+      app: BACKUP_APP,
+      version: BACKUP_VERSION,
+      exportedAt: new Date().toISOString(),
+      data: collectTransferData()
+    };
+  }
+
+  function parseBackupObject(obj) {
+    if (!obj || typeof obj !== 'object' || Object.prototype.toString.call(obj) === '[object Array]') {
+      return { ok: false, error: '백업 데이터가 아니에요.' };
+    }
+    if (obj.app !== BACKUP_APP) return { ok: false, error: '이 놀이터에서 만든 백업이 아니에요.' };
+    if (typeof obj.version !== 'number' || obj.version > BACKUP_VERSION) {
+      return { ok: false, error: '불러올 수 없는 백업 버전이에요.' };
+    }
+    var raw = obj.data;
+    if (!raw || typeof raw !== 'object' || Object.prototype.toString.call(raw) === '[object Array]') {
+      return { ok: false, error: '백업에 학습 기록이 없어요.' };
+    }
+    var data = {};
+    var count = 0;
+    for (var k in raw) {
+      if (!Object.prototype.hasOwnProperty.call(raw, k)) continue;
+      if (!isTransferKey(k)) continue;
+      var v = raw[k];
+      if (typeof v !== 'string' && typeof v !== 'number') continue;
+      v = String(v);
+      if (v.length > 200) continue;
+      data[k] = v;
+      count++;
+    }
+    if (!count) return { ok: false, error: '불러올 학습 기록이 없어요.' };
+    return { ok: true, data: data };
+  }
+
+  // UTF-8 safe Base64URL for the #save= link token.
+  function utf8ToBase64Url(str) {
+    var bytes = encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function (_, hex) {
+      return String.fromCharCode(parseInt(hex, 16));
+    });
+    return btoa(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function base64UrlToUtf8(token) {
+    var s = String(token).replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s);
+    var pct = '';
+    for (var i = 0; i < bin.length; i++) {
+      pct += '%' + ('0' + bin.charCodeAt(i).toString(16)).slice(-2);
+    }
+    return decodeURIComponent(pct);
+  }
+
+  function pageBaseUrl() {
+    try {
+      return String(window.location.href || '').split('#')[0].split('?')[0];
+    } catch (e) { return ''; }
+  }
+
+  function buildResumeLink() {
+    var payload = buildBackupPayload();
+    return pageBaseUrl() + '#save=' + utf8ToBase64Url(JSON.stringify(payload));
+  }
+
+  function readSaveToken() {
+    var hash = '', search = '';
+    try { hash = String(window.location.hash || ''); } catch (e1) {}
+    try { search = String(window.location.search || ''); } catch (e2) {}
+    var m = /[#&?]save=([^&]+)/.exec(hash);
+    if (!m) m = /[?&]save=([^&]+)/.exec(search);
+    if (!m) return '';
+    var token = m[1];
+    try { token = decodeURIComponent(token); } catch (e3) {}
+    return token;
+  }
+
+  function parseSaveToken(token) {
+    if (!token || !/^[A-Za-z0-9_-]+={0,2}$/.test(token)) {
+      return { ok: false, error: '이어하기 링크가 올바르지 않아요.' };
+    }
+    var json;
+    try { json = base64UrlToUtf8(token); } catch (e1) {
+      return { ok: false, error: '이어하기 링크가 손상됐어요.' };
+    }
+    var obj;
+    try { obj = JSON.parse(json); } catch (e2) {
+      return { ok: false, error: '이어하기 링크가 손상됐어요.' };
+    }
+    var res = parseBackupObject(obj);
+    if (res.ok) res.stats = transferStats(res.data);
+    return res;
+  }
+
+  function clearSaveFromUrl() {
+    try {
+      var url = String(window.location.href || '').split('#')[0];
+      url = url.replace(/([?&])save=[^&]*(&?)/, function (m, sep, tail) {
+        if (sep === '?' && tail === '&') return '?';
+        if (sep === '&' && tail === '') return '';
+        return sep;
+      });
+      url = url.replace(/[?&]$/, '');
+      if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', url);
+      }
+    } catch (e) {}
+  }
+
+  function applyTransferData(data) {
+    var keys = store.keys();
+    for (var i = 0; i < keys.length; i++) {
+      if (isTransferKey(keys[i])) store.del(keys[i]);
+    }
+    for (var k in data) {
+      if (Object.prototype.hasOwnProperty.call(data, k) && isTransferKey(k)) store.set(k, String(data[k]));
+    }
+    refreshStampCount();
+  }
+
+  function copyText(text, done) {
+    try {
+      var nav = window.navigator;
+      if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+        var p = nav.clipboard.writeText(text);
+        if (p && typeof p.then === 'function') {
+          p.then(function () { done(true); }, function () { done(false); });
+          return;
+        }
+        done(true);
+        return;
+      }
+    } catch (e) {}
+    done(false);
+  }
+
+  function makeTransferLink() {
+    var link;
+    try { link = buildResumeLink(); } catch (e) {
+      showToast('이어하기 링크를 만들지 못했어요.');
+      return;
+    }
+    state.transferLink = link;
+    render();
+    playSound('tap');
+    copyText(link, function (ok) {
+      showToast(ok ? '이어하기 링크를 복사했어요.' : '이어하기 링크를 만들었어요. 입력창을 눌러 복사해요.');
+    });
+  }
+
+  function copyTransferLink() {
+    if (!state.transferLink) return;
+    playSound('tap');
+    copyText(state.transferLink, function (ok) {
+      showToast(ok ? '이어하기 링크를 복사했어요.' : '링크를 복사하지 못했어요. 입력창을 길게 눌러 복사해요.');
+    });
+  }
+
+  function selectLinkInput(el) {
+    try {
+      if (typeof el.focus === 'function') el.focus();
+      if (typeof el.setSelectionRange === 'function') el.setSelectionRange(0, String(el.value || '').length);
+      else if (typeof el.select === 'function') el.select();
+    } catch (e) {}
+  }
+
+  function backupFileName() { return 'bomin-harum-backup-' + dateStr() + '.json'; }
+
+  function downloadBackupFile() {
+    try {
+      var text = JSON.stringify(buildBackupPayload(), null, 2);
+      var blob = new Blob([text], { type: 'application/json' });
+      var url = (window.URL || window.webkitURL).createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = backupFileName();
+      try { a.style.display = 'none'; } catch (e0) {}
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { document.body.removeChild(a); } catch (e2) {}
+        try { (window.URL || window.webkitURL).revokeObjectURL(url); } catch (e3) {}
+      }, 60000);
+      playSound('tap');
+      showToast('백업 파일을 저장했어요.');
+      return url;
+    } catch (e) {
+      showToast('백업 파일을 만들지 못했어요.');
+      return '';
+    }
+  }
+
+  function importBackupText(text) {
+    var obj;
+    try { obj = JSON.parse(String(text)); } catch (e) {
+      showToast('백업 파일을 읽을 수 없어요. JSON 파일이 맞는지 확인해 주세요.');
+      return false;
+    }
+    var res = parseBackupObject(obj);
+    if (!res.ok) {
+      showToast(res.error || '백업 파일이 올바르지 않아요.');
+      return false;
+    }
+    applyTransferData(res.data);
+    state.transferLink = null;
+    render();
+    playSound('win');
+    showToast('백업 파일에서 학습 기록을 불러왔어요.');
+    return true;
+  }
+
+  function onBackupFileChosen(e) {
+    var input = (e && e.target) ? e.target : document.getElementById('backupFileInput');
+    if (!input || !input.files || !input.files.length) return;
+    var file = input.files[0];
+    if (file.size && file.size > 200000) {
+      showToast('백업 파일이 너무 커요.');
+      try { input.value = ''; } catch (e1) {}
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      importBackupText(reader.result);
+      try { input.value = ''; } catch (e2) {}
+    };
+    reader.onerror = function () {
+      showToast('백업 파일을 읽지 못했어요.');
+      try { input.value = ''; } catch (e3) {}
+    };
+    reader.readAsText(file);
+  }
+
+  function pickBackupFile() {
+    var input = document.getElementById('backupFileInput');
+    if (!input || typeof input.click !== 'function') {
+      showToast('이 기기에서는 파일을 불러올 수 없어요.');
+      return;
+    }
+    try { input.click(); } catch (e) {
+      showToast('백업 파일 선택창을 열지 못했어요.');
+    }
+  }
+
+  function checkIncomingSave() {
+    var token = readSaveToken();
+    if (!token) return;
+    var res = parseSaveToken(token);
+    if (!res.ok) {
+      showToast(res.error || '이어하기 링크를 읽지 못했어요.');
+      clearSaveFromUrl();
+      return;
+    }
+    state.pendingTransfer = { source: 'link', data: res.data, stats: res.stats };
+    renderTransferModal();
+  }
+
+  function renderTransferModal() {
+    var modal = document.getElementById('transferModal');
+    if (!modal) return;
+    var p = state.pendingTransfer;
+    if (!p) {
+      modal.hidden = true;
+      modal.innerHTML = '';
+      if (document.body && document.body.classList) document.body.classList.remove('tm-open');
+      return;
+    }
+    var st = transferStats(p.data);
+    modal.innerHTML = '<div class="tm-card" role="dialog" aria-modal="true" aria-labelledby="tmTitle">' +
+      '<span class="role-chip">다른 기기에서 보낸 학습 기록</span>' +
+      '<h2 id="tmTitle">학습 기록을 불러올까요?</h2>' +
+      '<p class="tm-desc">다른 기기에서 보낸 학습 기록(도장 ' + st.stamps + '개, 오답 ' + st.wrong + '개)을 불러올까요?<br>불러오면 이 기기에 있던 학습 기록은 이 기록으로 바뀌어요.</p>' +
+      '<div class="tm-stats">' +
+        '<div class="stat"><b class="mono">' + st.stamps + '</b><span>도장</span></div>' +
+        '<div class="stat"><b class="mono">' + st.wrong + '</b><span>오답</span></div>' +
+      '</div>' +
+      '<div class="tm-actions">' +
+        '<button type="button" class="btn-primary btn-big" data-action="transfer-confirm">불러오기</button>' +
+        '<button type="button" class="btn-secondary btn-big" data-action="transfer-cancel">취소</button>' +
+      '</div>' +
+    '</div>';
+    modal.hidden = false;
+    if (document.body && document.body.classList) document.body.classList.add('tm-open');
+  }
+
+  function confirmTransfer() {
+    var p = state.pendingTransfer;
+    if (!p) { renderTransferModal(); return; }
+    applyTransferData(p.data);
+    if (p.source === 'link') clearSaveFromUrl();
+    state.pendingTransfer = null;
+    state.transferLink = null;
+    state.session = null;
+    renderTransferModal();
+    render();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    playSound('win');
+    showToast('학습 기록을 불러왔어요. 이어서 공부해요!');
+  }
+
+  function cancelTransfer() {
+    var p = state.pendingTransfer;
+    state.pendingTransfer = null;
+    renderTransferModal();
+    if (p && p.source === 'link') clearSaveFromUrl();
+    showToast('기존 기록을 그대로 둘게요.');
+  }
+
+  function transferCardHTML() {
+    var stats = transferStats(collectTransferData());
+    var link = state.transferLink || '';
+    var linkBox = '';
+    if (link) {
+      linkBox = '<div class="transfer-link-box">' +
+        '<label class="transfer-link-label" for="transferLinkInput">이어하기 링크 · 눌러서 전체 선택</label>' +
+        '<input type="text" id="transferLinkInput" class="transfer-link-input" readonly value="' + esc(link) + '" data-action="select-link" autocomplete="off" spellcheck="false">' +
+        '<button type="button" class="btn-secondary" data-action="copy-link">링크 복사</button>' +
+      '</div>';
+    }
+    return '<section class="transfer-card">' +
+      '<div class="transfer-head">' +
+        '<span class="book-avatar transfer-avatar">' + svgIcon('rocket') + '</span>' +
+        '<div class="book-title"><h3>다른 기기로 옮기기</h3>' +
+          '<p>학습 기록을 링크나 파일로 옮겨 이어서 공부해요.</p></div>' +
+      '</div>' +
+      '<div class="transfer-stats">' +
+        '<div class="stat"><b class="mono">' + stats.stamps + '</b><span>모은 도장</span></div>' +
+        '<div class="stat"><b class="mono">' + stats.wrong + '</b><span>틀린 문제</span></div>' +
+      '</div>' +
+      '<div class="transfer-actions">' +
+        '<button type="button" class="btn-primary btn-big" data-action="make-link">이어하기 링크 만들기</button>' +
+        linkBox +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn-secondary" data-action="save-backup">파일로 저장</button>' +
+          '<button type="button" class="btn-secondary" data-action="load-backup">파일에서 불러오기</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="transfer-hint">이어하기 링크를 다른 기기에서 열면, 그 기기에 있던 기록을 바꿔 불러올지 먼저 물어봐요. 파일로 저장한 백업(.json)도 같은 방법으로 불러올 수 있어요.</p>' +
+    '</section>';
+  }
+
+  // ============================================================
+  //  App state
+  // ============================================================
+  var state = { tab: 'harum', session: null, transferLink: null, pendingTransfer: null };
+
+  function prepareQuestion(q) {
+    var order = q.choices.map(function (_, i) { return i; });
+    return {
+      id: q.id, owner: q.owner, day: q.day, layout: q.layout,
+      prompt: q.prompt, choices: q.choices.slice(), answer: q.answer,
+      speak: q.speak, explain: q.explain,
+      letter: q.letter, letterTag: q.letterTag, word: q.word, meaning: q.meaning, ko: q.ko,
+      phrase: q.phrase, sub: q.sub,
+      pic: q.pic, color: q.color, count: q.count,
+      dialogue: q.dialogue,
+      order: shuffle(order)
+    };
+  }
+
+  function baseSession(o) {
+    return {
+      kind: o.kind, owner: o.owner || null, setId: o.setId || null,
+      title: o.title, questions: o.questions,
+      index: 0, answered: false, picked: null, results: [],
+      correctCount: 0, finished: false, graduated: 0, newStamp: false,
+      coop: o.kind === 'coop' ? { scores: { harum: 0, bomin: 0 }, stars: 0 } : null,
+      prevBest: null, newRecord: false, savedFinish: false
+    };
+  }
+
+  function startSetSession(owner, setId) {
+    var set = null;
+    for (var i = 0; i < SETS[owner].length; i++) {
+      if (SETS[owner][i].id === setId) { set = SETS[owner][i]; break; }
+    }
+    if (!set) return;
+    var qs = QUESTIONS[owner].filter(function (q) { return q.day === set.day; }).map(prepareQuestion);
+    state.session = baseSession({ kind: 'set', owner: owner, setId: setId, title: 'Day ' + set.day + ' · ' + set.title, questions: qs });
+    state.tab = owner;
+    afterStart();
+  }
+
+  function startDailySession(owner) {
+    var d = dateStr();
+    var setId = dailySetId(owner);
+    var qs = seededShuffle(QUESTIONS[owner], 'daily|' + owner + '|' + d).slice(0, 6).map(prepareQuestion);
+    state.session = baseSession({ kind: 'daily', owner: owner, setId: setId, title: '오늘의 한 판 · ' + nameOf(owner), questions: qs });
+    state.tab = owner;
+    afterStart();
+  }
+
+  function pickOneFromDays(owner, nDays) {
+    var days = [];
+    QUESTIONS[owner].forEach(function (q) { if (days.indexOf(q.day) === -1) days.push(q.day); });
+    var pickedDays = shuffle(days).slice(0, nDays);
+    return pickedDays.map(function (day) {
+      var pool = QUESTIONS[owner].filter(function (q) { return q.day === day; });
+      return pool[Math.floor(Math.random() * pool.length)];
+    });
+  }
+
+  function startCoopSession() {
+    var hs = pickOneFromDays('harum', 4).map(prepareQuestion);
+    var bs = pickOneFromDays('bomin', 4).map(prepareQuestion);
+    var qs = [];
+    for (var i = 0; i < 4; i++) { qs.push(hs[i]); qs.push(bs[i]); }
+    state.session = baseSession({ kind: 'coop', owner: null, setId: null, title: '함께 도전 · 별 모으기', questions: qs });
+    state.tab = 'coop';
+    afterStart();
+  }
+
+  function startReviewSession(owner) {
+    var wrong = getWrongQuestions(owner);
+    if (!wrong.length) return;
+    var qs = shuffle(wrong).map(prepareQuestion);
+    state.session = baseSession({ kind: 'review', owner: owner, setId: null, title: nameOf(owner) + '의 오답 복습', questions: qs });
+    state.tab = 'review';
+    afterStart();
+  }
+
+  function afterStart() {
+    playSound('tap');
+    render();
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+  }
+
+  function finishSession(s) {
+    if (s.savedFinish) return;
+    s.savedFinish = true;
+    if (s.kind === 'set') {
+      saveBestScore(s.owner, s.setId, s.correctCount);
+      s.newStamp = awardStamp(s.owner, s.setId);
+    } else if (s.kind === 'daily') {
+      saveBestScore(s.owner, s.setId, s.correctCount);
+    } else if (s.kind === 'coop') {
+      var prevRaw = store.get('coop_stars');
+      var prev = prevRaw === null ? null : getCoopBest();
+      s.prevBest = prev;
+      if (prev === null || s.coop.stars > prev) {
+        store.set('coop_stars', s.coop.stars);
+        s.newRecord = prev === null ? s.coop.stars > 0 : true;
+      }
+      s.newStamp = awardStamp('coop', null);
+    }
+  }
+
+  function chooseAnswer(origIdx) {
+    var s = state.session;
+    if (!s || s.answered) return;
+    if (typeof origIdx !== 'number' || isNaN(origIdx)) return;
+    stopSpeaking();
+    var q = s.questions[s.index];
+    if (origIdx < 0 || origIdx >= q.choices.length) return;
+    var correct = origIdx === q.answer;
+    s.answered = true;
+    s.picked = origIdx;
+    s.results.push({ q: q, picked: origIdx, correct: correct });
+    if (correct) {
+      s.correctCount++;
+      if (s.kind === 'coop') {
+        s.coop.scores[q.owner]++;
+        s.coop.stars++;
+      }
+      if (s.kind === 'review') {
+        var key = wrongKey(s.owner, q.id);
+        if (store.get(key) !== null) {
+          store.del(key);
+          s.graduated++;
+        }
+      }
+      playSound('correct');
+    } else {
+      playSound('wrong');
+      if (s.kind === 'set' || s.kind === 'daily' || s.kind === 'coop') {
+        store.set(wrongKey(q.owner, q.id), '1');
+      }
+      // review mode: wrong answers stay in the wrong list
+    }
+    if (s.index === s.questions.length - 1) finishSession(s);
+    render();
+    scrollToFeedback();
+  }
+
+  function nextQuestion() {
+    var s = state.session;
+    if (!s || !s.answered) return;
+    stopSpeaking();
+    if (s.index < s.questions.length - 1) {
+      s.index++;
+      s.answered = false;
+      s.picked = null;
+      playSound('tap');
+      render();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+    } else {
+      s.finished = true;
+      playSound('win');
+      render();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+    }
+  }
+
+  function exitQuiz() {
+    stopSpeaking();
+    state.session = null;
+    playSound('tap');
+    render();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function retrySession() {
+    var s = state.session;
+    if (!s) return;
+    if (s.kind === 'set') startSetSession(s.owner, s.setId);
+    else if (s.kind === 'daily') startDailySession(s.owner);
+    else if (s.kind === 'coop') startCoopSession();
+    else if (s.kind === 'review') {
+      var wrong = getWrongQuestions(s.owner);
+      if (wrong.length) startReviewSession(s.owner);
+      else { state.session = null; state.tab = 'review'; render(); try { window.scrollTo(0, 0); } catch (e) {} }
+    }
+  }
+
+  function scrollToFeedback() {
+    try {
+      var raf = window.requestAnimationFrame || function (fn) { setTimeout(fn, 16); };
+      raf(function () {
+        var fb = document.querySelector('.feedback');
+        if (fb && fb.scrollIntoView) {
+          try { fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { fb.scrollIntoView(false); }
+        }
+      });
+    } catch (e) {}
+  }
+
+  // ============================================================
+  //  Rendering helpers
+  // ============================================================
+  function picHTML(q, extraCls) {
+    var cls = 'pic' + (extraCls ? ' ' + extraCls : '');
+    var style = q.color ? ' style="color:' + esc(q.color) + '"' : '';
+    return '<svg class="' + cls + '" viewBox="0 0 120 120" aria-hidden="true"' + style + '><use href="#i-' + q.pic + '"/></svg>';
+  }
+
+  function tilesHTML(word) {
+    if (!word) return '';
+    var trimmed = String(word).trim();
+    var parts = trimmed.indexOf(' ') !== -1 ? trimmed.split(/\s+/) : trimmed.split('');
+    var tiles = parts.map(function (p) {
+      if (p === '_') return '<span class="tile blank">?</span>';
+      return '<span class="tile">' + esc(p) + '</span>';
+    }).join('');
+    return '<div class="word-row" aria-label="' + esc(trimmed.replace(/_/g, '?')) + '">' + tiles + '</div>';
+  }
+
+  function phraseWithBlank(text) {
+    return esc(text).replace(/_{2,}/g, '<span class="blank"></span>');
+  }
+
+  function dialogueHTML(q) {
+    var rows = (q.dialogue || []).map(function (d) {
+      var isMe = d.side === 'me';
+      var who = String(d.who || '');
+      var bubble = esc(d.text).replace(/_{2,}/g, '<span class="blank"></span>');
+      var avatar = '<span class="dlg-avatar' + (isMe ? ' me' : '') + '">' + esc(who.slice(0, 1)) + '</span>';
+      return '<div class="dlg-row ' + (isMe ? 'me' : 'them') + '">' +
+        (!isMe ? avatar : '') +
+        '<div class="dlg-col"><span class="dlg-name">' + esc(who) + '</span><div class="dlg-bubble">' + bubble + '</div></div>' +
+        (isMe ? avatar : '') +
+      '</div>';
+    }).join('');
+    return '<div class="dialogue">' + rows + '</div>';
+  }
+
+  function stageHTML(q) {
+    if (q.ko) {
+      return '<div class="stage"><div class="letter-card"><span class="letter-big ko-big">' + esc(q.ko) + '</span><span class="letter-tag">영어로 바꿔 볼까요?</span></div></div>';
+    }
+    switch (q.layout) {
+      case 'letter':
+        return '<div class="stage"><div class="letter-card"><span class="letter-big">' + esc(q.letter) + '</span><span class="letter-tag">' + esc(q.letterTag || '') + '</span></div></div>';
+      case 'phonics':
+        return '<div class="stage">' + picHTML(q) + tilesHTML(q.word) + '</div>';
+      case 'picture':
+        return '<div class="stage">' + picHTML(q) + '</div>';
+      case 'color':
+        return '<div class="stage">' + picHTML(q) + '</div>';
+      case 'count': {
+        var n = Math.max(1, q.count || 1);
+        var items = '';
+        for (var i = 0; i < n; i++) {
+          items += '<svg class="pic" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-' + q.pic + '"/></svg>';
+        }
+        return '<div class="stage"><div class="count-row count-' + Math.min(n, 5) + '">' + items + '</div></div>';
+      }
+      case 'phrase':
+        return '<div class="stage"><div class="phrase-bubble">' + esc(q.phrase) + '</div></div>';
+      case 'spell':
+        return '<div class="stage">' + (q.meaning ? '<span class="meaning-chip">뜻: ' + esc(q.meaning) + '</span>' : '') + tilesHTML(q.word) + '</div>';
+      case 'sentence':
+        return '<div class="stage sentence-stage">' +
+          (q.pic ? picHTML(q, 'stage-pic') : '') +
+          '<div class="phrase-bubble sentence">' + phraseWithBlank(q.phrase) + '</div>' +
+          (q.sub ? '<p class="sub-ko">' + esc(q.sub) + '</p>' : '') +
+        '</div>';
+      case 'dialogue':
+        return '<div class="stage">' + (q.pic ? picHTML(q, 'stage-pic') : '') + dialogueHTML(q) + '</div>';
+      default:
+        return '';
+    }
+  }
+
+  function coopGaugeHTML(s) {
+    var total = s.questions.length;
+    var stars = s.coop.stars;
+    var pct = 4 + (stars / total) * 92;
+    var slots = '';
+    for (var i = 0; i < total; i++) {
+      slots += '<svg class="gstar' + (i < stars ? ' on' : '') + '" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-star"/></svg>';
+    }
+    return '<div class="gauge" aria-label="모은 합동 별 ' + stars + '개, 모두 ' + total + '개">' +
+      '<div class="gauge-sky"><div class="gauge-rocket" style="left:' + pct.toFixed(1) + '%"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-rocket"/></svg></div></div>' +
+      '<div class="gauge-track">' + slots + '</div>' +
+      '<div class="gauge-label"><span>합동 별</span><b class="mono">' + stars + ' / ' + total + '</b></div>' +
+    '</div>';
+  }
+
+  function promptBoxHTML() {
+    return '<div class="prompt-box">' +
+      '<p>문제가 더 필요하거나, 오늘 기록으로 다음 레벨을 받고 싶다면?</p>' +
+      '<a class="prompt-link" href="prompt:보민·하름 영어 학습 기록 보고 다음 레벨 문제도 만들어줘">다음 레벨 문제 더 받기</a>' +
+      '<span class="prompt-hint">누르면 바바쯔에게 보낼 말이 채워져요. 보내면 기록을 보고 새 문제를 만들어 줘요.</span>' +
+    '</div>';
+  }
+
+  // ---------- Quiz view ----------
+  function renderQuizView() {
+    var s = state.session;
+    var q = s.questions[s.index];
+    var total = s.questions.length;
+    var theme = s.kind === 'coop' ? q.owner : (s.kind === 'review' ? 'review' : s.owner);
+    var answered = s.answered;
+    var correct = answered && s.picked === q.answer;
+
+    var progressHTML;
+    if (s.kind === 'coop') {
+      progressHTML = coopGaugeHTML(s);
+    } else {
+      var segs = s.questions.map(function (_, i) {
+        var cls = 'seg';
+        if (i < s.results.length) cls += s.results[i].correct ? ' ok' : ' bad';
+        if (i === s.index) cls += ' now';
+        return '<span class="' + cls + '"></span>';
+      }).join('');
+      progressHTML = '<div class="dots" aria-hidden="true">' + segs + '</div>';
+    }
+
+    var turnHTML = '';
+    if (s.kind === 'coop') {
+      var who = q.owner;
+      turnHTML = '<div class="turn-banner turn-' + who + '">' +
+        '<span class="turn-avatar">' + svgIcon(who === 'harum' ? 'chick' : 'owl') + '</span>' +
+        '<span class="turn-copy"><b>' + (who === 'harum' ? '하름 차례!' : '보민 차례!') + '</b>' +
+        '<span>' + (who === 'harum' ? '그림을 잘 보고 골라 봐요' : '문장과 스펠링, 차분히 골라 봐요') + '</span></span>' +
+      '</div>';
+    }
+
+    var hasLong = q.choices.some(function (c) { return String(c).length > 12; });
+    var allShort = q.choices.every(function (c) { return String(c).length <= 2; });
+    var choiceCls = 'choices' + (hasLong ? ' long' : '') + (allShort ? ' letters' : '');
+
+    var buttons = q.order.map(function (origIdx) {
+      var cls = 'choice';
+      if (answered) {
+        if (origIdx === q.answer) cls += ' correct';
+        else if (origIdx === s.picked) cls += ' wrong';
+        else cls += ' dim';
+      }
+      return '<button type="button" class="' + cls + '" data-action="choose" data-idx="' + origIdx + '"' + (answered ? ' disabled' : '') + '>' + esc(q.choices[origIdx]) + '</button>';
+    }).join('');
+
+    var feedbackHTML = '';
+    if (answered) {
+      var extra = '';
+      if (s.kind === 'review') {
+        extra = correct ? '🎓 오답 노트에서 졸업했어요! 이제 틀린 목록에서 빠져요.' : '아직 오답 노트에 남아 있어요. 나중에 다시 도전해 봐요!';
+      } else if (s.kind === 'coop') {
+        extra = correct ? '⭐ 별 1개를 모았어요!' : '별은 아쉽게 놓쳤지만, 오답 노트에 담아 둘게요.';
+      } else {
+        extra = correct ? '' : '틀린 문제는 오답 복습 노트에 저장했어요.';
+      }
+      var nextLabel;
+      if (s.index === total - 1) {
+        nextLabel = s.kind === 'coop' ? '임무 결과 보기' : (s.kind === 'review' ? '복습 결과 보기' : '결과 보기');
+      } else if (s.kind === 'coop') {
+        nextLabel = s.questions[s.index + 1].owner === 'harum' ? '하름에게 넘기기 →' : '보민에게 넘기기 →';
+      } else {
+        nextLabel = '다음 문제 →';
+      }
+      var title = correct ? (s.kind === 'review' ? '졸업! 딱 맞았어요!' : '딱 맞았어요!') : '아쉬워요, 조금만 더!';
+      feedbackHTML = '<div class="feedback ' + (correct ? 'good' : 'bad') + '" role="status">' +
+        '<p class="fb-title">' + title + '</p>' +
+        (!correct ? '<p class="fb-answer">정답은 <b>' + esc(q.choices[q.answer]) + '</b></p>' : '') +
+        '<p class="fb-explain">' + esc(q.explain) + '</p>' +
+        (extra ? '<p class="fb-extra">' + extra + '</p>' : '') +
+        '<button type="button" class="btn-primary fb-next" data-action="next">' + nextLabel + '</button>' +
+      '</div>';
+    }
+
+    return '<section class="quiz quiz--' + theme + '">' +
+      '<div class="quiz-head">' +
+        '<button type="button" class="btn-ghost" data-action="exit-quiz">← 그만하기</button>' +
+        '<div class="quiz-meta"><span class="quiz-set">' + esc(s.title) + '</span><span class="quiz-count mono">' + (s.index + 1) + ' / ' + total + '</span></div>' +
+      '</div>' +
+      progressHTML +
+      turnHTML +
+      '<article class="qcard">' +
+        stageHTML(q) +
+        '<p class="prompt">' + esc(q.prompt) + '</p>' +
+        (q.speak ? '<button type="button" class="say-btn" data-action="say"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-speaker"/></svg><span>발음 듣기</span></button>' : '') +
+        '<div class="' + choiceCls + '" role="group" aria-label="보기">' + buttons + '</div>' +
+        feedbackHTML +
+      '</article>' +
+    '</section>';
+  }
+
+  // ---------- Course view ----------
+  function setCardHTML(owner, set) {
+    var score = getScore(owner, set.id);
+    var total = QUESTIONS[owner].filter(function (q) { return q.day === set.day; }).length;
+    var stampDate = getStamp(owner, set.id);
+    var icon;
+    if (set.icon.indexOf('i-') === 0) icon = svgIcon(set.icon.slice(2));
+    else icon = '<span class="icon-text">' + esc(set.icon) + '</span>';
+    return '<button type="button" class="set-card" style="--set:' + set.color + '" data-action="start-set" data-owner="' + owner + '" data-set="' + set.id + '">' +
+      '<span class="set-top"><span class="day-chip">DAY ' + set.day + '</span>' +
+        (stampDate ? '<span class="set-stamp-mark">' + svgIcon('star') + '도장 완료</span>' : '') +
+      '</span>' +
+      '<span class="set-icon">' + icon + '</span>' +
+      '<span class="set-title">' + esc(set.title) + '</span>' +
+      '<span class="set-sub">' + esc(set.sub) + '</span>' +
+      '<span class="set-foot">' +
+        '<span class="score-chip' + (score === null ? ' new' : '') + '">' + (score !== null ? '최고 ' + score + '/' + total : '아직 안 풀었어요') + '</span>' +
+        '<span class="q-count mono">' + total + '문제</span>' +
+      '</span>' +
+    '</button>';
+  }
+
+  function dailyCardHTML(owner) {
+    var id = dailySetId(owner);
+    var score = getScore(owner, id);
+    var accent = owner === 'harum' ? 'var(--harum)' : 'var(--bomin)';
+    return '<button type="button" class="daily-card" style="--set:' + accent + '" data-action="start-daily" data-owner="' + owner + '">' +
+      '<span class="daily-icon">' + svgIcon('dice') + '</span>' +
+      '<span class="daily-body">' +
+        '<span class="daily-title">오늘의 한 판 <span class="daily-date">' + esc(koreanDate(new Date())) + '</span></span>' +
+        '<span class="daily-sub">' + nameOf(owner) + ' 코스 전체에서 6문제가 골고루 나와요' + (score !== null ? ' · 오늘 최고 ' + score + '/6' : '') + '</span>' +
+      '</span>' +
+      '<span class="daily-go">' + (score !== null ? '한 번 더!' : '도전!') + '</span>' +
+    '</button>';
+  }
+
+  function renderCourseView(owner) {
+    var cfg = COURSE[owner];
+    var sets = SETS[owner];
+    var stampsEarned = 0, triedDays = 0;
+    sets.forEach(function (set) {
+      if (getStamp(owner, set.id)) stampsEarned++;
+      if (getScore(owner, set.id) !== null) triedDays++;
+    });
+    var cards = sets.map(function (set) { return setCardHTML(owner, set); }).join('');
+    return '<section class="hero hero-' + owner + ' quiz--' + owner + '">' +
+        '<div class="hero-mascot">' + svgIcon(cfg.mascot) + '</div>' +
+        '<div class="hero-copy">' +
+          '<span class="role-chip">' + esc(cfg.role) + '</span>' +
+          '<h2>' + esc(cfg.heroTitle) + '</h2>' +
+          '<p>' + esc(cfg.heroDesc) + '</p>' +
+        '</div>' +
+        '<div class="hero-stats">' +
+          '<div class="stat"><b class="mono">' + stampsEarned + '<span class="stat-of">/' + sets.length + '</span></b><span>모은 도장</span></div>' +
+          '<div class="stat"><b class="mono">' + triedDays + '<span class="stat-of">/' + sets.length + '</span></b><span>도전한 Day</span></div>' +
+        '</div>' +
+      '</section>' +
+      '<div class="section-head"><h3>Day별 문제</h3><span class="section-note">' + esc(cfg.sectionNote) + '</span></div>' +
+      '<div class="set-grid set-grid--' + sets.length + '">' + cards + '</div>' +
+      dailyCardHTML(owner);
+  }
+
+  // ---------- Coop view ----------
+  function renderCoopView() {
+    var best = getCoopBest();
+    var stampDate = getStamp('coop', null);
+    return '<section class="hero hero-coop quiz--coop">' +
+        '<div class="hero-mascot duo" aria-hidden="true">' +
+          '<span class="duo-face">' + svgIcon('chick') + '</span>' +
+          '<span class="duo-plus">+</span>' +
+          '<span class="duo-face">' + svgIcon('owl') + '</span>' +
+        '</div>' +
+        '<div class="hero-copy">' +
+          '<span class="role-chip">보민 × 하름 협동 릴레이</span>' +
+          '<h2>함께 도전! 로켓 별 모으기</h2>' +
+          '<p>하름 차례와 보민 차례를 번갈아! 둘이 모은 별로 로켓을 하늘로 날려 보내요.</p>' +
+        '</div>' +
+        '<div class="hero-stats">' +
+          '<div class="stat"><b class="mono">' + best + '<span class="stat-of">/8</span></b><span>최고 합동 별</span></div>' +
+          '<div class="stat"><b class="mono">' + (stampDate ? '1' : '0') + '<span class="stat-of">/1</span></b><span>함께 도전 도장</span></div>' +
+        '</div>' +
+      '</section>' +
+      '<section class="mission-card">' +
+        '<div class="mission-art" aria-hidden="true">' +
+          '<div class="mission-sky">' +
+            '<span class="mission-spark s1">' + svgIcon('star') + '</span>' +
+            '<span class="mission-spark s2">' + svgIcon('star') + '</span>' +
+            '<span class="mission-spark s3">' + svgIcon('star') + '</span>' +
+            '<span class="mission-spark s4">' + svgIcon('star') + '</span>' +
+            '<span class="mission-rocket">' + svgIcon('rocket') + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mission-body">' +
+          '<h3>임무는 이렇게 진행돼요</h3>' +
+          '<ol class="mission-steps">' +
+            '<li><span class="step-num">1</span><span><b class="turn-inline harum">하름 차례</b>그림·단어 4문제를 풀어요.</span></li>' +
+            '<li><span class="step-num">2</span><span><b class="turn-inline bomin">보민 차례</b>문장·스펠링 4문제를 풀어요.</span></li>' +
+            '<li><span class="step-num">3</span><span>둘이 별을 모아 <b>로켓</b>을 발사해요! 맞힌 문제만큼 별이 쌓여요.</span></li>' +
+          '</ol>' +
+          '<button type="button" class="btn-primary btn-big" data-action="start-coop">함께 출발! →</button>' +
+        '</div>' +
+      '</section>';
+  }
+
+  // ---------- Review view ----------
+  function wrongItemHTML(q) {
+    var icon;
+    if (q.layout === 'letter') {
+      icon = '<span class="wrong-letter">' + esc(q.letter) + '</span>';
+    } else if (q.layout === 'count') {
+      icon = '<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-' + q.pic + '"/></svg><span class="wrong-times">×' + q.count + '</span>';
+    } else if (q.pic && (q.layout === 'picture' || q.layout === 'color' || q.layout === 'phonics' || q.layout === 'sentence' || q.layout === 'dialogue')) {
+      var style = q.color ? ' style="color:' + esc(q.color) + '"' : '';
+      icon = '<svg viewBox="0 0 120 120" aria-hidden="true"' + style + '><use href="#i-' + q.pic + '"/></svg>';
+    } else if (q.layout === 'spell') {
+      icon = svgIcon('pencil');
+    } else if (q.layout === 'sentence') {
+      icon = svgIcon('lines');
+    } else if (q.layout === 'dialogue') {
+      icon = svgIcon('bubble');
+    } else if (q.layout === 'phrase') {
+      icon = svgIcon('bubble');
+    } else {
+      icon = svgIcon('pencil');
+    }
+    return '<li class="wrong-item">' +
+      '<span class="wrong-icon">' + icon + '</span>' +
+      '<span class="wrong-body">' +
+        '<span class="wrong-prompt">' + esc(q.prompt) + '</span>' +
+        '<span class="wrong-answer">정답 <b>' + esc(q.choices[q.answer]) + '</b></span>' +
+      '</span>' +
+    '</li>';
+  }
+
+  function wrongBlockHTML(owner, list) {
+    var name = nameOf(owner);
+    var head = '<div class="wrong-head">' +
+      '<span class="wrong-owner"><span class="owner-avatar">' + svgIcon(owner === 'harum' ? 'chick' : 'owl') + '</span>' + name + '의 복습 노트</span>' +
+      '<span class="wrong-count mono">' + list.length + '문제</span>' +
+    '</div>';
+    if (!list.length) {
+      return '<section class="wrong-block quiz--' + owner + '">' + head +
+        '<p class="wrong-empty">' + name + '은 틀린 문제가 없어요. 완벽해요!</p>' +
+      '</section>';
+    }
+    var items = list.map(wrongItemHTML).join('');
+    return '<section class="wrong-block quiz--' + owner + '">' + head +
+      '<ul class="wrong-list">' + items + '</ul>' +
+      '<button type="button" class="btn-primary btn-big" data-action="start-review" data-owner="' + owner + '">' + name + ', ' + list.length + '문제 다시 풀기 →</button>' +
+    '</section>';
+  }
+
+  function renderReviewView() {
+    var lists = { harum: getWrongQuestions('harum'), bomin: getWrongQuestions('bomin') };
+    var total = lists.harum.length + lists.bomin.length;
+    if (!total) {
+      return '<section class="hero hero-review quiz--review">' +
+          '<div class="hero-mascot">' + svgIcon('heart') + '</div>' +
+          '<div class="hero-copy">' +
+            '<span class="role-chip">오답 복습 노트</span>' +
+            '<h2>틀린 문제가 하나도 없어요!</h2>' +
+            '<p>새 문제를 풀다가 틀리면 여기에 차곡차곡 모여요. 다시 맞히면 오답 노트에서 졸업!</p>' +
+          '</div>' +
+        '</section>' +
+        '<div class="empty-card">' +
+          '<div class="empty-art" aria-hidden="true">' + svgIcon('book') + '</div>' +
+          '<p>오늘도 완벽해요! 새 문제에 도전해 볼까요?</p>' +
+          '<div class="btn-row">' +
+            '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="harum">하름 코스 가기</button>' +
+            '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="bomin">보민 코스 가기</button>' +
+          '</div>' +
+        '</div>' +
+        promptBoxHTML();
+    }
+    return '<section class="hero hero-review quiz--review">' +
+        '<div class="hero-mascot">' + svgIcon('book') + '</div>' +
+        '<div class="hero-copy">' +
+          '<span class="role-chip">오답 복습 노트</span>' +
+          '<h2>틀린 문제를 다시 맞혀 볼까요?</h2>' +
+          '<p>틀린 문제는 여기에 모여요. 다시 맞히면 오답 노트에서 졸업! 지금은 모두 ' + total + '문제예요.</p>' +
+        '</div>' +
+        '<div class="hero-stats">' +
+          '<div class="stat"><b class="mono">' + lists.harum.length + '</b><span>하름 오답</span></div>' +
+          '<div class="stat"><b class="mono">' + lists.bomin.length + '</b><span>보민 오답</span></div>' +
+        '</div>' +
+      '</section>' +
+      wrongBlockHTML('harum', lists.harum) +
+      wrongBlockHTML('bomin', lists.bomin) +
+      promptBoxHTML();
+  }
+
+  // ---------- Stamp board view ----------
+  function stampMarkup(color, dayLabel, name, extraCls) {
+    return '<div class="stamp ' + (extraCls || '') + '" style="--sc:' + color + '">' +
+      '<span class="stamp-day">' + esc(dayLabel) + '</span>' +
+      '<span class="stamp-name">' + esc(name) + '</span>' +
+      '<span class="stamp-star">★</span>' +
+    '</div>';
+  }
+
+  function stampBookHTML(owner) {
+    var sets = SETS[owner];
+    var earned = 0;
+    var slots = sets.map(function (set) {
+      var date = getStamp(owner, set.id);
+      var on = !!date;
+      if (on) earned++;
+      var stamp = on
+        ? stampMarkup(set.color, 'DAY ' + set.day, set.stampName, '')
+        : '<div class="stamp is-locked"><span class="stamp-day">DAY ' + set.day + '</span><span class="stamp-q">?</span></div>';
+      return '<div class="stamp-slot' + (on ? ' is-on' : '') + '">' + stamp +
+        '<span class="slot-title">' + esc(set.title) + '</span>' +
+        '<span class="slot-sub">' + (on ? formatShortDate(date) + ' 받음' : '아직 없어요') + '</span>' +
+      '</div>';
+    }).join('');
+    return '<section class="book ' + (sets.length === 6 ? 'book--6' : 'book--4') + ' quiz--' + owner + '">' +
+      '<div class="book-head">' +
+        '<span class="book-avatar">' + svgIcon(owner === 'harum' ? 'chick' : 'owl') + '</span>' +
+        '<div class="book-title"><h3>' + nameOf(owner) + '의 도장판</h3>' +
+          '<p>' + (owner === 'harum' ? '알파벳부터 인사말까지, 6개 도장을 모아 봐요!' : '단어부터 대화까지, 4개 도장을 모아 봐요!') + '</p></div>' +
+        '<span class="book-count mono">' + earned + '/' + sets.length + '</span>' +
+      '</div>' +
+      '<div class="slots">' + slots + '</div>' +
+    '</section>';
+  }
+
+  function coopStampHTML() {
+    var date = getStamp('coop', null);
+    var on = !!date;
+    var best = getCoopBest();
+    var stamp = on
+      ? stampMarkup('#8B5CF6', 'TOGETHER', '함께 도전', '')
+      : '<div class="stamp is-locked"><span class="stamp-day">TOGETHER</span><span class="stamp-q">?</span></div>';
+    return '<section class="book book--coop quiz--coop">' +
+      '<div class="book-head">' +
+        '<span class="book-avatar">' + svgIcon('rocket') + '</span>' +
+        '<div class="book-title"><h3>함께 도전 도장</h3><p>둘이 힘을 합쳐 함께 도전을 마치면 받는 보너스 도장!</p></div>' +
+        '<span class="book-count mono">' + (on ? 1 : 0) + '/1</span>' +
+      '</div>' +
+      '<div class="coop-stamp-body">' +
+        '<div class="stamp-slot' + (on ? ' is-on' : '') + '">' + stamp +
+          '<span class="slot-title">함께 도전</span>' +
+          '<span class="slot-sub">' + (on ? formatShortDate(date) + ' 받음' : '아직 없어요') + '</span>' +
+        '</div>' +
+        '<div class="coop-stamp-info">' +
+          '<p class="coop-best">최고 합동 별 <b>' + best + ' / 8</b></p>' +
+          '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="coop">함께 도전하러 가기 →</button>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderStampsView() {
+    var total = countStamps();
+    var slots = totalStampSlots();
+    return '<section class="hero hero-stamps">' +
+        '<div class="hero-mascot">' + svgIcon('medal') + '</div>' +
+        '<div class="hero-copy">' +
+          '<span class="role-chip">형제 도장판</span>' +
+          '<h2>모은 도장을 모아 봐요!</h2>' +
+          '<p>Day를 끝낼 때마다 도장이 쾅! 지금까지 모두 <b class="mono">' + total + ' / ' + slots + '</b>개를 모았어요.</p>' +
+        '</div>' +
+      '</section>' +
+      '<div class="stamp-books">' +
+        stampBookHTML('harum') +
+        stampBookHTML('bomin') +
+        coopStampHTML() +
+      '</div>' +
+      transferCardHTML();
+  }
+
+  // ---------- Result views ----------
+  function praiseFor(owner, score, outOf) {
+    if (owner === 'harum') {
+      if (score >= outOf) return '그림도 단어도 척척! 오늘의 그림 박사님!';
+      if (score === outOf - 1) return '별을 세 개나 모을 만큼 멋졌어요!';
+      if (score >= 2) return '그림을 잘 찾았어요! 다음엔 별을 더 모아 봐요.';
+      return '끝까지 도전한 하름이가 정말 멋져요!';
+    }
+    if (score >= outOf) return '문장과 스펠링이 술술! 오늘의 문장 마법사님!';
+    if (score === outOf - 1) return '어려운 문장을 거의 다 맞혔어요!';
+    if (score >= 2) return '차근차근 잘 풀었어요! 다음엔 별을 더 모아 봐요.';
+    return '포기하지 않고 끝까지 푼 보민이가 멋져요!';
+  }
+
+  function coopBadge(stars, total) {
+    if (stars >= total) return { name: '완벽 발사 배지', desc: '모든 문제를 맞혔어요! 로켓이 하늘 높이 날아올랐어요.' };
+    if (stars >= total - 2) return { name: '씽씽 로켓 배지', desc: '거의 다 맞혔어요! 로켓이 힘차게 솟아올라요.' };
+    if (stars >= Math.ceil(total / 2)) return { name: '반짝반짝 별 배지', desc: '둘이 힘을 합쳐 별을 가득 모았어요.' };
+    return { name: '함께라서 좋은 배지', desc: '끝까지 함께 도전했어요. 다음에는 별을 더 모아 봐요.' };
+  }
+
+  function renderSetResult(s) {
+    var total = s.questions.length;
+    var correct = s.correctCount;
+    var isDaily = s.kind === 'daily';
+    var owner = s.owner;
+    var set = null;
+    if (!isDaily) {
+      for (var i = 0; i < SETS[owner].length; i++) { if (SETS[owner][i].id === s.setId) set = SETS[owner][i]; }
+    }
+    var praise;
+    if (correct === total) praise = '완벽해요! 오늘의 만점 별박사예요!';
+    else if (correct >= Math.ceil(total * 0.8)) praise = '정말 잘했어요! 별을 가득 모았어요.';
+    else if (correct >= Math.ceil(total / 2)) praise = '좋아요! 한 번 더 하면 더 잘할 거예요.';
+    else praise = '끝까지 풀어낸 게 최고예요! 복습에서 다시 만나요.';
+
+    var wrongCount = total - correct;
+    var starsHTML = '';
+    for (var k = 0; k < total; k++) {
+      starsHTML += '<svg class="score-star' + (k < correct ? ' on' : '') + '" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-star"/></svg>';
+    }
+
+    var stampHTML = '';
+    if (!isDaily && set) {
+      var stamp = stampMarkup(set.color, 'DAY ' + set.day, set.stampName, 'big' + (s.newStamp ? ' is-new' : ''));
+      stampHTML = '<div class="stamp-land">' + stamp +
+        '<p class="stamp-msg">' + (s.newStamp ? '새 도장이 쾅! 도장판에 차곡차곡 모여요.' : '이미 받은 도장이에요. 또 풀어 봐서 멋져요!') + '</p>' +
+      '</div>';
+    }
+
+    var nextSet = null;
+    if (!isDaily && set) {
+      var idx = SETS[owner].indexOf(set);
+      if (idx >= 0 && idx < SETS[owner].length - 1) nextSet = SETS[owner][idx + 1];
+    }
+
+    var actions = '';
+    if (nextSet) {
+      actions += '<button type="button" class="btn-primary btn-big" data-action="start-set" data-owner="' + owner + '" data-set="' + nextSet.id + '">다음 Day · ' + esc(nextSet.title) + ' →</button>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn-secondary" data-action="retry">다시 풀기</button>' +
+          '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="' + owner + '">Day 목록</button>' +
+        '</div>';
+    } else if (isDaily) {
+      actions += '<button type="button" class="btn-primary btn-big" data-action="start-daily" data-owner="' + owner + '">오늘의 한 판 한 번 더!</button>' +
+        '<div class="btn-row btn-row--one">' +
+          '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="' + owner + '">코스 목록</button>' +
+        '</div>';
+    } else {
+      actions += '<div class="btn-row">' +
+        '<button type="button" class="btn-primary" data-action="retry">다시 풀기</button>' +
+        '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="' + owner + '">Day 목록</button>' +
+      '</div>';
+    }
+
+    var wrongHTML = wrongCount > 0
+      ? '<button type="button" class="wrong-link" data-action="goto-tab" data-tab="review">틀린 문제 ' + wrongCount + '개, 오답 복습 노트에서 다시 풀기 →</button>'
+      : '<p class="perfect-line">틀린 문제가 하나도 없어요! 완벽해요 ✨</p>';
+
+    var title = isDaily ? '오늘의 한 판 완료!' : (set ? esc(set.title) + ' 완성!' : '완료!');
+    var chip = isDaily ? '오늘의 한 판' : 'DAY ' + (set ? set.day : '') + ' 완료';
+
+    return '<section class="result quiz--' + owner + '">' +
+      '<div class="result-card">' +
+        '<span class="role-chip">' + chip + '</span>' +
+        '<h2>' + title + '</h2>' +
+        '<p class="result-sub">' + esc(s.title) + ' · ' + total + '문제 중 <b>' + correct + '</b>문제 맞힘</p>' +
+        '<div class="score-stars" aria-hidden="true">' + starsHTML + '</div>' +
+        '<p class="praise">' + praise + '</p>' +
+        stampHTML +
+        wrongHTML +
+        '<div class="result-actions">' + actions + '</div>' +
+      '</div>' +
+      promptBoxHTML() +
+    '</section>';
+  }
+
+  function renderCoopResult(s) {
+    var total = s.questions.length;
+    var stars = s.coop.stars;
+    var hTotal = 0, bTotal = 0;
+    s.questions.forEach(function (q) { if (q.owner === 'harum') hTotal++; else bTotal++; });
+    var hs = s.coop.scores.harum;
+    var bs = s.coop.scores.bomin;
+    var badge = coopBadge(stars, total);
+    var praiseH = praiseFor('harum', hs, hTotal);
+    var praiseB = praiseFor('bomin', bs, bTotal);
+
+    var stampHTML = '';
+    if (s.newStamp) {
+      stampHTML = '<div class="stamp-land">' +
+        stampMarkup('#8B5CF6', 'TOGETHER', '함께 도전', 'big is-new') +
+        '<p class="stamp-msg">둘이 힘을 합쳐 ‘함께 도전 도장’을 받았어요!</p>' +
+      '</div>';
+    }
+
+    var wrongCount = total - stars;
+    var wrongHTML = wrongCount > 0
+      ? '<button type="button" class="wrong-link" data-action="goto-tab" data-tab="review">틀린 문제 ' + wrongCount + '개, 오답 복습 노트에서 다시 풀기 →</button>'
+      : '<p class="perfect-line">둘이 합심하니 모두 맞혔어요! 완벽해요 ✨</p>';
+
+    return '<section class="result quiz--coop">' +
+      '<div class="result-card">' +
+        '<div class="coop-rocket-big" aria-hidden="true">' + svgIcon('rocket') + '</div>' +
+        '<span class="role-chip">함께 도전 완료!</span>' +
+        '<h2>로켓 발사 성공!</h2>' +
+        '<p class="result-sub">둘이 힘을 합쳐 별 <b>' + stars + '</b>개를 모았어요' + (s.newRecord ? ' · 최고 기록!' : '') + '</p>' +
+        '<div class="duo-scores">' +
+          '<div class="duo-score harum"><span class="duo-avatar">' + svgIcon('chick') + '</span><span class="duo-name">하름</span><b class="mono">' + hs + '<small>/' + hTotal + '</small></b></div>' +
+          '<div class="duo-score bomin"><span class="duo-avatar">' + svgIcon('owl') + '</span><span class="duo-name">보민</span><b class="mono">' + bs + '<small>/' + bTotal + '</small></b></div>' +
+          '<div class="duo-score total"><span class="duo-avatar">' + svgIcon('star') + '</span><span class="duo-name">합동 별</span><b class="mono">' + stars + '<small>/' + total + '</small></b></div>' +
+        '</div>' +
+        '<div class="badge-card">' +
+          '<span class="badge-medal" aria-hidden="true">' + svgIcon('medal') + '</span>' +
+          '<div>' +
+            '<span class="badge-label">오늘의 칭찬 배지</span>' +
+            '<p class="badge-name">' + badge.name + '</p>' +
+            '<p class="badge-desc">' + badge.desc + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="praise-list">' +
+          '<p><b>하름</b>' + praiseH + '</p>' +
+          '<p><b>보민</b>' + praiseB + '</p>' +
+        '</div>' +
+        stampHTML +
+        wrongHTML +
+        '<div class="result-actions">' +
+          '<button type="button" class="btn-primary btn-big" data-action="retry">한 번 더 함께 도전!</button>' +
+          '<div class="btn-row">' +
+            '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="coop">함께 도전 화면</button>' +
+            '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="stamps">도장판 보기</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      promptBoxHTML() +
+    '</section>';
+  }
+
+  function renderReviewResult(s) {
+    var owner = s.owner;
+    var name = nameOf(owner);
+    var total = s.questions.length;
+    var graduated = s.graduated;
+    var remaining = getWrongQuestions(owner).length;
+    var allClear = remaining === 0;
+
+    var actions = '';
+    if (remaining > 0) {
+      actions += '<button type="button" class="btn-primary btn-big" data-action="start-review" data-owner="' + owner + '">남은 오답 다시 도전 →</button>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="review">오답 노트 보기</button>' +
+          '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="' + owner + '">' + name + ' 코스</button>' +
+        '</div>';
+    } else {
+      actions += '<button type="button" class="btn-primary btn-big" data-action="goto-tab" data-tab="review">오답 노트 보기</button>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="' + owner + '">' + name + ' 코스</button>' +
+          '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="stamps">도장판 보기</button>' +
+        '</div>';
+    }
+
+    return '<section class="result quiz--review">' +
+      '<div class="result-card">' +
+        '<span class="role-chip">오답 복습 완료</span>' +
+        '<h2>' + (allClear ? '오답 노트가 텅 비었어요!' : '복습 완료!') + '</h2>' +
+        '<p class="result-sub">' + name + '의 오답 ' + total + '문제 중 <b>' + graduated + '</b>문제를 졸업했어요.</p>' +
+        '<div class="review-summary">' +
+          '<div class="stat"><b>' + graduated + '</b><span>졸업한 문제</span></div>' +
+          '<div class="stat"><b>' + remaining + '</b><span>아직 남은 오답</span></div>' +
+        '</div>' +
+        '<p class="praise">' + (allClear ? name + ', 정말 대단해요! 이제 오답이 하나도 없어요.' : '남은 ' + remaining + '문제도 다시 한 번 풀어 볼까요?') + '</p>' +
+        '<div class="result-actions">' + actions + '</div>' +
+      '</div>' +
+      promptBoxHTML() +
+    '</section>';
+  }
+
+  // ============================================================
+  //  Top-level render
+  // ============================================================
+  function updateSoundToggle() {
+    var btn = document.getElementById('soundToggle');
+    if (!btn) return;
+    var on = soundOn();
+    btn.classList.toggle('off', !on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function renderTopbar() {
+    var tabs = document.querySelectorAll('.tabs .tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var active = tabs[i].dataset.tab === state.tab;
+      tabs[i].classList.toggle('active', active);
+      if (active) tabs[i].setAttribute('aria-current', 'page');
+      else tabs[i].removeAttribute('aria-current');
+    }
+    var chip = document.getElementById('stampChip');
+    if (chip) chip.textContent = countStamps() + '/' + totalStampSlots();
+    var badge = document.getElementById('wrongBadge');
+    if (badge) {
+      var wc = getWrongQuestions('harum').length + getWrongQuestions('bomin').length;
+      badge.textContent = wc > 9 ? '9+' : String(wc);
+      badge.hidden = wc === 0;
+    }
+    updateSoundToggle();
+  }
+
+  function render() {
+    renderTopbar();
+    var main = document.getElementById('main');
+    if (!main) return;
+    if (state.session) {
+      main.innerHTML = state.session.finished ? renderResultView() : renderQuizView();
+    } else if (state.tab === 'harum') {
+      main.innerHTML = renderCourseView('harum');
+    } else if (state.tab === 'bomin') {
+      main.innerHTML = renderCourseView('bomin');
+    } else if (state.tab === 'coop') {
+      main.innerHTML = renderCoopView();
+    } else if (state.tab === 'review') {
+      main.innerHTML = renderReviewView();
+    } else {
+      main.innerHTML = renderStampsView();
+    }
+  }
+
+  function renderResultView() {
+    var s = state.session;
+    if (s.kind === 'coop') return renderCoopResult(s);
+    if (s.kind === 'review') return renderReviewResult(s);
+    return renderSetResult(s);
+  }
+
+  // ============================================================
+  //  Sound toggle & events
+  // ============================================================
+  function toggleSound() {
+    var off = store.get('sound_off') === '1';
+    if (off) store.del('sound_off');
+    else store.set('sound_off', '1');
+    updateSoundToggle();
+    if (off) playSound('tap');
+    showToast(off ? '효과음을 켰어요.' : '효과음을 껐어요.');
+  }
+
+  function onClick(e) {
+    var target = e.target;
+    if (!target || !target.closest) return;
+
+    if (target.id === 'transferModal' && state.pendingTransfer) { cancelTransfer(); return; }
+
+    var tabBtn = target.closest('.tab[data-tab]');
+    if (tabBtn) {
+      var tab = tabBtn.dataset.tab;
+      stopSpeaking();
+      state.session = null;
+      state.transferLink = null;
+      state.tab = tab;
+      playSound('tap');
+      render();
+      try { window.scrollTo(0, 0); } catch (err) {}
+      return;
+    }
+
+    var el = target.closest('[data-action]');
+    if (!el) return;
+    var action = el.dataset.action;
+
+    if (action === 'toggle-sound') { toggleSound(); return; }
+    if (action === 'make-link') { makeTransferLink(); return; }
+    if (action === 'copy-link') { copyTransferLink(); return; }
+    if (action === 'select-link') { selectLinkInput(el); return; }
+    if (action === 'save-backup') { downloadBackupFile(); return; }
+    if (action === 'load-backup') { pickBackupFile(); return; }
+    if (action === 'transfer-confirm') { confirmTransfer(); return; }
+    if (action === 'transfer-cancel') { cancelTransfer(); return; }
+    if (action === 'start-set') { startSetSession(el.dataset.owner, el.dataset.set); return; }
+    if (action === 'start-daily') { startDailySession(el.dataset.owner); return; }
+    if (action === 'start-coop') { startCoopSession(); return; }
+    if (action === 'start-review') { startReviewSession(el.dataset.owner); return; }
+    if (action === 'choose') { chooseAnswer(Number(el.dataset.idx)); return; }
+    if (action === 'next') { nextQuestion(); return; }
+    if (action === 'exit-quiz') { exitQuiz(); return; }
+    if (action === 'retry') { retrySession(); return; }
+    if (action === 'say') {
+      var s = state.session;
+      if (s && !s.finished) {
+        var q = s.questions[s.index];
+        if (q && q.speak) speak(q.speak);
+      }
+      return;
+    }
+    if (action === 'goto-tab') {
+      state.session = null;
+      state.transferLink = null;
+      state.tab = el.dataset.tab;
+      playSound('tap');
+      render();
+      try { window.scrollTo(0, 0); } catch (err) {}
+      return;
+    }
+  }
+
+  function init() {
+    document.addEventListener('click', onClick);
+    var fileInput = document.getElementById('backupFileInput');
+    if (fileInput && typeof fileInput.addEventListener === 'function') {
+      fileInput.addEventListener('change', onBackupFileChosen);
+    }
+    try {
+      if (window.addEventListener) window.addEventListener('hashchange', checkIncomingSave);
+    } catch (e1) {}
+    render();
+    checkIncomingSave();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  // Small hook used only for automated sanity checks (not shown in the UI).
+  window.__BH = {
+    state: state, QUESTIONS: QUESTIONS, SETS: SETS, store: store,
+    startSetSession: startSetSession, startDailySession: startDailySession,
+    startCoopSession: startCoopSession, startReviewSession: startReviewSession,
+    chooseAnswer: chooseAnswer, nextQuestion: nextQuestion, exitQuiz: exitQuiz,
+    retrySession: retrySession, render: render, renderResultView: renderResultView,
+    getWrongQuestions: getWrongQuestions, countStamps: countStamps, getScore: getScore,
+    getStamp: getStamp, totalStampSlots: totalStampSlots, dailySetId: dailySetId,
+    finishSession: finishSession, prepareQuestion: prepareQuestion, todayStr: dateStr,
+    isTransferKey: isTransferKey, collectTransferData: collectTransferData, transferStats: transferStats,
+    buildBackupPayload: buildBackupPayload, parseBackupObject: parseBackupObject,
+    utf8ToBase64Url: utf8ToBase64Url, base64UrlToUtf8: base64UrlToUtf8, buildResumeLink: buildResumeLink,
+    parseSaveToken: parseSaveToken, applyTransferData: applyTransferData, clearSaveFromUrl: clearSaveFromUrl,
+    checkIncomingSave: checkIncomingSave, confirmTransfer: confirmTransfer, cancelTransfer: cancelTransfer,
+    makeTransferLink: makeTransferLink, downloadBackupFile: downloadBackupFile, importBackupText: importBackupText,
+    onBackupFileChosen: onBackupFileChosen, renderTransferModal: renderTransferModal, transferCardHTML: transferCardHTML
+  };
+})();
+</script>
+</body>
+</html>
