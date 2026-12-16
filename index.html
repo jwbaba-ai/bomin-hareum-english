@@ -1333,6 +1333,43 @@ h1, h2, h3, h4, p { margin: 0; }
 .transfer-link-input:focus { outline: 2.5px solid var(--coop); outline-offset: 1px; }
 .transfer-hint { margin-top: 10px; font-size: 0.76rem; color: var(--ink-3); line-height: 1.45; text-align: left; }
 
+/* ---------- Reset learning records ---------- */
+.reset-card {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 5px 0 var(--shadow);
+  --accent: var(--wrong);
+  --accent-deep: var(--wrong);
+  --accent-soft: var(--wrong-bg);
+}
+.reset-head { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; min-width: 0; }
+.reset-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.reset-actions .btn-secondary, .reset-actions .btn-danger {
+  width: 100%; min-width: 0;
+  padding-left: 8px; padding-right: 8px;
+  font-size: 0.95rem;
+}
+.reset-actions .btn-all { grid-column: 1 / -1; }
+.btn-danger {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 48px;
+  padding: 9px 14px;
+  border-radius: 16px;
+  background: var(--wrong-bg);
+  border: 2.5px solid var(--wrong-line);
+  color: var(--wrong);
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  box-shadow: 0 4px 0 var(--wrong-line);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.btn-danger:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--wrong-line); }
+.reset-hint { margin-top: 10px; font-size: 0.76rem; color: var(--ink-3); line-height: 1.45; text-align: left; }
+
 .file-hidden {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; opacity: 0;
@@ -1369,6 +1406,12 @@ h1, h2, h3, h4, p { margin: 0; }
   line-height: 1.25;
   margin: 8px 0 6px;
 }
+.tm-card--danger {
+  --accent: var(--wrong);
+  --accent-deep: var(--wrong);
+  --accent-soft: var(--wrong-bg);
+}
+.tm-card--danger .tm-stats .stat b { color: var(--wrong); }
 .tm-desc { font-size: 0.88rem; color: var(--ink-2); line-height: 1.5; margin-bottom: 12px; }
 .tm-desc b { color: var(--ink); }
 .tm-stats { display: flex; gap: 8px; margin-bottom: 14px; }
@@ -1719,6 +1762,7 @@ body.tm-open { overflow: hidden; }
 <main id="main" class="main"></main>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="transferModal" class="tm-backdrop" hidden></div>
+<div id="resetModal" class="tm-backdrop" hidden></div>
 <input type="file" id="backupFileInput" class="file-hidden" accept=".json,application/json" aria-label="백업 파일 불러오기" tabindex="-1">
 
 <script>
@@ -2545,9 +2589,162 @@ body.tm-open { overflow: hidden; }
   }
 
   // ============================================================
+  //  Reset learning records (selective clear)
+  // ============================================================
+  var RESET_SCOPES = {
+    harum: { label: '하름 기록', toast: '하름 기록을 초기화했어요.' },
+    bomin: { label: '보민 기록', toast: '보민 기록을 초기화했어요.' },
+    coop: { label: '함께 도전 기록', toast: '함께 도전 기록을 초기화했어요.' },
+    all: { label: '전체 학습 기록', toast: '전체 학습 기록을 초기화했어요.' }
+  };
+
+  function isResetKeyFor(scope, k) {
+    if (typeof k !== 'string' || !k) return false;
+    var isHarum = k.indexOf('harum_score_') === 0 || k.indexOf('wrong_harum_') === 0 || k.indexOf('stamp_harum_') === 0;
+    var isBomin = k.indexOf('bomin_score_') === 0 || k.indexOf('wrong_bomin_') === 0 || k.indexOf('stamp_bomin_') === 0;
+    var isCoop = k === 'coop_stars' || k === 'stamp_coop';
+    if (scope === 'harum') return isHarum;
+    if (scope === 'bomin') return isBomin;
+    if (scope === 'coop') return isCoop;
+    if (scope === 'all') return isHarum || isBomin || isCoop;
+    return false;
+  }
+
+  function collectResetKeys(scope) {
+    return store.keys().filter(function (k) { return isResetKeyFor(scope, k); });
+  }
+
+  function resetStats(scope) {
+    var keys = collectResetKeys(scope);
+    var stamps = 0, wrong = 0, scores = 0, coopStars = 0;
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (k === 'stamp_coop' || k.indexOf('stamp_harum_') === 0 || k.indexOf('stamp_bomin_') === 0) stamps++;
+      else if (k.indexOf('wrong_harum_') === 0 || k.indexOf('wrong_bomin_') === 0) wrong++;
+      else if (k === 'coop_stars') coopStars++;
+      else if (k.indexOf('harum_score_') === 0 || k.indexOf('bomin_score_') === 0) scores++;
+    }
+    return { keys: keys.length, stamps: stamps, wrong: wrong, scores: scores, coopStars: coopStars };
+  }
+
+  function resetModalCopy(scope, st) {
+    if (scope === 'harum') {
+      return {
+        title: '하름 기록을 초기화할까요?',
+        desc: '하름 점수·도장 ' + st.stamps + '개·오답 ' + st.wrong + '개가 지워져요. 보민·함께 도전 기록은 그대로 남아요.'
+      };
+    }
+    if (scope === 'bomin') {
+      return {
+        title: '보민 기록을 초기화할까요?',
+        desc: '보민 점수·도장 ' + st.stamps + '개·오답 ' + st.wrong + '개가 지워져요. 하름·함께 도전 기록은 그대로 남아요.'
+      };
+    }
+    if (scope === 'coop') {
+      return {
+        title: '함께 도전 기록을 초기화할까요?',
+        desc: '함께 도전 별·도장 ' + st.stamps + '개가 지워져요. 하름·보민 기록은 그대로 남아요.'
+      };
+    }
+    return {
+      title: '전체 학습 기록을 초기화할까요?',
+      desc: '하름·보민·함께 도전 기록(점수 ' + st.scores + '개·도장 ' + st.stamps + '개·오답 ' + st.wrong + '개' +
+        (st.coopStars ? '·함께 별 ' + st.coopStars + '개' : '') +
+        ')이 모두 지워져요. 효과음 설정은 그대로 남아요.'
+    };
+  }
+
+  function resetStatCellsHTML(scope, st) {
+    if (scope === 'coop') {
+      return '<div class="stat"><b class="mono">' + st.stamps + '</b><span>도장</span></div>' +
+        '<div class="stat"><b class="mono">' + st.coopStars + '</b><span>별 기록</span></div>';
+    }
+    return '<div class="stat"><b class="mono">' + st.stamps + '</b><span>도장</span></div>' +
+      '<div class="stat"><b class="mono">' + st.wrong + '</b><span>오답</span></div>' +
+      '<div class="stat"><b class="mono">' + st.scores + '</b><span>점수</span></div>';
+  }
+
+  function renderResetModal() {
+    var modal = document.getElementById('resetModal');
+    if (!modal) return;
+    var p = state.pendingReset;
+    if (!p) {
+      modal.hidden = true;
+      modal.innerHTML = '';
+      if (document.body && document.body.classList) document.body.classList.remove('tm-open');
+      return;
+    }
+    var scope = p.scope;
+    var st = resetStats(scope);
+    var copy = resetModalCopy(scope, st);
+    modal.innerHTML = '<div class="tm-card tm-card--danger" role="dialog" aria-modal="true" aria-labelledby="rmTitle">' +
+      '<span class="role-chip">' + esc(RESET_SCOPES[scope].label) + ' 초기화</span>' +
+      '<h2 id="rmTitle">' + esc(copy.title) + '</h2>' +
+      '<p class="tm-desc">' + esc(copy.desc) + '</p>' +
+      '<div class="tm-stats">' + resetStatCellsHTML(scope, st) + '</div>' +
+      '<div class="tm-actions">' +
+        '<button type="button" class="btn-danger btn-big" data-action="reset-confirm">초기화</button>' +
+        '<button type="button" class="btn-secondary btn-big" data-action="reset-cancel">취소</button>' +
+      '</div>' +
+    '</div>';
+    modal.hidden = false;
+    if (document.body && document.body.classList) document.body.classList.add('tm-open');
+  }
+
+  function requestReset(scope) {
+    if (!RESET_SCOPES[scope]) return;
+    var st = resetStats(scope);
+    if (!st.keys) {
+      playSound('tap');
+      showToast('지울 기록이 아직 없어요.');
+      return;
+    }
+    state.pendingReset = { scope: scope };
+    renderResetModal();
+    playSound('tap');
+  }
+
+  function confirmReset() {
+    var p = state.pendingReset;
+    if (!p) { renderResetModal(); return; }
+    var scope = p.scope;
+    var keys = collectResetKeys(scope);
+    for (var i = 0; i < keys.length; i++) store.del(keys[i]);
+    refreshStampCount();
+    state.pendingReset = null;
+    renderResetModal();
+    render();
+    playSound('tap');
+    showToast(RESET_SCOPES[scope].toast);
+  }
+
+  function cancelReset() {
+    state.pendingReset = null;
+    renderResetModal();
+    showToast('학습 기록을 그대로 둘게요.');
+  }
+
+  function resetCardHTML() {
+    return '<section class="reset-card">' +
+      '<div class="reset-head">' +
+        '<span class="book-avatar">' + svgIcon('medal') + '</span>' +
+        '<div class="book-title"><h3>학습 기록 초기화</h3>' +
+          '<p>지우고 싶은 기록만 골라서 깔끔하게 초기화해요.</p></div>' +
+      '</div>' +
+      '<div class="reset-actions">' +
+        '<button type="button" class="btn-secondary" data-action="reset-harum">하름 기록만</button>' +
+        '<button type="button" class="btn-secondary" data-action="reset-bomin">보민 기록만</button>' +
+        '<button type="button" class="btn-secondary btn-all" data-action="reset-coop">함께 도전만</button>' +
+        '<button type="button" class="btn-danger btn-all" data-action="reset-all">전체 초기화</button>' +
+      '</div>' +
+      '<p class="reset-hint">누르면 지워질 내용을 먼저 확인한 뒤 초기화해요. 효과음 설정은 그대로 남아요.</p>' +
+    '</section>';
+  }
+
+  // ============================================================
   //  App state
   // ============================================================
-  var state = { tab: 'harum', session: null, transferLink: null, pendingTransfer: null };
+  var state = { tab: 'harum', session: null, transferLink: null, pendingTransfer: null, pendingReset: null };
 
   function prepareQuestion(q) {
     var order = q.choices.map(function (_, i) { return i; });
@@ -3198,7 +3395,8 @@ body.tm-open { overflow: hidden; }
         stampBookHTML('bomin') +
         coopStampHTML() +
       '</div>' +
-      transferCardHTML();
+      transferCardHTML() +
+      resetCardHTML();
   }
 
   // ---------- Result views ----------
@@ -3471,6 +3669,7 @@ body.tm-open { overflow: hidden; }
     if (!target || !target.closest) return;
 
     if (target.id === 'transferModal' && state.pendingTransfer) { cancelTransfer(); return; }
+    if (target.id === 'resetModal' && state.pendingReset) { cancelReset(); return; }
 
     var tabBtn = target.closest('.tab[data-tab]');
     if (tabBtn) {
@@ -3497,6 +3696,12 @@ body.tm-open { overflow: hidden; }
     if (action === 'load-backup') { pickBackupFile(); return; }
     if (action === 'transfer-confirm') { confirmTransfer(); return; }
     if (action === 'transfer-cancel') { cancelTransfer(); return; }
+    if (action === 'reset-harum') { requestReset('harum'); return; }
+    if (action === 'reset-bomin') { requestReset('bomin'); return; }
+    if (action === 'reset-coop') { requestReset('coop'); return; }
+    if (action === 'reset-all') { requestReset('all'); return; }
+    if (action === 'reset-confirm') { confirmReset(); return; }
+    if (action === 'reset-cancel') { cancelReset(); return; }
     if (action === 'start-set') { startSetSession(el.dataset.owner, el.dataset.set); return; }
     if (action === 'start-daily') { startDailySession(el.dataset.owner); return; }
     if (action === 'start-coop') { startCoopSession(); return; }
@@ -3559,7 +3764,11 @@ body.tm-open { overflow: hidden; }
     parseSaveToken: parseSaveToken, applyTransferData: applyTransferData, clearSaveFromUrl: clearSaveFromUrl,
     checkIncomingSave: checkIncomingSave, confirmTransfer: confirmTransfer, cancelTransfer: cancelTransfer,
     makeTransferLink: makeTransferLink, downloadBackupFile: downloadBackupFile, importBackupText: importBackupText,
-    onBackupFileChosen: onBackupFileChosen, renderTransferModal: renderTransferModal, transferCardHTML: transferCardHTML
+    onBackupFileChosen: onBackupFileChosen, renderTransferModal: renderTransferModal, transferCardHTML: transferCardHTML,
+    isResetKeyFor: isResetKeyFor, collectResetKeys: collectResetKeys, resetStats: resetStats,
+    resetModalCopy: resetModalCopy, renderResetModal: renderResetModal, requestReset: requestReset,
+    confirmReset: confirmReset, cancelReset: cancelReset, resetCardHTML: resetCardHTML,
+    refreshStampCount: refreshStampCount
   };
 })();
 </script>
