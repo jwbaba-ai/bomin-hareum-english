@@ -2265,8 +2265,7 @@ body.tm-open { overflow: hidden; }
     var info = getLevelInfo(owner);
     var cls = 'stat lv-stat ' + owner;
     var big = info ? 'Lv.' + info.level : '—';
-    var sub = nameOf(owner) + ' 레벨' + (info && info.date ? ' · ' + formatShortDate(info.date) : '');
-    return '<div class="' + cls + '"><b class="mono">' + big + '<span class="stat-of">/4</span></b><span>' + esc(sub) + '</span></div>';
+    return '<div class="' + cls + '"><b class="mono">' + big + '<span class="stat-of">/4</span></b><span>' + esc(nameOf(owner) + ' 레벨') + '</span></div>';
   }
 
   function totalStampSlots() { return SETS.harum.length + SETS.bomin.length + 1; }
