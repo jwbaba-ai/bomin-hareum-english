@@ -1242,6 +1242,140 @@ h1, h2, h3, h4, p { margin: 0; }
 .review-summary .stat { align-items: center; text-align: center; padding: 10px 8px; }
 .review-summary .stat b { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; color: var(--accent-deep); }
 
+/* ---------- Level test ---------- */
+.level-card {
+  position: relative;
+  overflow: hidden;
+  margin-top: 14px;
+  padding: 14px 14px 13px;
+  background: var(--surface);
+  border: 3px solid var(--line-strong);
+  border-radius: 24px;
+  box-shadow: 0 5px 0 var(--shadow);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.level-card::after {
+  content: '';
+  position: absolute;
+  right: -34px; top: -34px;
+  width: 104px; height: 104px;
+  border-radius: 50%;
+  border: 13px dotted var(--accent-soft, var(--harum-soft));
+  opacity: 0.55;
+  pointer-events: none;
+}
+.level-card-head { display: flex; align-items: center; gap: 10px; min-width: 0; position: relative; z-index: 1; }
+.level-avatar {
+  flex: 0 0 auto;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 15px;
+  background: var(--surface-2);
+  border: 2.5px solid var(--line-strong);
+  font-size: 1.3rem;
+  transform: rotate(-4deg);
+}
+.level-card-copy { min-width: 0; flex: 1 1 auto; }
+.level-card-copy h3 { font-family: Jua, 'Pretendard', sans-serif; font-weight: 400; font-size: 1.1rem; line-height: 1.2; }
+.level-card-copy p { font-size: 0.78rem; color: var(--ink-2); line-height: 1.4; margin-top: 1px; }
+.level-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  position: relative; z-index: 1;
+}
+.level-btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  min-width: 0;
+  padding: 9px 11px 10px;
+  border-radius: 16px;
+  border: 2.5px solid var(--line-strong);
+  background: var(--surface-2);
+  box-shadow: 0 4px 0 var(--shadow);
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-align: left;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.level-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--shadow); }
+.level-btn.harum { border-color: var(--harum); background: var(--harum-tint); }
+.level-btn.bomin { border-color: var(--bomin); background: var(--bomin-tint); }
+.level-btn small { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 700; color: var(--ink-2); }
+.level-btn.harum small { color: var(--harum-deep); }
+.level-btn.bomin small { color: var(--bomin-deep); }
+
+.hero-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; position: relative; z-index: 1; }
+.lv-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 0.72rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.lv-badge b { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 800; color: var(--ink); }
+.lv-badge.harum { border-color: var(--harum); background: var(--harum-tint); }
+.lv-badge.harum b { color: var(--harum-deep); }
+.lv-badge.bomin { border-color: var(--bomin); background: var(--bomin-tint); }
+.lv-badge.bomin b { color: var(--bomin-deep); }
+.lv-badge.empty { border-style: dashed; border-color: var(--line); background: transparent; color: var(--ink-3); }
+.lv-stat.harum b { color: var(--harum-deep); }
+.lv-stat.bomin b { color: var(--bomin-deep); }
+
+.level-ladder { display: flex; flex-direction: column; gap: 7px; margin: 14px 0 4px; text-align: left; }
+.lv-row {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 11px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--surface-2);
+  min-width: 0;
+}
+.lv-row.now {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.lv-row-head { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 6px; }
+.lv-row-head b { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 800; color: var(--ink); }
+.lv-row-head span { font-size: 0.76rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lv-dots { display: flex; gap: 3px; flex: 0 0 auto; }
+.lv-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+.lv-dot.on { background: var(--correct-line); }
+.lv-score { font-size: 0.74rem; color: var(--ink-2); flex: 0 0 auto; }
+
+.rec-card {
+  margin-top: 14px;
+  padding: 13px 12px 12px;
+  border-radius: 20px;
+  border: 3px dashed var(--accent);
+  background: var(--accent-tint);
+  text-align: left;
+}
+.rec-card h3 { font-family: Jua, 'Pretendard', sans-serif; font-weight: 400; font-size: 1.04rem; }
+.rec-card > p { font-size: 0.8rem; color: var(--ink-2); line-height: 1.4; margin: 3px 0 9px; }
+.rec-list { display: flex; flex-direction: column; gap: 7px; }
+.rec-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 2.5px solid var(--line-strong);
+  box-shadow: 0 3px 0 var(--shadow);
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.93rem;
+  line-height: 1.2;
+  text-align: left;
+  min-width: 0;
+}
+.rec-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--shadow); }
+.rec-btn .rec-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rec-btn .rec-day { flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700; color: var(--accent-deep); }
+
 /* ---------- Prompt box & toast ---------- */
 .prompt-box {
   margin-top: 16px;
@@ -1746,7 +1880,7 @@ body.tm-open { overflow: hidden; }
       </button>
       <div class="stamp-chip" title="모은 도장">
         <span class="stamp-chip-ico" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#i-star"/></svg></span>
-        <span>도장</span><b class="mono" id="stampChip">0/11</b>
+        <span>도장</span><b class="mono" id="stampChip">0/13</b>
       </div>
     </div>
     <nav class="tabs" aria-label="학습 메뉴">
@@ -1905,7 +2039,9 @@ body.tm-open { overflow: hidden; }
       { id: 'b-d1', day: 1, title: '필수 단어', sub: '학교·친구·연필·책상·가족·날씨', icon: 'i-book', color: '#0E9F8E', stampName: '필수 단어' },
       { id: 'b-d2', day: 2, title: '스펠링 빈칸', sub: '빠진 알파벳을 채워요', icon: 'i-pencil', color: '#E07A1F', stampName: '스펠링' },
       { id: 'b-d3', day: 3, title: '문장 완성', sub: 'I like ___. · It’s sunny.', icon: 'i-lines', color: '#3B82F6', stampName: '문장 완성' },
-      { id: 'b-d4', day: 4, title: '생활 대화', sub: '질문에 알맞게 대답해요', icon: 'i-bubble', color: '#D9538F', stampName: '생활 대화' }
+      { id: 'b-d4', day: 4, title: '생활 대화', sub: '질문에 알맞게 대답해요', icon: 'i-bubble', color: '#D9538F', stampName: '생활 대화' },
+      { id: 'b-d5', day: 5, title: '동사와 형용사', sub: 'run · jump · swim, happy · hungry', icon: 'i-dice', color: '#16A34A', stampName: '동사·형용사' },
+      { id: 'b-d6', day: 6, title: '심화 문장 · 대화', sub: 'Where is the ___? · He likes soccer.', icon: 'i-medal', color: '#7C3AED', stampName: '심화 문장' }
     ]
   };
 
@@ -1919,7 +2055,7 @@ body.tm-open { overflow: hidden; }
     bomin: {
       name: '보민', role: '예비 초3 · 보민 코스', mascot: 'owl',
       heroTitle: '보민의 문장 탐험대',
-      heroDesc: '초3 필수 단어, 스펠링 빈칸, 문장 완성, 생활 대화까지 차근차근!',
+      heroDesc: '초3 필수 단어부터 초4 심화 문장·대화까지 차근차근!',
       sectionNote: '한 Day에 6~8문제 · 골라서 풀어요'
     }
   };
@@ -2016,6 +2152,122 @@ body.tm-open { overflow: hidden; }
   addQ('bomin', { id: 'b-d4-6', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', pic: 'rain', dialogue: [{ who: '친구', side: 'them', text: "How's the weather?" }, { who: '나', side: 'me', text: '___' }], choices: ["It's rainy.", "It's sunny.", "It's a pencil.", "I'm hungry."], answer: 0, speak: "It's rainy.", explain: "How's the weather?는 ‘날씨가 어때?’라는 뜻이에요. 비가 오면 It's rainy!" });
   addQ('bomin', { id: 'b-d4-7', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', pic: 'clock', dialogue: [{ who: '선생님', side: 'them', text: 'What time is it?' }, { who: '나', side: 'me', text: '___' }], choices: ["It's three o'clock.", "It's a clock.", "It's sunny.", "I'm nine."], answer: 0, speak: "It's three o'clock.", explain: "시간을 물어보면 It's + 숫자 + o'clock이라고 해요. 시계를 보니 3시! It's three o'clock." });
   addQ('bomin', { id: 'b-d4-8', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '친구', side: 'them', text: 'See you tomorrow!' }, { who: '나', side: 'me', text: '___' }], choices: ['See you!', 'Good morning!', "I'm fine.", "You're welcome."], answer: 0, speak: 'See you!', explain: "헤어질 때 ‘또 만나!’는 See you!라고 해요." });
+
+  // Day 5 — 동사와 형용사 표현 (8)
+  addQ('bomin', { id: 'b-d5-1', day: 5, layout: 'text', ko: '달리다', prompt: '‘달리다’를 영어로 뭐라고 할까요?', choices: ['run', 'jump', 'swim', 'read'], answer: 0, speak: 'run', explain: '달리다는 영어로 run(런)이에요. I can run! 하고 달릴 수 있어요.' });
+  addQ('bomin', { id: 'b-d5-2', day: 5, layout: 'text', ko: '뛰어오르다', prompt: '‘뛰어오르다’를 영어로 뭐라고 할까요?', choices: ['jump', 'run', 'walk', 'sit'], answer: 0, speak: 'jump', explain: '뛰어오르다는 영어로 jump(점프)예요. Jump up high! 높이 뛰어 봐요.' });
+  addQ('bomin', { id: 'b-d5-3', day: 5, layout: 'text', ko: '읽다', prompt: '‘읽다’를 영어로 뭐라고 할까요?', choices: ['read', 'write', 'draw', 'play'], answer: 0, speak: 'read', explain: '읽다는 영어로 read(리드)예요. 책을 읽을 때 I read a book이라고 해요.' });
+  addQ('bomin', { id: 'b-d5-4', day: 5, layout: 'text', ko: '수영하다', prompt: '‘수영하다’를 영어로 뭐라고 할까요?', choices: ['swim', 'run', 'jump', 'sing'], answer: 0, speak: 'swim', explain: '수영하다는 영어로 swim(스윔)이에요. Can you swim? 하고 물어볼 수 있어요.' });
+  addQ('bomin', { id: 'b-d5-5', day: 5, layout: 'sentence', phrase: 'I am ___.', sub: '나는 행복해요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['happy', 'hungry', 'big', 'fast'], answer: 0, speak: 'I am happy.', explain: '‘나는 행복해요’는 I am happy.예요. 기분을 말할 때는 I am + 기분으로 말해요.' });
+  addQ('bomin', { id: 'b-d5-6', day: 5, layout: 'text', ko: '배고픈', prompt: '‘배고픈’을 영어로 뭐라고 할까요?', choices: ['hungry', 'happy', 'fast', 'big'], answer: 0, speak: 'hungry', explain: '배고픈은 영어로 hungry(헝그리)예요. I am hungry! 배고파요!' });
+  addQ('bomin', { id: 'b-d5-7', day: 5, layout: 'sentence', phrase: 'The elephant is ___.', sub: '코끼리는 커요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['big', 'fast', 'hungry', 'happy'], answer: 0, speak: 'The elephant is big.', explain: '코끼리처럼 몸집이 큰 것은 big(비그)이라고 해요. The elephant is big!' });
+  addQ('bomin', { id: 'b-d5-8', day: 5, layout: 'sentence', phrase: 'I can run ___.', sub: '나는 빨리 달릴 수 있어요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['fast', 'slow', 'big', 'happy'], answer: 0, speak: 'I can run fast.', explain: '‘빨리’는 fast(패스트)예요. I can run fast! 빨리 달릴 수 있어요.' });
+
+  // Day 6 — 심화 문장·의문문·대화 (8)
+  addQ('bomin', { id: 'b-d6-1', day: 6, layout: 'dialogue', dialogue: [{ who: '엄마', side: 'them', text: 'Where is your book?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["It's on the desk.", "I'm hungry.", 'Yes, I can.', 'He likes soccer.'], answer: 0, speak: "It's on the desk.", explain: "Where is ~?는 ‘~가 어디 있어?’라는 뜻이에요. 책은 책상 위에 있으니 It's on the desk.라고 해요." });
+  addQ('bomin', { id: 'b-d6-2', day: 6, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'Can you swim?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ['Yes, I can.', 'Yes, I am.', 'Yes, I do.', 'No, I do not.'], answer: 0, speak: 'Yes, I can.', explain: 'Can you ~?는 ‘~할 수 있어?’라는 뜻이에요. 할 수 있으면 Yes, I can.이라고 대답해요.' });
+  addQ('bomin', { id: 'b-d6-3', day: 6, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'What are you doing?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["I'm reading a book.", "I'm nine years old.", "It's Monday.", 'I like apples.'], answer: 0, speak: "I'm reading a book.", explain: "What are you doing?은 ‘지금 뭐 해?’라는 뜻이에요. 지금 하는 일은 I'm + -ing로 말해요." });
+  addQ('bomin', { id: 'b-d6-4', day: 6, layout: 'sentence', phrase: 'He ___ soccer.', sub: '그는 축구를 좋아해요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['likes', 'like', 'is', 'can'], answer: 0, speak: 'He likes soccer.', explain: 'he, she처럼 한 사람을 가리킬 때는 동사 뒤에 s를 붙여요. He likes soccer!' });
+  addQ('bomin', { id: 'b-d6-5', day: 6, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'Where is the cat?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["It's under the desk.", "It's sunny.", "I'm fine.", 'Yes, I can.'], answer: 0, speak: "It's under the desk.", explain: "‘책상 아래에 있어’는 It's under the desk.예요. on은 위, under는 아래라는 뜻이에요." });
+  addQ('bomin', { id: 'b-d6-6', day: 6, layout: 'sentence', phrase: 'She ___ to school.', sub: '그녀는 학교에 가요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['goes', 'go', 'going', 'am'], answer: 0, speak: 'She goes to school.', explain: 'she도 한 사람이라 go에 es를 붙여 goes라고 해요. She goes to school!' });
+  addQ('bomin', { id: 'b-d6-7', day: 6, layout: 'dialogue', dialogue: [{ who: '민아', side: 'them', text: 'Do you like apples?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ['Yes, I do.', 'Yes, I can.', 'Yes, I am.', "It's an apple."], answer: 0, speak: 'Yes, I do.', explain: "Do you ~?로 물으면 Yes, I do. 또는 No, I don't.로 대답해요." });
+  addQ('bomin', { id: 'b-d6-8', day: 6, layout: 'sentence', phrase: 'I ___ a book every day.', sub: '나는 매일 책을 읽어요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['read', 'reads', 'reading', 'am read'], answer: 0, speak: 'I read a book every day.', explain: 'I 다음에는 동사 원형 read를 써요. every day는 ‘매일’이라는 뜻이에요.' });
+
+  // ---------- 레벨테스트 (테스트 전용, lt-*) ----------
+  // 각 8문제: Lv.1 알파벳·첫소리 2 · Lv.2 기초 단어·인사말 2
+  //            · Lv.3 초3 필수 단어·문장 2 · Lv.4 초3~4 심화 문장·대화 2
+  var LEVEL_AREAS = { 1: '알파벳·첫소리', 2: '그림 단어·인사말', 3: '필수 단어·문장', 4: '심화 문장·대화' };
+  var LEVEL_INFO = {
+    1: { name: '새싹 탐험가', desc: '알파벳과 첫소리부터 시작하면 딱 좋아요!', owner: 'harum', days: [1, 2] },
+    2: { name: '단어 사냥꾼', desc: '그림 단어와 인사말을 신나게 익혀 볼까요?', owner: 'harum', days: [3, 4, 5, 6] },
+    3: { name: '문장 마스터', desc: '초3 필수 단어와 문장을 본격적으로 시작해요!', owner: 'bomin', days: [1, 2, 3, 4] },
+    4: { name: '영어 챔피언', desc: '심화 문장과 의문문 대화에 도전해요!', owner: 'bomin', days: [5, 6] }
+  };
+  var LEVEL_TESTS = {
+    harum: [
+      { id: 'lt-h-1', lv: 1, layout: 'letter', letter: 'D', letterTag: '대문자', prompt: '대문자 D와 짝이 되는 소문자를 골라요.', choices: ['d', 'b', 'p', 'q'], answer: 0, speak: 'D, d', explain: '대문자 D의 짝은 소문자 d예요. 배가 볼록한 모양이 똑 닮았어요!' },
+      { id: 'lt-h-2', lv: 1, layout: 'phonics', pic: 'banana', word: '_anana', prompt: '그림을 보고 banana의 첫 글자를 골라요.', choices: ['B', 'P', 'D', 'V'], answer: 0, speak: 'banana', explain: 'banana는 ‘버’ 소리로 시작해요. 첫 글자는 B예요!' },
+      { id: 'lt-h-3', lv: 2, layout: 'picture', pic: 'orange', prompt: '이 그림은 영어로 뭐라고 할까요?', choices: ['orange', 'apple', 'banana', 'milk'], answer: 0, speak: 'orange', explain: '동그랗고 주황색인 오렌지는 orange(오렌지)예요.' },
+      { id: 'lt-h-4', lv: 2, layout: 'text', prompt: '친구가 선물을 줬어요. 뭐라고 말할까요?', choices: ['Thank you!', 'Goodbye!', 'Good night!', 'How are you?'], answer: 0, speak: 'Thank you!', explain: '선물을 받으면 Thank you!라고 고맙다고 말해요.' },
+      { id: 'lt-h-5', lv: 3, layout: 'text', ko: '책상', prompt: '‘책상’을 영어로 뭐라고 할까요?', choices: ['desk', 'chair', 'door', 'book'], answer: 0, speak: 'desk', explain: '책상은 영어로 desk(데스크)예요.' },
+      { id: 'lt-h-6', lv: 3, layout: 'sentence', phrase: "It's ___.", sub: '날씨가 맑아요.', pic: 'sun', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['sunny', 'rainy', 'snowy', 'windy'], answer: 0, speak: "It's sunny.", explain: "해가 반짝반짝! 맑은 날씨는 It's sunny.예요." },
+      { id: 'lt-h-7', lv: 4, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'Can you jump?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ['Yes, I can.', 'Yes, I am.', 'Yes, I do.', 'No, I do not.'], answer: 0, speak: 'Yes, I can.', explain: 'Can you ~?는 ‘~할 수 있어?’라는 뜻이에요. 할 수 있으면 Yes, I can.이라고 대답해요.' },
+      { id: 'lt-h-8', lv: 4, layout: 'sentence', phrase: 'He ___ soccer.', sub: '그는 축구를 좋아해요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['likes', 'like', 'is', 'can'], answer: 0, speak: 'He likes soccer.', explain: 'he, she처럼 한 사람을 가리킬 때는 동사 뒤에 s를 붙여요. He likes soccer!' }
+    ],
+    bomin: [
+      { id: 'lt-b-1', lv: 1, layout: 'letter', letter: 'P', letterTag: '대문자', prompt: '대문자 P와 짝이 되는 소문자를 골라요.', choices: ['p', 'b', 'q', 'd'], answer: 0, speak: 'P, p', explain: '대문자 P의 짝은 소문자 p예요. 기둥 아래로 동그란 배가 달려 있지요!' },
+      { id: 'lt-b-2', lv: 1, layout: 'phonics', pic: 'fish', word: '_ish', prompt: '그림을 보고 fish의 첫 글자를 골라요.', choices: ['F', 'V', 'S', 'P'], answer: 0, speak: 'fish', explain: 'fish는 ‘프’ 소리로 시작해요. 첫 글자는 F예요!' },
+      { id: 'lt-b-3', lv: 2, layout: 'picture', pic: 'bus', prompt: '이 그림은 영어로 뭐라고 할까요?', choices: ['bus', 'book', 'box', 'dog'], answer: 0, speak: 'bus', explain: '버스는 영어로 bus(버스)예요.' },
+      { id: 'lt-b-4', lv: 2, layout: 'phrase', phrase: 'Goodbye!', prompt: '‘Goodbye!’는 무슨 뜻일까요?', choices: ['잘 가!', '고마워!', '안녕!', '미안해!'], answer: 0, speak: 'Goodbye!', explain: 'Goodbye!는 헤어질 때 하는 ‘잘 가!’ 인사예요.' },
+      { id: 'lt-b-5', lv: 3, layout: 'spell', word: 'C L _ C K', meaning: '시계', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['O', 'A', 'E', 'U'], answer: 0, speak: 'clock', explain: 'clock은 C-L-O-C-K예요. 빈칸에는 O가 들어가요!' },
+      { id: 'lt-b-6', lv: 3, layout: 'sentence', phrase: 'I ___ a pencil.', sub: '나는 연필을 가지고 있어요.', pic: 'pencil', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['have', 'has', 'am', 'are'], answer: 0, speak: 'I have a pencil.', explain: '‘나는 ~을 가지고 있어요’는 I have ~예요. I 다음에는 have를 써요.' },
+      { id: 'lt-b-7', lv: 4, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'What are you doing?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["I'm reading a book.", "I'm nine years old.", "It's Monday.", 'I like apples.'], answer: 0, speak: "I'm reading a book.", explain: "What are you doing?은 ‘지금 뭐 해?’라는 뜻이에요. 지금 하는 일은 I'm + -ing로 말해요." },
+      { id: 'lt-b-8', lv: 4, layout: 'sentence', phrase: 'She ___ to school.', sub: '그녀는 학교에 가요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['goes', 'go', 'going', 'am'], answer: 0, speak: 'She goes to school.', explain: 'she도 한 사람이라 go에 es를 붙여 goes라고 해요.' }
+    ]
+  };
+  function levelQuestions(owner) {
+    return (LEVEL_TESTS[owner] || []).map(function (q) {
+      var c = prepareQuestion(q);
+      c.lv = q.lv;
+      c.area = LEVEL_AREAS[q.lv] || '';
+      c.owner = owner;
+      return c;
+    });
+  }
+  function levelKey(owner) { return 'level_' + owner; }
+  function getLevelInfo(owner) {
+    var raw = store.get(levelKey(owner));
+    if (raw === null) return null;
+    var o;
+    try { o = JSON.parse(raw); } catch (e) { return null; }
+    if (!o || typeof o !== 'object') return null;
+    var lv = parseInt(o.level, 10);
+    if (!(lv >= 1 && lv <= 4)) return null;
+    return {
+      level: lv,
+      score: parseInt(o.score, 10) || 0,
+      total: parseInt(o.total, 10) || 0,
+      date: typeof o.date === 'string' ? o.date : ''
+    };
+  }
+  function saveLevel(owner, level, score, total, date) {
+    var d = date || dateStr(new Date());
+    store.set(levelKey(owner), JSON.stringify({ level: level, score: score, total: total, date: d }));
+    return { level: level, score: score, total: total, date: d };
+  }
+  function levelBreakdown(s) {
+    var rows = [];
+    for (var i = 1; i <= 4; i++) rows.push({ lv: i, correct: 0, total: 0 });
+    for (var j = 0; j < s.questions.length; j++) {
+      var q = s.questions[j];
+      var row = rows[(q.lv || 1) - 1];
+      if (!row) continue;
+      row.total++;
+      if (s.results[j] && s.results[j].correct) row.correct++;
+    }
+    return rows;
+  }
+  // 아래 단계부터 한 문제 이상 맞힌 곳까지를 종합 레벨로 정한다.
+  function overallLevel(rows) {
+    var lv = 1;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].total > 0 && rows[i].correct > 0) lv = rows[i].lv;
+      else break;
+    }
+    return lv;
+  }
+  function levelBadgeHTML(owner) {
+    var info = getLevelInfo(owner);
+    if (!info) return '<span class="lv-badge empty ' + owner + '">레벨테스트 전</span>';
+    return '<span class="lv-badge ' + owner + '"><b>Lv.' + info.level + '</b><span>' + esc(LEVEL_INFO[info.level].name) + '</span></span>';
+  }
+  function levelStatHTML(owner) {
+    var info = getLevelInfo(owner);
+    var cls = 'stat lv-stat ' + owner;
+    var big = info ? 'Lv.' + info.level : '—';
+    var sub = nameOf(owner) + ' 레벨' + (info && info.date ? ' · ' + formatShortDate(info.date) : '');
+    return '<div class="' + cls + '"><b class="mono">' + big + '<span class="stat-of">/4</span></b><span>' + esc(sub) + '</span></div>';
+  }
 
   function totalStampSlots() { return SETS.harum.length + SETS.bomin.length + 1; }
 
@@ -2123,7 +2375,25 @@ body.tm-open { overflow: hidden; }
     "You're welcome.": "./audio/s46.mp3",
     "Nice to meet you, too.": "./audio/s47.mp3",
     "It's three o'clock.": "./audio/s48.mp3",
-    "See you!": "./audio/s49.mp3"
+    "See you!": "./audio/s49.mp3",
+    "run": "./audio/s50.mp3",
+    "jump": "./audio/s51.mp3",
+    "read": "./audio/s52.mp3",
+    "swim": "./audio/s53.mp3",
+    "hungry": "./audio/s54.mp3",
+    "I am happy.": "./audio/s55.mp3",
+    "The elephant is big.": "./audio/s56.mp3",
+    "I can run fast.": "./audio/s57.mp3",
+    "It's on the desk.": "./audio/s58.mp3",
+    "Yes, I can.": "./audio/s59.mp3",
+    "I'm reading a book.": "./audio/s60.mp3",
+    "He likes soccer.": "./audio/s61.mp3",
+    "It's under the desk.": "./audio/s62.mp3",
+    "She goes to school.": "./audio/s63.mp3",
+    "Yes, I do.": "./audio/s64.mp3",
+    "I read a book every day.": "./audio/s65.mp3",
+    "D, d": "./audio/s66.mp3",
+    "P, p": "./audio/s67.mp3"
   };
 
   var speakAudio = null;
@@ -2213,7 +2483,7 @@ body.tm-open { overflow: hidden; }
   var BACKUP_APP = 'bomin-harum-english';
   var BACKUP_VERSION = 1;
   var TRANSFER_KEY_PREFIXES = ['harum_score_', 'bomin_score_', 'wrong_harum_', 'wrong_bomin_', 'stamp_'];
-  var TRANSFER_KEY_EXACT = ['coop_stars', 'sound_off'];
+  var TRANSFER_KEY_EXACT = ['coop_stars', 'sound_off', 'level_harum', 'level_bomin'];
 
   function isTransferKey(k) {
     if (typeof k !== 'string' || !k) return false;
@@ -2600,8 +2870,8 @@ body.tm-open { overflow: hidden; }
 
   function isResetKeyFor(scope, k) {
     if (typeof k !== 'string' || !k) return false;
-    var isHarum = k.indexOf('harum_score_') === 0 || k.indexOf('wrong_harum_') === 0 || k.indexOf('stamp_harum_') === 0;
-    var isBomin = k.indexOf('bomin_score_') === 0 || k.indexOf('wrong_bomin_') === 0 || k.indexOf('stamp_bomin_') === 0;
+    var isHarum = k.indexOf('harum_score_') === 0 || k.indexOf('wrong_harum_') === 0 || k.indexOf('stamp_harum_') === 0 || k === 'level_harum';
+    var isBomin = k.indexOf('bomin_score_') === 0 || k.indexOf('wrong_bomin_') === 0 || k.indexOf('stamp_bomin_') === 0 || k === 'level_bomin';
     var isCoop = k === 'coop_stars' || k === 'stamp_coop';
     if (scope === 'harum') return isHarum;
     if (scope === 'bomin') return isBomin;
@@ -2616,28 +2886,30 @@ body.tm-open { overflow: hidden; }
 
   function resetStats(scope) {
     var keys = collectResetKeys(scope);
-    var stamps = 0, wrong = 0, scores = 0, coopStars = 0;
+    var stamps = 0, wrong = 0, scores = 0, coopStars = 0, levels = 0;
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i];
-      if (k === 'stamp_coop' || k.indexOf('stamp_harum_') === 0 || k.indexOf('stamp_bomin_') === 0) stamps++;
+      if (k === 'level_harum' || k === 'level_bomin') levels++;
+      else if (k === 'stamp_coop' || k.indexOf('stamp_harum_') === 0 || k.indexOf('stamp_bomin_') === 0) stamps++;
       else if (k.indexOf('wrong_harum_') === 0 || k.indexOf('wrong_bomin_') === 0) wrong++;
       else if (k === 'coop_stars') coopStars++;
       else if (k.indexOf('harum_score_') === 0 || k.indexOf('bomin_score_') === 0) scores++;
     }
-    return { keys: keys.length, stamps: stamps, wrong: wrong, scores: scores, coopStars: coopStars };
+    return { keys: keys.length, stamps: stamps, wrong: wrong, scores: scores, coopStars: coopStars, levels: levels };
   }
 
   function resetModalCopy(scope, st) {
+    var lv = st.levels ? '·레벨 기록' : '';
     if (scope === 'harum') {
       return {
         title: '하름 기록을 초기화할까요?',
-        desc: '하름 점수·도장 ' + st.stamps + '개·오답 ' + st.wrong + '개가 지워져요. 보민·함께 도전 기록은 그대로 남아요.'
+        desc: '하름 점수·도장 ' + st.stamps + '개·오답 ' + st.wrong + '개' + lv + (st.levels ? '이' : '가') + ' 지워져요. 보민·함께 도전 기록은 그대로 남아요.'
       };
     }
     if (scope === 'bomin') {
       return {
         title: '보민 기록을 초기화할까요?',
-        desc: '보민 점수·도장 ' + st.stamps + '개·오답 ' + st.wrong + '개가 지워져요. 하름·함께 도전 기록은 그대로 남아요.'
+        desc: '보민 점수·도장 ' + st.stamps + '개·오답 ' + st.wrong + '개' + lv + (st.levels ? '이' : '가') + ' 지워져요. 하름·함께 도전 기록은 그대로 남아요.'
       };
     }
     if (scope === 'coop') {
@@ -2650,6 +2922,7 @@ body.tm-open { overflow: hidden; }
       title: '전체 학습 기록을 초기화할까요?',
       desc: '하름·보민·함께 도전 기록(점수 ' + st.scores + '개·도장 ' + st.stamps + '개·오답 ' + st.wrong + '개' +
         (st.coopStars ? '·함께 별 ' + st.coopStars + '개' : '') +
+        (st.levels ? '·레벨 기록' : '') +
         ')이 모두 지워져요. 효과음 설정은 그대로 남아요.'
     };
   }
@@ -2821,6 +3094,14 @@ body.tm-open { overflow: hidden; }
     afterStart();
   }
 
+  function startLevelSession(owner) {
+    if (!LEVEL_TESTS[owner] || !LEVEL_TESTS[owner].length) return;
+    var qs = levelQuestions(owner);
+    state.session = baseSession({ kind: 'level', owner: owner, setId: null, title: '레벨테스트 · ' + nameOf(owner), questions: qs });
+    state.tab = owner;
+    afterStart();
+  }
+
   function afterStart() {
     playSound('tap');
     render();
@@ -2844,6 +3125,11 @@ body.tm-open { overflow: hidden; }
         s.newRecord = prev === null ? s.coop.stars > 0 : true;
       }
       s.newStamp = awardStamp('coop', null);
+    } else if (s.kind === 'level') {
+      var rows = levelBreakdown(s);
+      s.levelRows = rows;
+      s.level = overallLevel(rows);
+      saveLevel(s.owner, s.level, s.correctCount, s.questions.length);
     }
   }
 
@@ -2870,8 +3156,7 @@ body.tm-open { overflow: hidden; }
           store.del(key);
           s.graduated++;
         }
-      }
-      playSound('correct');
+      }      playSound('correct');
     } else {
       playSound('wrong');
       if (s.kind === 'set' || s.kind === 'daily' || s.kind === 'coop') {
@@ -2917,6 +3202,7 @@ body.tm-open { overflow: hidden; }
     if (s.kind === 'set') startSetSession(s.owner, s.setId);
     else if (s.kind === 'daily') startDailySession(s.owner);
     else if (s.kind === 'coop') startCoopSession();
+    else if (s.kind === 'level') startLevelSession(s.owner);
     else if (s.kind === 'review') {
       var wrong = getWrongQuestions(s.owner);
       if (wrong.length) startReviewSession(s.owner);
@@ -3089,12 +3375,14 @@ body.tm-open { overflow: hidden; }
         extra = correct ? '🎓 오답 노트에서 졸업했어요! 이제 틀린 목록에서 빠져요.' : '아직 오답 노트에 남아 있어요. 나중에 다시 도전해 봐요!';
       } else if (s.kind === 'coop') {
         extra = correct ? '⭐ 별 1개를 모았어요!' : '별은 아쉽게 놓쳤지만, 오답 노트에 담아 둘게요.';
+      } else if (s.kind === 'level') {
+        extra = correct ? '레벨테스트는 점수로 기록해요.' : '괜찮아요! 내 레벨을 찾는 중이에요.';
       } else {
         extra = correct ? '' : '틀린 문제는 오답 복습 노트에 저장했어요.';
       }
       var nextLabel;
       if (s.index === total - 1) {
-        nextLabel = s.kind === 'coop' ? '임무 결과 보기' : (s.kind === 'review' ? '복습 결과 보기' : '결과 보기');
+        nextLabel = s.kind === 'coop' ? '임무 결과 보기' : (s.kind === 'review' ? '복습 결과 보기' : (s.kind === 'level' ? '내 레벨 보기' : '결과 보기'));
       } else if (s.kind === 'coop') {
         nextLabel = s.questions[s.index + 1].owner === 'harum' ? '하름에게 넘기기 →' : '보민에게 넘기기 →';
       } else {
@@ -3163,6 +3451,31 @@ body.tm-open { overflow: hidden; }
     '</button>';
   }
 
+  function setByDay(owner, day) {
+    for (var i = 0; i < SETS[owner].length; i++) {
+      if (SETS[owner][i].day === day) return SETS[owner][i];
+    }
+    return null;
+  }
+
+  function levelTestCardHTML(owner) {
+    var order = owner === 'bomin' ? ['bomin', 'harum'] : ['harum', 'bomin'];
+    var btns = order.map(function (o) {
+      var info = getLevelInfo(o);
+      var sub = info ? 'Lv.' + info.level + ' · ' + LEVEL_INFO[info.level].name : '8문제 · 2~3분';
+      return '<button type="button" class="level-btn ' + o + '" data-action="start-level" data-owner="' + o + '">' +
+        nameOf(o) + ' 테스트<small>' + esc(sub) + '</small></button>';
+    }).join('');
+    return '<section class="level-card quiz--' + owner + '">' +
+      '<div class="level-card-head">' +
+        '<span class="level-avatar" aria-hidden="true">🎯</span>' +
+        '<div class="level-card-copy"><h3>영어 레벨테스트</h3>' +
+          '<p>8문제로 2~3분! 딱 맞는 시작 코스를 찾아드려요.</p></div>' +
+      '</div>' +
+      '<div class="level-actions">' + btns + '</div>' +
+    '</section>';
+  }
+
   function renderCourseView(owner) {
     var cfg = COURSE[owner];
     var sets = SETS[owner];
@@ -3175,7 +3488,7 @@ body.tm-open { overflow: hidden; }
     return '<section class="hero hero-' + owner + ' quiz--' + owner + '">' +
         '<div class="hero-mascot">' + svgIcon(cfg.mascot) + '</div>' +
         '<div class="hero-copy">' +
-          '<span class="role-chip">' + esc(cfg.role) + '</span>' +
+          '<div class="hero-chips"><span class="role-chip">' + esc(cfg.role) + '</span>' + levelBadgeHTML(owner) + '</div>' +
           '<h2>' + esc(cfg.heroTitle) + '</h2>' +
           '<p>' + esc(cfg.heroDesc) + '</p>' +
         '</div>' +
@@ -3184,6 +3497,7 @@ body.tm-open { overflow: hidden; }
           '<div class="stat"><b class="mono">' + triedDays + '<span class="stat-of">/' + sets.length + '</span></b><span>도전한 Day</span></div>' +
         '</div>' +
       '</section>' +
+      levelTestCardHTML(owner) +
       '<div class="section-head"><h3>Day별 문제</h3><span class="section-note">' + esc(cfg.sectionNote) + '</span></div>' +
       '<div class="set-grid set-grid--' + sets.length + '">' + cards + '</div>' +
       dailyCardHTML(owner);
@@ -3346,7 +3660,7 @@ body.tm-open { overflow: hidden; }
       '<div class="book-head">' +
         '<span class="book-avatar">' + svgIcon(owner === 'harum' ? 'chick' : 'owl') + '</span>' +
         '<div class="book-title"><h3>' + nameOf(owner) + '의 도장판</h3>' +
-          '<p>' + (owner === 'harum' ? '알파벳부터 인사말까지, 6개 도장을 모아 봐요!' : '단어부터 대화까지, 4개 도장을 모아 봐요!') + '</p></div>' +
+          '<p>' + (owner === 'harum' ? '알파벳부터 인사말까지, ' : '단어부터 심화 문장까지, ') + sets.length + '개 도장을 모아 봐요!</p></div>' +
         '<span class="book-count mono">' + earned + '/' + sets.length + '</span>' +
       '</div>' +
       '<div class="slots">' + slots + '</div>' +
@@ -3389,6 +3703,10 @@ body.tm-open { overflow: hidden; }
           '<h2>모은 도장을 모아 봐요!</h2>' +
           '<p>Day를 끝낼 때마다 도장이 쾅! 지금까지 모두 <b class="mono">' + total + ' / ' + slots + '</b>개를 모았어요.</p>' +
         '</div>' +
+        '<div class="hero-stats">' +
+          levelStatHTML('harum') +
+          levelStatHTML('bomin') +
+        '</div>' +
       '</section>' +
       '<div class="stamp-books">' +
         stampBookHTML('harum') +
@@ -3418,6 +3736,53 @@ body.tm-open { overflow: hidden; }
     if (stars >= total - 2) return { name: '씽씽 로켓 배지', desc: '거의 다 맞혔어요! 로켓이 힘차게 솟아올라요.' };
     if (stars >= Math.ceil(total / 2)) return { name: '반짝반짝 별 배지', desc: '둘이 힘을 합쳐 별을 가득 모았어요.' };
     return { name: '함께라서 좋은 배지', desc: '끝까지 함께 도전했어요. 다음에는 별을 더 모아 봐요.' };
+  }
+
+  function renderLevelResult(s) {
+    var owner = s.owner;
+    var info = LEVEL_INFO[s.level] || LEVEL_INFO[1];
+    var rows = s.levelRows || levelBreakdown(s);
+    var ladder = rows.map(function (r) {
+      var dots = '';
+      for (var i = 0; i < r.total; i++) dots += '<span class="lv-dot' + (i < r.correct ? ' on' : '') + '"></span>';
+      return '<div class="lv-row' + (r.lv === s.level ? ' now' : '') + '">' +
+        '<span class="lv-row-head"><b>Lv.' + r.lv + '</b><span>' + esc(LEVEL_AREAS[r.lv]) + '</span></span>' +
+        '<span class="lv-dots" aria-hidden="true">' + dots + '</span>' +
+        '<span class="lv-score mono">' + r.correct + '/' + r.total + '</span>' +
+      '</div>';
+    }).join('');
+    var recOwner = info.owner;
+    var recBtns = info.days.map(function (day) {
+      var set = setByDay(recOwner, day);
+      if (!set) return '';
+      return '<button type="button" class="rec-btn" data-action="start-set" data-owner="' + recOwner + '" data-set="' + set.id + '">' +
+        '<span class="rec-name">' + esc(set.title) + '</span>' +
+        '<span class="rec-day">' + nameOf(recOwner) + ' DAY ' + day + ' →</span>' +
+      '</button>';
+    }).join('');
+    var dayRange = info.days.length > 1 ? 'Day ' + info.days[0] + '~' + info.days[info.days.length - 1] : 'Day ' + info.days[0];
+    return '<section class="result quiz--' + owner + '">' +
+      '<div class="result-card">' +
+        '<span class="role-chip">레벨테스트 · ' + nameOf(owner) + '</span>' +
+        '<h2>Lv.' + s.level + ' ' + esc(info.name) + '</h2>' +
+        '<p class="result-sub">8문제 중 <b>' + s.correctCount + '</b>문제를 맞혔어요 · ' + esc(info.desc) + '</p>' +
+        '<div class="big-score">Lv.' + s.level + '<small> / 4</small></div>' +
+        '<div class="level-ladder">' + ladder + '</div>' +
+        '<div class="rec-card">' +
+          '<h3>🎯 딱 맞는 시작 추천 코스</h3>' +
+          '<p>' + nameOf(recOwner) + ' ' + dayRange + '부터 시작하면 딱 좋아요. 아래에서 바로 시작할 수 있어요.</p>' +
+          '<div class="rec-list">' + recBtns + '</div>' +
+        '</div>' +
+        '<div class="result-actions">' +
+          '<button type="button" class="btn-secondary btn-big" data-action="start-level" data-owner="' + owner + '">레벨테스트 다시 보기</button>' +
+          '<div class="btn-row">' +
+            '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="stamps">도장판 보기</button>' +
+            '<button type="button" class="btn-secondary" data-action="goto-tab" data-tab="' + owner + '">' + nameOf(owner) + ' 코스</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      promptBoxHTML() +
+    '</section>';
   }
 
   function renderSetResult(s) {
@@ -3649,6 +4014,7 @@ body.tm-open { overflow: hidden; }
     var s = state.session;
     if (s.kind === 'coop') return renderCoopResult(s);
     if (s.kind === 'review') return renderReviewResult(s);
+    if (s.kind === 'level') return renderLevelResult(s);
     return renderSetResult(s);
   }
 
@@ -3703,6 +4069,7 @@ body.tm-open { overflow: hidden; }
     if (action === 'reset-confirm') { confirmReset(); return; }
     if (action === 'reset-cancel') { cancelReset(); return; }
     if (action === 'start-set') { startSetSession(el.dataset.owner, el.dataset.set); return; }
+    if (action === 'start-level') { startLevelSession(el.dataset.owner); return; }
     if (action === 'start-daily') { startDailySession(el.dataset.owner); return; }
     if (action === 'start-coop') { startCoopSession(); return; }
     if (action === 'start-review') { startReviewSession(el.dataset.owner); return; }
@@ -3768,7 +4135,12 @@ body.tm-open { overflow: hidden; }
     isResetKeyFor: isResetKeyFor, collectResetKeys: collectResetKeys, resetStats: resetStats,
     resetModalCopy: resetModalCopy, renderResetModal: renderResetModal, requestReset: requestReset,
     confirmReset: confirmReset, cancelReset: cancelReset, resetCardHTML: resetCardHTML,
-    refreshStampCount: refreshStampCount
+    refreshStampCount: refreshStampCount,
+    LEVEL_TESTS: LEVEL_TESTS, LEVEL_INFO: LEVEL_INFO, LEVEL_AREAS: LEVEL_AREAS,
+    levelQuestions: levelQuestions, startLevelSession: startLevelSession, levelBreakdown: levelBreakdown,
+    overallLevel: overallLevel, saveLevel: saveLevel, getLevelInfo: getLevelInfo, levelKey: levelKey,
+    levelBadgeHTML: levelBadgeHTML, levelStatHTML: levelStatHTML, levelTestCardHTML: levelTestCardHTML,
+    renderLevelResult: renderLevelResult, isAppKey: isTransferKey, setByDay: setByDay
   };
 })();
 </script>
