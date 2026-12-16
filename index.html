@@ -1347,6 +1347,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .lv-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
 .lv-dot.on { background: var(--correct-line); }
 .lv-score { font-size: 0.74rem; color: var(--ink-2); flex: 0 0 auto; }
+.lv-note { font-size: 0.74rem; color: var(--ink-3); line-height: 1.4; text-align: center; margin: 6px 2px 0; }
 
 .rec-card {
   margin-top: 14px;
@@ -3767,6 +3768,7 @@ body.tm-open { overflow: hidden; }
         '<p class="result-sub">8문제 중 <b>' + s.correctCount + '</b>문제를 맞혔어요 · ' + esc(info.desc) + '</p>' +
         '<div class="big-score">Lv.' + s.level + '<small> / 4</small></div>' +
         '<div class="level-ladder">' + ladder + '</div>' +
+        '<p class="lv-note">아래 단계부터 한 문제 이상 맞힌 곳까지를 내 레벨로 정해요.</p>' +
         '<div class="rec-card">' +
           '<h3>🎯 딱 맞는 시작 추천 코스</h3>' +
           '<p>' + nameOf(recOwner) + ' ' + dayRange + '부터 시작하면 딱 좋아요. 아래에서 바로 시작할 수 있어요.</p>' +
