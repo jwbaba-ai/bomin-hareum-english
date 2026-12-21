@@ -2056,6 +2056,37 @@ body.tm-open { overflow: hidden; }
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 
+/* ---------- 지문 듣기 + 발음 듣기 버튼 (퀴즈·오답 노트) ---------- */
+.say-row {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  margin: 0 auto 12px;
+}
+.say-row .say-btn { margin: 0; min-height: 44px; }
+.say-btn.say-passage {
+  background: var(--surface, #FFFFFF);
+  border-style: dashed;
+}
+.say-btn.say-answer { box-shadow: 0 2px 0 var(--shadow); }
+.wrong-says {
+  flex: 0 0 auto; align-self: center;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.wrong-say {
+  min-height: 44px; min-width: 44px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  border: 2px solid var(--accent);
+  color: var(--accent-deep);
+  font-family: Jua, 'Pretendard', sans-serif;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.wrong-say svg { width: 16px; height: 16px; }
+.wrong-say:active { transform: translateY(1px); }
+
 </style>
 </head>
 <body>
@@ -2667,24 +2698,24 @@ body.tm-open { overflow: hidden; }
   addQ(2, { id: 'b-d2-8', day: 2, layout: 'spell', word: 'P E N C _ L', meaning: '연필', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['I', 'E', 'A', 'U'], answer: 0, speak: 'pencil', explain: 'pencil은 P-E-N-C-I-L이에요. 빈칸에는 I가 들어가요!' });
 
   // Lv.2 Day 3
-  addQ(2, { id: 'b-d3-1', day: 3, layout: 'sentence', phrase: 'I like ___.', sub: '나는 사과를 좋아해요.', pic: 'apple', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['apples', 'cats', 'dogs', 'books'], answer: 0, speak: 'I like apples.', explain: '사과는 apple인데, 여러 개를 좋아한다고 할 때는 apples라고 해요. I like apples!' });
-  addQ(2, { id: 'b-d3-2', day: 3, layout: 'sentence', phrase: "What's this? — It's a ___.", sub: '이게 뭐야? — 고양이야.', pic: 'cat', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['cat', 'dog', 'bus', 'book'], answer: 0, speak: "It's a cat.", explain: "‘이게 뭐야?’ 하고 물으면 It's a ...로 대답해요. 고양이는 cat!" });
-  addQ(2, { id: 'b-d3-3', day: 3, layout: 'sentence', phrase: "It's ___.", sub: '날씨가 맑아요.', pic: 'sun', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['sunny', 'rainy', 'snowy', 'windy'], answer: 0, speak: "It's sunny.", explain: "해가 반짝반짝! 맑은 날씨는 It's sunny.예요." });
-  addQ(2, { id: 'b-d3-4', day: 3, layout: 'sentence', phrase: 'I ___ a pencil.', sub: '나는 연필을 가지고 있어요.', pic: 'pencil', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['have', 'has', 'am', 'are'], answer: 0, speak: 'I have a pencil.', explain: '‘나는 ~을 가지고 있어요’는 I have ~예요. I 다음에는 have를 써요.' });
-  addQ(2, { id: 'b-d3-5', day: 3, layout: 'sentence', phrase: 'This is my ___.', sub: '이것은 내 책상이에요.', pic: 'desk', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['desk', 'chair', 'book', 'clock'], answer: 0, speak: 'This is my desk.', explain: '‘이것은 내 ~예요’는 This is my + 물건! 책상은 desk예요.' });
-  addQ(2, { id: 'b-d3-6', day: 3, layout: 'sentence', phrase: 'I can see a ___.', sub: '나는 강아지가 보여요.', pic: 'dog', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['dog', 'cat', 'bus', 'fish'], answer: 0, speak: 'I can see a dog.', explain: '‘나는 ~가 보여요’는 I can see ~예요. 강아지는 dog!' });
-  addQ(2, { id: 'b-d3-7', day: 3, layout: 'sentence', phrase: 'Open your ___.', sub: '책을 펴세요.', pic: 'book', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['book', 'bag', 'desk', 'door'], answer: 0, speak: 'Open your book.', explain: 'Open your book은 ‘책을 펴세요’라는 뜻이에요.' });
-  addQ(2, { id: 'b-d3-8', day: 3, layout: 'sentence', phrase: "It's ___.", sub: '비가 와요.', pic: 'rain', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['rainy', 'sunny', 'snowy', 'windy'], answer: 0, speak: "It's rainy.", explain: "비가 올 때는 It's rainy.예요. rain에 y를 붙여 rainy라고 해요." });
+  addQ(2, { id: 'b-d3-1', day: 3, layout: 'sentence', phrase: 'I like ___.', sub: '나는 사과를 좋아해요.', pic: 'apple', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['apples', 'cats', 'dogs', 'books'], answer: 0, speak: 'I like apples.', passage: "I like <short pause>.", explain: '사과는 apple인데, 여러 개를 좋아한다고 할 때는 apples라고 해요. I like apples!' });
+  addQ(2, { id: 'b-d3-2', day: 3, layout: 'sentence', phrase: "What's this? — It's a ___.", sub: '이게 뭐야? — 고양이야.', pic: 'cat', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['cat', 'dog', 'bus', 'book'], answer: 0, speak: "It's a cat.", passage: "What's this? It's a <short pause>.", explain: "‘이게 뭐야?’ 하고 물으면 It's a ...로 대답해요. 고양이는 cat!" });
+  addQ(2, { id: 'b-d3-3', day: 3, layout: 'sentence', phrase: "It's ___.", sub: '날씨가 맑아요.', pic: 'sun', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['sunny', 'rainy', 'snowy', 'windy'], answer: 0, speak: "It's sunny.", passage: "It's <short pause>.", explain: "해가 반짝반짝! 맑은 날씨는 It's sunny.예요." });
+  addQ(2, { id: 'b-d3-4', day: 3, layout: 'sentence', phrase: 'I ___ a pencil.', sub: '나는 연필을 가지고 있어요.', pic: 'pencil', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['have', 'has', 'am', 'are'], answer: 0, speak: 'I have a pencil.', passage: "I <short pause> a pencil.", explain: '‘나는 ~을 가지고 있어요’는 I have ~예요. I 다음에는 have를 써요.' });
+  addQ(2, { id: 'b-d3-5', day: 3, layout: 'sentence', phrase: 'This is my ___.', sub: '이것은 내 책상이에요.', pic: 'desk', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['desk', 'chair', 'book', 'clock'], answer: 0, speak: 'This is my desk.', passage: "This is my <short pause>.", explain: '‘이것은 내 ~예요’는 This is my + 물건! 책상은 desk예요.' });
+  addQ(2, { id: 'b-d3-6', day: 3, layout: 'sentence', phrase: 'I can see a ___.', sub: '나는 강아지가 보여요.', pic: 'dog', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['dog', 'cat', 'bus', 'fish'], answer: 0, speak: 'I can see a dog.', passage: "I can see a <short pause>.", explain: '‘나는 ~가 보여요’는 I can see ~예요. 강아지는 dog!' });
+  addQ(2, { id: 'b-d3-7', day: 3, layout: 'sentence', phrase: 'Open your ___.', sub: '책을 펴세요.', pic: 'book', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['book', 'bag', 'desk', 'door'], answer: 0, speak: 'Open your book.', passage: "Open your <short pause>.", explain: 'Open your book은 ‘책을 펴세요’라는 뜻이에요.' });
+  addQ(2, { id: 'b-d3-8', day: 3, layout: 'sentence', phrase: "It's ___.", sub: '비가 와요.', pic: 'rain', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['rainy', 'sunny', 'snowy', 'windy'], answer: 0, speak: "It's rainy.", passage: "It's <short pause>.", explain: "비가 올 때는 It's rainy.예요. rain에 y를 붙여 rainy라고 해요." });
 
   // Lv.2 Day 4
-  addQ(2, { id: 'b-d4-1', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '민아', side: 'them', text: "Hello! I'm Mina. What's your name?" }, { who: '나', side: 'me', text: '___' }], choices: ["I'm Minjun.", "I'm fine.", "It's sunny.", 'Thank you.'], answer: 0, speak: "I'm Minjun.", explain: "이름을 물어보면 I'm + 내 이름으로 대답해요. I'm Minjun!" });
-  addQ(2, { id: 'b-d4-2', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '준호', side: 'them', text: 'How are you?' }, { who: '나', side: 'me', text: '___' }], choices: ["I'm fine, thank you.", "I'm nine.", "It's a cat.", 'Goodbye!'], answer: 0, speak: "I'm fine, thank you.", explain: "How are you?는 ‘어떻게 지내?’라는 뜻이에요. I'm fine, thank you.라고 대답해요." });
-  addQ(2, { id: 'b-d4-3', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', pic: 'apple', dialogue: [{ who: '민아', side: 'them', text: "What's this?" }, { who: '나', side: 'me', text: '___' }], choices: ["It's an apple.", "It's a cat.", "I'm fine.", "It's rainy."], answer: 0, speak: "It's an apple.", explain: "What's this?에는 It's + 물건으로 대답해요. 사과는 It's an apple!" });
-  addQ(2, { id: 'b-d4-4', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '친구', side: 'them', text: 'Thank you!' }, { who: '나', side: 'me', text: '___' }], choices: ["You're welcome.", 'Hello!', "I'm fine.", 'Good night.'], answer: 0, speak: "You're welcome.", explain: "고맙다는 말을 들으면 You're welcome! ‘천만에요’라고 대답해요." });
-  addQ(2, { id: 'b-d4-5', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '민아', side: 'them', text: 'Nice to meet you.' }, { who: '나', side: 'me', text: '___' }], choices: ['Nice to meet you, too.', 'Thank you.', 'See you.', "I'm sorry."], answer: 0, speak: 'Nice to meet you, too.', explain: '처음 만난 인사에는 too를 붙여서 Nice to meet you, too.라고 대답해요.' });
-  addQ(2, { id: 'b-d4-6', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', pic: 'rain', dialogue: [{ who: '친구', side: 'them', text: "How's the weather?" }, { who: '나', side: 'me', text: '___' }], choices: ["It's rainy.", "It's sunny.", "It's a pencil.", "I'm hungry."], answer: 0, speak: "It's rainy.", explain: "How's the weather?는 ‘날씨가 어때?’라는 뜻이에요. 비가 오면 It's rainy!" });
-  addQ(2, { id: 'b-d4-7', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', pic: 'clock', dialogue: [{ who: '선생님', side: 'them', text: 'What time is it?' }, { who: '나', side: 'me', text: '___' }], choices: ["It's three o'clock.", "It's a clock.", "It's sunny.", "I'm nine."], answer: 0, speak: "It's three o'clock.", explain: "시간을 물어보면 It's + 숫자 + o'clock이라고 해요. 시계를 보니 3시! It's three o'clock." });
-  addQ(2, { id: 'b-d4-8', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '친구', side: 'them', text: 'See you tomorrow!' }, { who: '나', side: 'me', text: '___' }], choices: ['See you!', 'Good morning!', "I'm fine.", "You're welcome."], answer: 0, speak: 'See you!', explain: "헤어질 때 ‘또 만나!’는 See you!라고 해요." });
+  addQ(2, { id: 'b-d4-1', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '민아', side: 'them', text: "Hello! I'm Mina. What's your name?" }, { who: '나', side: 'me', text: '___' }], choices: ["I'm Minjun.", "I'm fine.", "It's sunny.", 'Thank you.'], answer: 0, speak: "I'm Minjun.", passage: "Hello! I'm Mina. What's your name?", explain: "이름을 물어보면 I'm + 내 이름으로 대답해요. I'm Minjun!" });
+  addQ(2, { id: 'b-d4-2', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '준호', side: 'them', text: 'How are you?' }, { who: '나', side: 'me', text: '___' }], choices: ["I'm fine, thank you.", "I'm nine.", "It's a cat.", 'Goodbye!'], answer: 0, speak: "I'm fine, thank you.", passage: "How are you?", explain: "How are you?는 ‘어떻게 지내?’라는 뜻이에요. I'm fine, thank you.라고 대답해요." });
+  addQ(2, { id: 'b-d4-3', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', pic: 'apple', dialogue: [{ who: '민아', side: 'them', text: "What's this?" }, { who: '나', side: 'me', text: '___' }], choices: ["It's an apple.", "It's a cat.", "I'm fine.", "It's rainy."], answer: 0, speak: "It's an apple.", passage: "What's this?", explain: "What's this?에는 It's + 물건으로 대답해요. 사과는 It's an apple!" });
+  addQ(2, { id: 'b-d4-4', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '친구', side: 'them', text: 'Thank you!' }, { who: '나', side: 'me', text: '___' }], choices: ["You're welcome.", 'Hello!', "I'm fine.", 'Good night.'], answer: 0, speak: "You're welcome.", passage: "Thank you!", explain: "고맙다는 말을 들으면 You're welcome! ‘천만에요’라고 대답해요." });
+  addQ(2, { id: 'b-d4-5', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '민아', side: 'them', text: 'Nice to meet you.' }, { who: '나', side: 'me', text: '___' }], choices: ['Nice to meet you, too.', 'Thank you.', 'See you.', "I'm sorry."], answer: 0, speak: 'Nice to meet you, too.', passage: "Nice to meet you.", explain: '처음 만난 인사에는 too를 붙여서 Nice to meet you, too.라고 대답해요.' });
+  addQ(2, { id: 'b-d4-6', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', pic: 'rain', dialogue: [{ who: '친구', side: 'them', text: "How's the weather?" }, { who: '나', side: 'me', text: '___' }], choices: ["It's rainy.", "It's sunny.", "It's a pencil.", "I'm hungry."], answer: 0, speak: "It's rainy.", passage: "How's the weather?", explain: "How's the weather?는 ‘날씨가 어때?’라는 뜻이에요. 비가 오면 It's rainy!" });
+  addQ(2, { id: 'b-d4-7', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', pic: 'clock', dialogue: [{ who: '선생님', side: 'them', text: 'What time is it?' }, { who: '나', side: 'me', text: '___' }], choices: ["It's three o'clock.", "It's a clock.", "It's sunny.", "I'm nine."], answer: 0, speak: "It's three o'clock.", passage: "What time is it?", explain: "시간을 물어보면 It's + 숫자 + o'clock이라고 해요. 시계를 보니 3시! It's three o'clock." });
+  addQ(2, { id: 'b-d4-8', day: 4, layout: 'dialogue', prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', dialogue: [{ who: '친구', side: 'them', text: 'See you tomorrow!' }, { who: '나', side: 'me', text: '___' }], choices: ['See you!', 'Good morning!', "I'm fine.", "You're welcome."], answer: 0, speak: 'See you!', passage: "See you tomorrow!", explain: "헤어질 때 ‘또 만나!’는 See you!라고 해요." });
 
   // ---------- Lv.3 초등 심화 (초3~4): 옛 Day 5~7 → Day 1~3, 22문제 ----------
 
@@ -2693,36 +2724,36 @@ body.tm-open { overflow: hidden; }
   addQ(3, { id: 'b-d5-2', day: 1, layout: 'text', ko: '뛰어오르다', prompt: '‘뛰어오르다’를 영어로 뭐라고 할까요?', choices: ['jump', 'run', 'walk', 'sit'], answer: 0, speak: 'jump', explain: '뛰어오르다는 영어로 jump(점프)예요. Jump up high! 높이 뛰어 봐요.' });
   addQ(3, { id: 'b-d5-3', day: 1, layout: 'text', ko: '읽다', prompt: '‘읽다’를 영어로 뭐라고 할까요?', choices: ['read', 'write', 'draw', 'play'], answer: 0, speak: 'read', explain: '읽다는 영어로 read(리드)예요. 책을 읽을 때 I read a book이라고 해요.' });
   addQ(3, { id: 'b-d5-4', day: 1, layout: 'text', ko: '수영하다', prompt: '‘수영하다’를 영어로 뭐라고 할까요?', choices: ['swim', 'run', 'jump', 'sing'], answer: 0, speak: 'swim', explain: '수영하다는 영어로 swim(스윔)이에요. Can you swim? 하고 물어볼 수 있어요.' });
-  addQ(3, { id: 'b-d5-5', day: 1, layout: 'sentence', phrase: 'I am ___.', sub: '나는 행복해요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['happy', 'hungry', 'big', 'fast'], answer: 0, speak: 'I am happy.', explain: '‘나는 행복해요’는 I am happy.예요. 기분을 말할 때는 I am + 기분으로 말해요.' });
+  addQ(3, { id: 'b-d5-5', day: 1, layout: 'sentence', phrase: 'I am ___.', sub: '나는 행복해요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['happy', 'hungry', 'big', 'fast'], answer: 0, speak: 'I am happy.', passage: "I am <short pause>.", explain: '‘나는 행복해요’는 I am happy.예요. 기분을 말할 때는 I am + 기분으로 말해요.' });
   addQ(3, { id: 'b-d5-6', day: 1, layout: 'text', ko: '배고픈', prompt: '‘배고픈’을 영어로 뭐라고 할까요?', choices: ['hungry', 'happy', 'fast', 'big'], answer: 0, speak: 'hungry', explain: '배고픈은 영어로 hungry(헝그리)예요. I am hungry! 배고파요!' });
-  addQ(3, { id: 'b-d5-7', day: 1, layout: 'sentence', phrase: 'The elephant is ___.', sub: '코끼리는 커요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['big', 'fast', 'hungry', 'happy'], answer: 0, speak: 'The elephant is big.', explain: '코끼리처럼 몸집이 큰 것은 big(비그)이라고 해요. The elephant is big!' });
-  addQ(3, { id: 'b-d5-8', day: 1, layout: 'sentence', phrase: 'I can run ___.', sub: '나는 빨리 달릴 수 있어요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['fast', 'slow', 'big', 'happy'], answer: 0, speak: 'I can run fast.', explain: '‘빨리’는 fast(패스트)예요. I can run fast! 빨리 달릴 수 있어요.' });
+  addQ(3, { id: 'b-d5-7', day: 1, layout: 'sentence', phrase: 'The elephant is ___.', sub: '코끼리는 커요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['big', 'fast', 'hungry', 'happy'], answer: 0, speak: 'The elephant is big.', passage: "The elephant is <short pause>.", explain: '코끼리처럼 몸집이 큰 것은 big(비그)이라고 해요. The elephant is big!' });
+  addQ(3, { id: 'b-d5-8', day: 1, layout: 'sentence', phrase: 'I can run ___.', sub: '나는 빨리 달릴 수 있어요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['fast', 'slow', 'big', 'happy'], answer: 0, speak: 'I can run fast.', passage: "I can run <short pause>.", explain: '‘빨리’는 fast(패스트)예요. I can run fast! 빨리 달릴 수 있어요.' });
 
   // Lv.3 Day 2 (옛 Day 6)
-  addQ(3, { id: 'b-d6-1', day: 2, layout: 'dialogue', dialogue: [{ who: '엄마', side: 'them', text: 'Where is your book?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["It's on the desk.", "I'm hungry.", 'Yes, I can.', 'He likes soccer.'], answer: 0, speak: "It's on the desk.", explain: "Where is ~?는 ‘~가 어디 있어?’라는 뜻이에요. 책은 책상 위에 있으니 It's on the desk.라고 해요." });
-  addQ(3, { id: 'b-d6-2', day: 2, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'Can you swim?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ['Yes, I can.', 'Yes, I am.', 'Yes, I do.', 'No, I do not.'], answer: 0, speak: 'Yes, I can.', explain: 'Can you ~?는 ‘~할 수 있어?’라는 뜻이에요. 할 수 있으면 Yes, I can.이라고 대답해요.' });
-  addQ(3, { id: 'b-d6-3', day: 2, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'What are you doing?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["I'm reading a book.", "I'm nine years old.", "It's Monday.", 'I like apples.'], answer: 0, speak: "I'm reading a book.", explain: "What are you doing?은 ‘지금 뭐 해?’라는 뜻이에요. 지금 하는 일은 I'm + -ing로 말해요." });
-  addQ(3, { id: 'b-d6-4', day: 2, layout: 'sentence', phrase: 'He ___ soccer.', sub: '그는 축구를 좋아해요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['likes', 'like', 'is', 'can'], answer: 0, speak: 'He likes soccer.', explain: 'he, she처럼 한 사람을 가리킬 때는 동사 뒤에 s를 붙여요. He likes soccer!' });
-  addQ(3, { id: 'b-d6-5', day: 2, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'Where is the cat?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["It's under the desk.", "It's sunny.", "I'm fine.", 'Yes, I can.'], answer: 0, speak: "It's under the desk.", explain: "‘책상 아래에 있어’는 It's under the desk.예요. on은 위, under는 아래라는 뜻이에요." });
-  addQ(3, { id: 'b-d6-6', day: 2, layout: 'sentence', phrase: 'She ___ to school.', sub: '그녀는 학교에 가요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['goes', 'go', 'going', 'am'], answer: 0, speak: 'She goes to school.', explain: 'she도 한 사람이라 go에 es를 붙여 goes라고 해요. She goes to school!' });
-  addQ(3, { id: 'b-d6-7', day: 2, layout: 'dialogue', dialogue: [{ who: '민아', side: 'them', text: 'Do you like apples?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ['Yes, I do.', 'Yes, I can.', 'Yes, I am.', "It's an apple."], answer: 0, speak: 'Yes, I do.', explain: "Do you ~?로 물으면 Yes, I do. 또는 No, I don't.로 대답해요." });
-  addQ(3, { id: 'b-d6-8', day: 2, layout: 'sentence', phrase: 'I ___ a book every day.', sub: '나는 매일 책을 읽어요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['read', 'reads', 'reading', 'am read'], answer: 0, speak: 'I read a book every day.', explain: 'I 다음에는 동사 원형 read를 써요. every day는 ‘매일’이라는 뜻이에요.' });
+  addQ(3, { id: 'b-d6-1', day: 2, layout: 'dialogue', dialogue: [{ who: '엄마', side: 'them', text: 'Where is your book?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["It's on the desk.", "I'm hungry.", 'Yes, I can.', 'He likes soccer.'], answer: 0, speak: "It's on the desk.", passage: "Where is your book?", explain: "Where is ~?는 ‘~가 어디 있어?’라는 뜻이에요. 책은 책상 위에 있으니 It's on the desk.라고 해요." });
+  addQ(3, { id: 'b-d6-2', day: 2, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'Can you swim?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ['Yes, I can.', 'Yes, I am.', 'Yes, I do.', 'No, I do not.'], answer: 0, speak: 'Yes, I can.', passage: "Can you swim?", explain: 'Can you ~?는 ‘~할 수 있어?’라는 뜻이에요. 할 수 있으면 Yes, I can.이라고 대답해요.' });
+  addQ(3, { id: 'b-d6-3', day: 2, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'What are you doing?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["I'm reading a book.", "I'm nine years old.", "It's Monday.", 'I like apples.'], answer: 0, speak: "I'm reading a book.", passage: "What are you doing?", explain: "What are you doing?은 ‘지금 뭐 해?’라는 뜻이에요. 지금 하는 일은 I'm + -ing로 말해요." });
+  addQ(3, { id: 'b-d6-4', day: 2, layout: 'sentence', phrase: 'He ___ soccer.', sub: '그는 축구를 좋아해요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['likes', 'like', 'is', 'can'], answer: 0, speak: 'He likes soccer.', passage: "He <short pause> soccer.", explain: 'he, she처럼 한 사람을 가리킬 때는 동사 뒤에 s를 붙여요. He likes soccer!' });
+  addQ(3, { id: 'b-d6-5', day: 2, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'Where is the cat?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["It's under the desk.", "It's sunny.", "I'm fine.", 'Yes, I can.'], answer: 0, speak: "It's under the desk.", passage: "Where is the cat?", explain: "‘책상 아래에 있어’는 It's under the desk.예요. on은 위, under는 아래라는 뜻이에요." });
+  addQ(3, { id: 'b-d6-6', day: 2, layout: 'sentence', phrase: 'She ___ to school.', sub: '그녀는 학교에 가요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['goes', 'go', 'going', 'am'], answer: 0, speak: 'She goes to school.', passage: "She <short pause> to school.", explain: 'she도 한 사람이라 go에 es를 붙여 goes라고 해요. She goes to school!' });
+  addQ(3, { id: 'b-d6-7', day: 2, layout: 'dialogue', dialogue: [{ who: '민아', side: 'them', text: 'Do you like apples?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ['Yes, I do.', 'Yes, I can.', 'Yes, I am.', "It's an apple."], answer: 0, speak: 'Yes, I do.', passage: "Do you like apples?", explain: "Do you ~?로 물으면 Yes, I do. 또는 No, I don't.로 대답해요." });
+  addQ(3, { id: 'b-d6-8', day: 2, layout: 'sentence', phrase: 'I ___ a book every day.', sub: '나는 매일 책을 읽어요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['read', 'reads', 'reading', 'am read'], answer: 0, speak: 'I read a book every day.', passage: "I <short pause> a book every day.", explain: 'I 다음에는 동사 원형 read를 써요. every day는 ‘매일’이라는 뜻이에요.' });
 
   // Lv.3 Day 3 (옛 Day 7)
   addQ(3, { id: 'b-d7-1', day: 3, layout: 'text', ko: '도서관', prompt: '‘도서관’을 영어로 뭐라고 할까요?', choices: ['library', 'hospital', 'park', 'bank'], answer: 0, speak: 'library', explain: '도서관은 영어로 library(라이브러리)예요. 책이 가득한 곳! library!' });
   addQ(3, { id: 'b-d7-2', day: 3, layout: 'text', ko: '병원', prompt: '‘병원’을 영어로 뭐라고 할까요?', choices: ['hospital', 'library', 'bank', 'museum'], answer: 0, speak: 'hospital', explain: '병원은 영어로 hospital(하스피털)이에요. 아플 때 가는 곳! hospital!' });
   addQ(3, { id: 'b-d7-3', day: 3, layout: 'spell', word: 'P _ R K', meaning: '공원', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['A', 'E', 'O', 'U'], answer: 0, speak: 'park', explain: 'park는 P-A-R-K예요. 빈칸에는 A가 들어가요!' });
   addQ(3, { id: 'b-d7-4', day: 3, layout: 'spell', word: 'B _ N K', meaning: '은행', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['A', 'E', 'I', 'O'], answer: 0, speak: 'bank', explain: 'bank는 B-A-N-K예요. 빈칸에는 A가 들어가요!' });
-  addQ(3, { id: 'b-d7-5', day: 3, layout: 'sentence', phrase: 'The library is ___ the school.', sub: '도서관은 학교 옆에 있어요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['next to', 'under', 'on', 'in'], answer: 0, speak: 'The library is next to the school.', explain: '‘~ 옆에’는 next to라고 해요. 도서관이 학교 옆에 있으니 The library is next to the school!' });
-  addQ(3, { id: 'b-d7-6', day: 3, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'Where is the park?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["It's next to the bank.", "It's sunny.", 'Yes, I can.', "I'm eight years old."], answer: 0, speak: "It's next to the bank.", explain: "Where is ~?에는 It's + 위치로 대답해요. ‘은행 옆에 있어’는 It's next to the bank.예요." });
+  addQ(3, { id: 'b-d7-5', day: 3, layout: 'sentence', phrase: 'The library is ___ the school.', sub: '도서관은 학교 옆에 있어요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['next to', 'under', 'on', 'in'], answer: 0, speak: 'The library is next to the school.', passage: "The library is <short pause> the school.", explain: '‘~ 옆에’는 next to라고 해요. 도서관이 학교 옆에 있으니 The library is next to the school!' });
+  addQ(3, { id: 'b-d7-6', day: 3, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'Where is the park?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["It's next to the bank.", "It's sunny.", 'Yes, I can.', "I'm eight years old."], answer: 0, speak: "It's next to the bank.", passage: "Where is the park?", explain: "Where is ~?에는 It's + 위치로 대답해요. ‘은행 옆에 있어’는 It's next to the bank.예요." });
 
   // ---------- Lv.4 응용·회화 (초5~6): Day 1, 6문제 ----------
-  addQ(4, { id: 'q4-d1-1', day: 1, layout: 'dialogue', dialogue: [{ who: '민아', side: 'them', text: 'How often do you play soccer?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ['Twice a week.', 'I played yesterday.', "It's on the desk.", 'Yes, I am.'], answer: 0, speak: 'Twice a week.', explain: '‘얼마나 자주 ~해?’라는 How often...? 질문에는 Twice a week.(일주일에 두 번)처럼 횟수로 대답해요.' });
-  addQ(4, { id: 'q4-d1-2', day: 1, layout: 'dialogue', dialogue: [{ who: '민아', side: 'them', text: 'What did you do last weekend?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ['I visited my grandma.', "I'm going to visit my grandma.", 'I visit my grandma every day.', 'I will visit my grandma.'], answer: 0, speak: 'I visited my grandma.', explain: '지난 주말에 한 일을 물을 때는 What did you do...?로 물어요. 대답은 과거형 visited로 I visited my grandma.(할머니를 방문했어요)라고 해요.' });
-  addQ(4, { id: 'q4-d1-3', day: 1, layout: 'sentence', phrase: "I'm going to ___ my homework.", sub: '나는 숙제를 할 거예요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['do', 'make', 'take', 'play'], answer: 0, speak: "I'm going to do my homework.", explain: '‘~할 거예요’는 be going to + 동사원형이에요. 숙제를 하다는 do my homework라고 해요.' });
-  addQ(4, { id: 'q4-d1-4', day: 1, layout: 'dialogue', dialogue: [{ who: '점원', side: 'them', text: 'What would you like?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["I'd like a sandwich, please.", "I'm fine, thank you.", "It's three o'clock.", 'Yes, I can.'], answer: 0, speak: "I'd like a sandwich, please.", explain: '주문할 때는 I’d like ~, please.(~ 주세요)라고 공손하게 말해요. would like는 want보다 더 정중한 표현이에요.' });
+  addQ(4, { id: 'q4-d1-1', day: 1, layout: 'dialogue', dialogue: [{ who: '민아', side: 'them', text: 'How often do you play soccer?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ['Twice a week.', 'I played yesterday.', "It's on the desk.", 'Yes, I am.'], answer: 0, speak: 'Twice a week.', passage: "How often do you play soccer?", explain: '‘얼마나 자주 ~해?’라는 How often...? 질문에는 Twice a week.(일주일에 두 번)처럼 횟수로 대답해요.' });
+  addQ(4, { id: 'q4-d1-2', day: 1, layout: 'dialogue', dialogue: [{ who: '민아', side: 'them', text: 'What did you do last weekend?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ['I visited my grandma.', "I'm going to visit my grandma.", 'I visit my grandma every day.', 'I will visit my grandma.'], answer: 0, speak: 'I visited my grandma.', passage: "What did you do last weekend?", explain: '지난 주말에 한 일을 물을 때는 What did you do...?로 물어요. 대답은 과거형 visited로 I visited my grandma.(할머니를 방문했어요)라고 해요.' });
+  addQ(4, { id: 'q4-d1-3', day: 1, layout: 'sentence', phrase: "I'm going to ___ my homework.", sub: '나는 숙제를 할 거예요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['do', 'make', 'take', 'play'], answer: 0, speak: "I'm going to do my homework.", passage: "I'm going to <short pause> my homework.", explain: '‘~할 거예요’는 be going to + 동사원형이에요. 숙제를 하다는 do my homework라고 해요.' });
+  addQ(4, { id: 'q4-d1-4', day: 1, layout: 'dialogue', dialogue: [{ who: '점원', side: 'them', text: 'What would you like?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["I'd like a sandwich, please.", "I'm fine, thank you.", "It's three o'clock.", 'Yes, I can.'], answer: 0, speak: "I'd like a sandwich, please.", passage: "What would you like?", explain: '주문할 때는 I’d like ~, please.(~ 주세요)라고 공손하게 말해요. would like는 want보다 더 정중한 표현이에요.' });
   addQ(4, { id: 'q4-d1-5', day: 1, layout: 'text', ko: '얼마나 멀어?', prompt: '‘얼마나 멀어?’를 영어로 뭐라고 할까요?', choices: ['How far is it?', 'How old is it?', 'How much is it?', 'How many is it?'], answer: 0, speak: 'How far is it?', explain: '거리를 물을 때는 How far...?를 써요. How much는 ‘얼마(값)’, How old는 ‘몇 살’이에요.' });
-  addQ(4, { id: 'q4-d1-6', day: 1, layout: 'dialogue', dialogue: [{ who: '민아', side: 'them', text: 'Where are you from?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["I'm from Korea.", "I'm in the library.", "I'm going to school.", "I'm nine years old."], answer: 0, speak: "I'm from Korea.", explain: 'Where are you from?은 ‘어디에서 왔어?’라는 뜻이에요. I’m from + 나라나 도시로 대답해요.' });
+  addQ(4, { id: 'q4-d1-6', day: 1, layout: 'dialogue', dialogue: [{ who: '민아', side: 'them', text: 'Where are you from?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["I'm from Korea.", "I'm in the library.", "I'm going to school.", "I'm nine years old."], answer: 0, speak: "I'm from Korea.", passage: "Where are you from?", explain: 'Where are you from?은 ‘어디에서 왔어?’라는 뜻이에요. I’m from + 나라나 도시로 대답해요.' });
 
   // ---------- 통합 레벨테스트 8문제 (Lv.1~Lv.4 각 2문제) ----------
   var LEVEL_TEST = [
@@ -2731,9 +2762,9 @@ body.tm-open { overflow: hidden; }
     { id: 'lt-3', lv: 2, layout: 'picture', pic: 'orange', prompt: '이 그림은 영어로 뭐라고 할까요?', choices: ['orange', 'apple', 'banana', 'milk'], answer: 0, speak: 'orange', explain: '동그랗고 주황색인 오렌지는 orange(오렌지)예요.' },
     { id: 'lt-4', lv: 2, layout: 'text', ko: '책상', prompt: '‘책상’을 영어로 뭐라고 할까요?', choices: ['desk', 'chair', 'door', 'book'], answer: 0, speak: 'desk', explain: '책상은 영어로 desk(데스크)예요.' },
     { id: 'lt-5', lv: 3, layout: 'spell', word: 'C L _ C K', meaning: '시계', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['O', 'A', 'E', 'U'], answer: 0, speak: 'clock', explain: 'clock은 C-L-O-C-K예요. 빈칸에는 O가 들어가요!' },
-    { id: 'lt-6', lv: 3, layout: 'sentence', phrase: 'I ___ a pencil.', sub: '나는 연필을 가지고 있어요.', pic: 'pencil', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['have', 'has', 'am', 'are'], answer: 0, speak: 'I have a pencil.', explain: '‘나는 ~을 가지고 있어요’는 I have ~예요. I 다음에는 have를 써요.' },
-    { id: 'lt-7', lv: 4, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'What are you doing?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["I'm reading a book.", "I'm nine years old.", "It's Monday.", 'I like apples.'], answer: 0, speak: "I'm reading a book.", explain: "What are you doing?은 ‘지금 뭐 해?’라는 뜻이에요. 지금 하는 일은 I'm + -ing로 말해요." },
-    { id: 'lt-8', lv: 4, layout: 'sentence', phrase: 'She ___ to school.', sub: '그녀는 학교에 가요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['goes', 'go', 'going', 'am'], answer: 0, speak: 'She goes to school.', explain: 'she도 한 사람이라 go에 es를 붙여 goes라고 해요. She goes to school!' }
+    { id: 'lt-6', lv: 3, layout: 'sentence', phrase: 'I ___ a pencil.', sub: '나는 연필을 가지고 있어요.', pic: 'pencil', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['have', 'has', 'am', 'are'], answer: 0, speak: 'I have a pencil.', passage: "I <short pause> a pencil.", explain: '‘나는 ~을 가지고 있어요’는 I have ~예요. I 다음에는 have를 써요.' },
+    { id: 'lt-7', lv: 4, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'What are you doing?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["I'm reading a book.", "I'm nine years old.", "It's Monday.", 'I like apples.'], answer: 0, speak: "I'm reading a book.", passage: "What are you doing?", explain: "What are you doing?은 ‘지금 뭐 해?’라는 뜻이에요. 지금 하는 일은 I'm + -ing로 말해요." },
+    { id: 'lt-8', lv: 4, layout: 'sentence', phrase: 'She ___ to school.', sub: '그녀는 학교에 가요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['goes', 'go', 'going', 'am'], answer: 0, speak: 'She goes to school.', passage: "She <short pause> to school.", explain: 'she도 한 사람이라 go에 es를 붙여 goes라고 해요. She goes to school!' }
   ];
   LEVEL_TEST.forEach(function (q) { q.level = q.lv; });
 
@@ -3337,54 +3368,85 @@ body.tm-open { overflow: hidden; }
     "I love you, Mom!": ["lv1", 40.587, 1.47],
     "How are you?": ["lv1", 42.337, 1.167],
     "I'm fine, thank you.": ["lv1", 43.785, 1.375],
-    "school": ["lv2", 0.015, 0.935],
-    "friend": ["lv2", 1.231, 0.811],
-    "pencil": ["lv2", 2.322, 0.857],
-    "desk": ["lv2", 3.458, 0.77],
-    "family": ["lv2", 4.509, 0.887],
-    "weather": ["lv2", 5.676, 0.974],
-    "I like apples.": ["lv2", 6.93, 1.188],
-    "It's a cat.": ["lv2", 8.398, 1.092],
-    "It's sunny.": ["lv2", 9.77, 0.938],
-    "I have a pencil.": ["lv2", 10.988, 1.136],
-    "This is my desk.": ["lv2", 12.404, 1.517],
-    "I can see a dog.": ["lv2", 14.201, 1.372],
-    "Open your book.": ["lv2", 15.853, 1.136],
-    "It's rainy.": ["lv2", 17.268, 1.508],
-    "I'm Minjun.": ["lv2", 19.057, 1.38],
-    "It's an apple.": ["lv2", 20.717, 1.102],
-    "You're welcome.": ["lv2", 22.099, 1.136],
-    "Nice to meet you, too.": ["lv2", 23.515, 1.877],
-    "It's three o'clock.": ["lv2", 25.673, 1.198],
-    "See you!": ["lv2", 27.15, 1.114],
-    "run": ["lv3", 0.007, 0.774],
-    "jump": ["lv3", 1.061, 0.885],
-    "read": ["lv3", 2.226, 0.771],
-    "swim": ["lv3", 3.277, 0.964],
-    "I am happy.": ["lv3", 4.521, 1.52],
-    "hungry": ["lv3", 6.322, 0.79],
-    "The elephant is big.": ["lv3", 7.392, 2.384],
-    "I can run fast.": ["lv3", 10.056, 1.514],
-    "It's on the desk.": ["lv3", 11.85, 1.11],
-    "Yes, I can.": ["lv3", 13.24, 1.099],
-    "I'm reading a book.": ["lv3", 14.619, 1.279],
-    "He likes soccer.": ["lv3", 16.178, 1.553],
-    "It's under the desk.": ["lv3", 18.011, 1.271],
-    "She goes to school.": ["lv3", 19.562, 1.418],
-    "Yes, I do.": ["lv3", 21.26, 1.223],
-    "I read a book every day.": ["lv3", 22.763, 1.996],
-    "library": ["lv3", 25.039, 1.214],
-    "hospital": ["lv3", 26.533, 1.021],
-    "park": ["lv3", 27.834, 0.804],
-    "bank": ["lv3", 28.918, 0.835],
-    "The library is next to the school.": ["lv3", 30.033, 3.019],
-    "It's next to the bank.": ["lv3", 33.332, 1.486],
-    "Twice a week.": ["lv4", 0.01, 0.962],
-    "I visited my grandma.": ["lv4", 1.252, 1.538],
-    "I'm going to do my homework.": ["lv4", 3.07, 2.004],
-    "I'd like a sandwich, please.": ["lv4", 5.354, 1.645],
-    "How far is it?": ["lv4", 7.279, 1.19],
-    "I'm from Korea.": ["lv4", 8.749, 1.096],
+    "school": ["lv2", 0.013, 0.935],
+    "friend": ["lv2", 1.228, 0.811],
+    "pencil": ["lv2", 2.319, 0.857],
+    "desk": ["lv2", 3.456, 0.77],
+    "family": ["lv2", 4.506, 0.887],
+    "weather": ["lv2", 5.673, 0.974],
+    "I like apples.": ["lv2", 6.927, 1.188],
+    "I like <short pause>.": ["lv2", 8.395, 1.178],
+    "It's a cat.": ["lv2", 9.853, 1.092],
+    "What's this? It's a <short pause>.": ["lv2", 11.225, 2.007],
+    "It's sunny.": ["lv2", 13.513, 0.938],
+    "It's <short pause>.": ["lv2", 14.731, 1.025],
+    "I have a pencil.": ["lv2", 16.036, 1.136],
+    "I <short pause> a pencil.": ["lv2", 17.452, 2.487],
+    "This is my desk.": ["lv2", 20.219, 1.517],
+    "This is my <short pause>.": ["lv2", 22.016, 1.372],
+    "I can see a dog.": ["lv2", 23.668, 1.372],
+    "I can see a <short pause>.": ["lv2", 25.32, 1.476],
+    "Open your book.": ["lv2", 27.076, 1.136],
+    "Open your <short pause>.": ["lv2", 28.492, 1.005],
+    "It's rainy.": ["lv2", 29.776, 1.508],
+    "I'm Minjun.": ["lv2", 31.565, 1.38],
+    "Hello! I'm Mina. What's your name?": ["lv2", 33.225, 3.053],
+    "It's an apple.": ["lv2", 36.558, 1.102],
+    "What's this?": ["lv2", 37.94, 1.394],
+    "You're welcome.": ["lv2", 39.614, 1.136],
+    "Nice to meet you, too.": ["lv2", 41.03, 1.877],
+    "Nice to meet you.": ["lv2", 43.188, 1.107],
+    "How's the weather?": ["lv2", 44.575, 1.024],
+    "It's three o'clock.": ["lv2", 45.879, 1.198],
+    "What time is it?": ["lv2", 47.357, 1.317],
+    "See you!": ["lv2", 48.954, 1.114],
+    "See you tomorrow!": ["lv2", 50.348, 1.187],
+    "run": ["lv3", 0.005, 0.774],
+    "jump": ["lv3", 1.059, 0.885],
+    "read": ["lv3", 2.225, 0.771],
+    "swim": ["lv3", 3.276, 0.964],
+    "I am happy.": ["lv3", 4.52, 1.52],
+    "I am <short pause>.": ["lv3", 6.32, 2.504],
+    "hungry": ["lv3", 9.104, 0.79],
+    "The elephant is big.": ["lv3", 10.174, 2.384],
+    "The elephant is <short pause>.": ["lv3", 12.838, 1.984],
+    "I can run fast.": ["lv3", 15.102, 1.514],
+    "I can run <short pause>.": ["lv3", 16.896, 1.226],
+    "It's on the desk.": ["lv3", 18.402, 1.11],
+    "Where is your book?": ["lv3", 19.792, 1.626],
+    "Yes, I can.": ["lv3", 21.698, 1.099],
+    "Can you swim?": ["lv3", 23.078, 1.158],
+    "I'm reading a book.": ["lv3", 24.516, 1.279],
+    "What are you doing?": ["lv3", 26.075, 1.538],
+    "He likes soccer.": ["lv3", 27.893, 1.553],
+    "He <short pause> soccer.": ["lv3", 29.726, 2.285],
+    "It's under the desk.": ["lv3", 32.291, 1.271],
+    "Where is the cat?": ["lv3", 33.842, 1.674],
+    "She goes to school.": ["lv3", 35.796, 1.418],
+    "She <short pause> to school.": ["lv3", 37.494, 2.572],
+    "Yes, I do.": ["lv3", 40.345, 1.223],
+    "Do you like apples?": ["lv3", 41.848, 1.488],
+    "I read a book every day.": ["lv3", 43.616, 1.996],
+    "I <short pause> a book every day.": ["lv3", 45.892, 2.864],
+    "library": ["lv3", 49.036, 1.214],
+    "hospital": ["lv3", 50.531, 1.021],
+    "park": ["lv3", 51.831, 0.804],
+    "bank": ["lv3", 52.915, 0.835],
+    "The library is next to the school.": ["lv3", 54.03, 3.019],
+    "The library is <short pause> the school.": ["lv3", 57.329, 4.106],
+    "It's next to the bank.": ["lv3", 61.715, 1.486],
+    "Where is the park?": ["lv3", 63.481, 1.53],
+    "Twice a week.": ["lv4", 0.005, 0.962],
+    "How often do you play soccer?": ["lv4", 1.247, 1.925],
+    "I visited my grandma.": ["lv4", 3.452, 1.538],
+    "What did you do last weekend?": ["lv4", 5.27, 1.832],
+    "I'm going to do my homework.": ["lv4", 7.382, 2.004],
+    "I'm going to <short pause> my homework.": ["lv4", 9.666, 3.65],
+    "I'd like a sandwich, please.": ["lv4", 13.595, 1.645],
+    "What would you like?": ["lv4", 15.521, 1.211],
+    "How far is it?": ["lv4", 17.012, 1.19],
+    "I'm from Korea.": ["lv4", 18.482, 1.096],
+    "Where are you from?": ["lv4", 19.858, 1.179],
     "D, d": ["lv1", 45.44, 1.697]
   };
 
@@ -3763,7 +3825,8 @@ body.tm-open { overflow: hidden; }
     gateAfter: null,
     guardianUntil: 0,
     coopPick: [],
-    boardLevels: {}
+    boardLevels: {},
+    lastDailyIds: {}
   };
 
   function guardianUnlocked() { return Date.now() < ui.guardianUntil; }
@@ -3776,7 +3839,7 @@ body.tm-open { overflow: hidden; }
     return {
       id: q.id, level: q.level, day: q.day, layout: q.layout,
       prompt: q.prompt, choices: q.choices.slice(), answer: q.answer,
-      speak: q.speak, explain: q.explain,
+      speak: q.speak, passage: q.passage, explain: q.explain,
       letter: q.letter, letterTag: q.letterTag, word: q.word, meaning: q.meaning, ko: q.ko,
       phrase: q.phrase, sub: q.sub, pic: q.pic, color: q.color, count: q.count,
       dialogue: q.dialogue, lv: q.lv, area: q.area, who: null, order: shuffle(order)
@@ -3805,11 +3868,27 @@ body.tm-open { overflow: hidden; }
     afterStart();
   }
 
+  // 오늘의 한 판: 매번 새 랜덤 셔플. 직전 오늘의 한 판에 나온 문제는 뒤로 밀어
+  // 새 문제를 우선 뽑고, 문항이 6개 이하인 레벨(Lv.4)은 전체를 섞어 낸다.
+  function pickDailyQuestions(p, lv, n) {
+    var pool = shuffle(QUESTIONS[lv] || []);
+    if (pool.length <= n) return pool.slice(0, n);
+    var last = (ui.lastDailyIds && ui.lastDailyIds[p.id]) || [];
+    var fresh = [], seen = [];
+    for (var i = 0; i < pool.length; i++) {
+      if (last.indexOf(pool[i].id) === -1) fresh.push(pool[i]);
+      else seen.push(pool[i]);
+    }
+    return fresh.concat(seen).slice(0, n);
+  }
+
   function startDailySession(pid) {
     var p = findProfile(pid) || activeProfile(); if (!p) return;
     var lv = levelOf(p);
-    var qs = seededShuffle(QUESTIONS[lv], 'daily|' + p.id + '|' + dateStr()).slice(0, 6).map(prepareQuestion);
+    var qs = pickDailyQuestions(p, lv, 6).map(prepareQuestion);
     if (!qs.length) return;
+    if (!ui.lastDailyIds) ui.lastDailyIds = {};
+    ui.lastDailyIds[p.id] = qs.map(function (q) { return q.id; });
     state.session = baseSession({ kind: 'daily', profileId: p.id, setId: null, title: '오늘의 한 판 · ' + p.name, questions: qs });
     ui.tab = 'learn';
     afterStart();
@@ -4219,7 +4298,11 @@ body.tm-open { overflow: hidden; }
       '<article class="qcard">' +
         stageHTML(q) +
         '<p class="prompt">' + esc(q.prompt) + '</p>' +
-        (q.speak ? '<button type="button" class="say-btn" data-action="say"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-speaker"/></svg><span>발음 듣기</span></button>' : '') +
+        ((q.passage || q.speak) ?
+          '<div class="say-row">' +
+            (q.passage ? sayBtnHTML('say-passage', '지문 듣기', 'say-passage') : '') +
+            (q.speak ? sayBtnHTML('say', '발음 듣기', 'say-answer') : '') +
+          '</div>' : '') +
         '<div class="' + choiceCls + '" role="group" aria-label="보기">' + buttons + '</div>' +
         feedbackHTML +
       '</article>' +
@@ -4696,6 +4779,22 @@ body.tm-open { overflow: hidden; }
       '</div>' +
     '</section>';
   }
+  function sayBtnHTML(action, label, cls) {
+    return '<button type="button" class="say-btn' + (cls ? ' ' + cls : '') + '" data-action="' + action + '">' +
+      '<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-speaker"/></svg><span>' + esc(label) + '</span></button>';
+  }
+  function wrongSayHTML(q) {
+    var html = '';
+    if (q.passage) {
+      html += '<button type="button" class="wrong-say" data-action="say-passage" data-id="' + esc(q.id) + '" aria-label="지문 듣기">' +
+        '<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-speaker"/></svg><span>지문</span></button>';
+    }
+    if (q.speak) {
+      html += '<button type="button" class="wrong-say" data-action="say" data-id="' + esc(q.id) + '" aria-label="발음 듣기">' +
+        '<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-speaker"/></svg><span>발음</span></button>';
+    }
+    return html ? '<span class="wrong-says">' + html + '</span>' : '';
+  }
   function wrongItemHTML(q) {
     var icon;
     if (q.layout === 'letter') {
@@ -4720,6 +4819,7 @@ body.tm-open { overflow: hidden; }
         '<span class="wrong-prompt">' + esc(q.prompt) + '</span>' +
         '<span class="wrong-answer">정답 <b>' + esc(q.choices[q.answer]) + '</b></span>' +
       '</span>' +
+      wrongSayHTML(q) +
     '</li>';
   }
   function wrongBlockHTML(p) {
@@ -5573,11 +5673,16 @@ body.tm-open { overflow: hidden; }
       case 'next': nextQuestion(); return;
       case 'exit-quiz': exitQuiz(); return;
       case 'retry': retrySession(); return;
-      case 'say': {
+      case 'say':
+      case 'say-passage': {
+        var wantPassage = action === 'say-passage';
         var s = state.session;
-        if (s && !s.finished) {
-          var q = s.questions[s.index];
-          if (q && q.speak) speak(q.speak);
+        var q = null;
+        if (s && !s.finished) q = s.questions[s.index];
+        else if (el.dataset && el.dataset.id) q = Q_BY_ID[el.dataset.id] || null;
+        if (q) {
+          if (wantPassage) { if (q.passage) speak(q.passage); }
+          else if (q.speak) speak(q.speak);
         }
         return;
       }
