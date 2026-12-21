@@ -3458,11 +3458,24 @@ body.tm-open { overflow: hidden; }
       var seq = ++speakSeq;
       var endAt = start + dur;
       var fixed = false;
+      var armStop = function () {
+        if (seq !== speakSeq) return;
+        var remain = (endAt - a.currentTime) * 1000;
+        if (!(remain > 40)) remain = 40;
+        if (speakTimer) clearTimeout(speakTimer);
+        speakTimer = setTimeout(function () {
+          if (seq !== speakSeq) return;
+          try { a.pause(); } catch (e5) {}
+        }, remain + 140);
+      };
       var fix = function () {
         if (seq !== speakSeq || fixed) return;
         fixed = true;
         try { if (Math.abs(a.currentTime - start) > 0.04) a.currentTime = start; } catch (e) {}
+        armStop();
       };
+      a._hsOnStart = armStop;
+      a._hsRewriteEnd = true;
       a.onerror = function () { if (seq === speakSeq) speakWithTTS(text); };
       try { a.pause(); } catch (e1) {}
       try { a.currentTime = start; } catch (e2) {}
@@ -3476,6 +3489,9 @@ body.tm-open { overflow: hidden; }
       if (a._hsWire !== true) {
         a._hsWire = true;
         if (typeof a.addEventListener === 'function') {
+          a.addEventListener('playing', function () {
+            if (typeof a._hsOnStart === 'function') a._hsOnStart();
+          });
           a.addEventListener('timeupdate', function () {
             if (a._hsEnd && !a.paused && a.currentTime > a._hsEnd + 0.08) {
               try { a.pause(); } catch (e3) {}
@@ -3490,10 +3506,11 @@ body.tm-open { overflow: hidden; }
         played.then(function () { fixed = false; fix(); }, function () { if (seq === speakSeq) speakWithTTS(text); });
       }
       if (speakTimer) clearTimeout(speakTimer);
+      // backstop: pause even if no playing/fix event arrives
       speakTimer = setTimeout(function () {
         if (seq !== speakSeq) return;
         try { a.pause(); } catch (e5) {}
-      }, dur * 1000 + 140);
+      }, dur * 1000 + 1500);
     } catch (e) {
       speakWithTTS(text);
     }
@@ -4300,7 +4317,7 @@ body.tm-open { overflow: hidden; }
       '<span class="profile-card-name">' + esc(p.name) + '</span>' +
       '<span class="lv-badge ' + theme + '"><b>Lv.' + lv + '</b><span>' + esc(tr.short) + '</span></span>' +
       '<span class="profile-card-meta">' + esc(ageLine) + '</span>' +
-      '<span class="profile-card-meta">완료 Day <b>' + countStamps(p) + '</b>개 · 별 <b>' + starCount(p) + '</b>개</span>' +
+      '<span class="profile-card-meta">완료 Day <b>' + countStamps(p) + '</b> · 별 <b>' + starCount(p) + '</b></span>' +
       '<span class="profile-card-meta">오답 ' + countWrong(p) + '개</span>' +
     '</button>';
   }
