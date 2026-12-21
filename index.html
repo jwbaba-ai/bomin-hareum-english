@@ -749,6 +749,7 @@ h1, h2, h3, h4, p { margin: 0; }
   padding: 3px 10px;
 }
 .book--6 { --stamp-size: 82px; --slot-cols: 3; }
+  .book--7 { --stamp-size: 82px; --slot-cols: 3; }
 .book--4 { --stamp-size: 100px; --slot-cols: 2; }
 .book--coop { --stamp-size: 98px; --slot-cols: 1; }
 .slots {
@@ -1588,11 +1589,13 @@ body.tm-open { overflow: hidden; }
   .hero-stats .stat { min-width: 112px; }
   .set-grid { gap: 14px; }
   .set-grid--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .set-grid--7 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .set-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .mission-card { grid-template-columns: 250px minmax(0, 1fr); align-items: center; padding: 18px; }
   .stamp-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stamp-books .book--coop { grid-column: 1 / -1; }
   .book--6 { --stamp-size: 96px; }
+  .book--7 { --stamp-size: 96px; }
   .book--4 { --stamp-size: 108px; }
   .qcard { padding: 20px 20px 20px; }
   .quiz-head { margin-bottom: 12px; }
@@ -1600,6 +1603,7 @@ body.tm-open { overflow: hidden; }
 }
 @media (min-width: 980px) {
   .book--6 { --stamp-size: 108px; }
+  .book--7 { --stamp-size: 108px; }
   .book--4 { --stamp-size: 124px; }
 }
 
@@ -1866,6 +1870,38 @@ body.tm-open { overflow: hidden; }
     <circle cx="60" cy="46" r="30" fill="#FFC53D" stroke="#E8A317" stroke-width="5"/>
     <path d="M60 30 L66 41 L78 42 L69 51 L72 63 L60 57 L48 63 L51 51 L42 42 L54 41 Z" fill="#FFF7D6"/>
   </symbol>
+  <symbol id="i-eye" viewBox="0 0 120 120">
+    <path d="M10 60 Q60 14 110 60 Q60 106 10 60 Z" fill="#FFFFFF" stroke="#B5713A" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="60" cy="60" r="21" fill="#7ED0FF"/>
+    <circle cx="60" cy="60" r="10" fill="#3B2A22"/>
+    <circle cx="53" cy="53" r="5" fill="#FFFFFF"/>
+    <path d="M14 46 Q30 24 54 20 M106 46 Q90 24 66 20" fill="none" stroke="#3B2A22" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  </symbol>
+  <symbol id="i-nose" viewBox="0 0 120 120">
+    <path d="M52 22 Q48 48 36 66 Q26 82 42 94 Q60 104 78 94 Q94 82 84 66 Q72 48 68 22" fill="#FFD9B8" stroke="#E0A87A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M54 34 Q52 52 44 66" fill="none" stroke="#FFF1E2" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <circle cx="50" cy="84" r="5" fill="#B5713A" opacity=".65"/>
+    <circle cx="70" cy="84" r="5" fill="#B5713A" opacity=".65"/>
+  </symbol>
+  <symbol id="i-mouth" viewBox="0 0 120 120">
+    <path d="M12 54 Q60 20 108 54 Q60 102 12 54 Z" fill="#FF6B81" stroke="#D94B66" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M28 55 Q60 38 92 55 Q60 80 28 55 Z" fill="#7A2334"/>
+    <path d="M30 54 Q60 44 90 54 Q60 62 30 54 Z" fill="#FFFFFF"/>
+    <path d="M46 74 Q60 84 74 74" fill="none" stroke="#FF9FAF" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-ear" viewBox="0 0 120 120">
+    <path d="M44 94 C22 92 16 70 24 50 C34 26 58 12 80 22 C100 32 102 58 88 78 C80 90 66 96 54 88" fill="#FFD9B8" stroke="#E0A87A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M48 78 C38 72 36 58 42 46 C48 34 64 30 72 40 C80 50 74 64 64 70" fill="none" stroke="#D99A6C" stroke-width="5" stroke-linecap="round"/>
+    <path d="M54 58 Q60 52 64 60" fill="none" stroke="#B5713A" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="50" cy="90" r="5" fill="#FFC53D"/>
+  </symbol>
+  <symbol id="i-map" viewBox="0 0 120 120">
+    <path d="M12 32 L42 20 L78 34 L108 22 L108 90 L78 102 L42 88 L12 100 Z" fill="#E8F1FF" stroke="#3B6CFF" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M42 20 L42 88 M78 34 L78 102" stroke="#3B6CFF" stroke-width="4" opacity=".55"/>
+    <path d="M22 78 Q40 62 56 66 Q74 70 88 46" fill="none" stroke="#FF8A5B" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 7"/>
+    <path d="M90 14 C78 14 70 23 70 34 C70 50 90 66 90 66 C90 66 110 50 110 34 C110 23 102 14 90 14 Z" fill="#FF5F57"/>
+    <circle cx="90" cy="33" r="7" fill="#FFFFFF"/>
+  </symbol>
 </svg>
 
 <header class="topbar">
@@ -1881,7 +1917,7 @@ body.tm-open { overflow: hidden; }
       </button>
       <div class="stamp-chip" title="모은 도장">
         <span class="stamp-chip-ico" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#i-star"/></svg></span>
-        <span>도장</span><b class="mono" id="stampChip">0/13</b>
+        <span>도장</span><b class="mono" id="stampChip">0/15</b>
       </div>
     </div>
     <nav class="tabs" aria-label="학습 메뉴">
@@ -2034,7 +2070,8 @@ body.tm-open { overflow: hidden; }
       { id: 'h-d3', day: 3, title: '그림 단어 · 과일과 동물', sub: '사과·바나나·강아지·고양이', icon: 'i-apple', color: '#4CAF50', stampName: '과일·동물' },
       { id: 'h-d4', day: 4, title: '그림 단어 · 색깔과 숫자', sub: '빨강·파랑·노랑, 하나·셋·다섯', icon: 'i-star', color: '#F06292', stampName: '색깔·숫자' },
       { id: 'h-d5', day: 5, title: '사물 친구들', sub: '버스·해·별·책·시계·집', icon: 'i-bus', color: '#4A90E2', stampName: '사물' },
-      { id: 'h-d6', day: 6, title: '인사말 친구들', sub: 'Hello! Thank you! How are you?', icon: 'i-bubble', color: '#8E6CEF', stampName: '인사말' }
+      { id: 'h-d6', day: 6, title: '인사말 친구들', sub: 'Hello! Thank you! How are you?', icon: 'i-bubble', color: '#8E6CEF', stampName: '인사말' },
+      { id: 'h-d7', day: 7, title: '가족과 내 몸', sub: '눈·코·입·귀, 엄마에게 사랑해요!', icon: 'i-eye', color: '#14B8A6', stampName: '가족·몸' }
     ],
     bomin: [
       { id: 'b-d1', day: 1, title: '필수 단어', sub: '학교·친구·연필·책상·가족·날씨', icon: 'i-book', color: '#0E9F8E', stampName: '필수 단어' },
@@ -2042,7 +2079,8 @@ body.tm-open { overflow: hidden; }
       { id: 'b-d3', day: 3, title: '문장 완성', sub: 'I like ___. · It’s sunny.', icon: 'i-lines', color: '#3B82F6', stampName: '문장 완성' },
       { id: 'b-d4', day: 4, title: '생활 대화', sub: '질문에 알맞게 대답해요', icon: 'i-bubble', color: '#D9538F', stampName: '생활 대화' },
       { id: 'b-d5', day: 5, title: '동사와 형용사', sub: 'run · jump · swim, happy · hungry', icon: 'i-dice', color: '#16A34A', stampName: '동사·형용사' },
-      { id: 'b-d6', day: 6, title: '심화 문장 · 대화', sub: 'Where is the ___? · He likes soccer.', icon: 'i-medal', color: '#7C3AED', stampName: '심화 문장' }
+      { id: 'b-d6', day: 6, title: '심화 문장 · 대화', sub: 'Where is the ___? · He likes soccer.', icon: 'i-medal', color: '#7C3AED', stampName: '심화 문장' },
+      { id: 'b-d7', day: 7, title: '장소와 길찾기', sub: '도서관·병원·공원·은행, next to!', icon: 'i-map', color: '#0284C7', stampName: '길찾기' }
     ]
   };
 
@@ -2050,13 +2088,13 @@ body.tm-open { overflow: hidden; }
     harum: {
       name: '하름', role: '예비 초1 · 하름 코스', mascot: 'chick',
       heroTitle: '하름의 영어 첫걸음',
-      heroDesc: '알파벳, 첫소리, 그림 단어, 인사말까지 — 하루에 한 Day씩 신나게!',
+      heroDesc: '알파벳, 첫소리, 그림 단어, 가족·몸, 인사말까지 — 하루에 한 Day씩 신나게!',
       sectionNote: '한 Day에 6~8문제 · 골라서 풀어요'
     },
     bomin: {
       name: '보민', role: '예비 초3 · 보민 코스', mascot: 'owl',
       heroTitle: '보민의 문장 탐험대',
-      heroDesc: '초3 필수 단어부터 초4 심화 문장·대화까지 차근차근!',
+      heroDesc: '초3 필수 단어부터 길찾기·심화 문장·대화까지 차근차근!',
       sectionNote: '한 Day에 6~8문제 · 골라서 풀어요'
     }
   };
@@ -2112,6 +2150,14 @@ body.tm-open { overflow: hidden; }
   addQ('harum', { id: 'h-d6-4', day: 6, layout: 'phrase', phrase: 'Good morning!', prompt: '‘Good morning!’은 언제 하는 인사일까요?', choices: ['아침에 만났을 때', '밤에 잘 때', '배고플 때', '헤어질 때'], answer: 0, speak: 'Good morning!', explain: 'Good morning!은 아침에 만났을 때 하는 ‘좋은 아침이야!’라는 인사예요.' });
   addQ('harum', { id: 'h-d6-5', day: 6, layout: 'text', prompt: '친구가 선물을 줬어요. 뭐라고 말할까요?', choices: ['Thank you!', 'Goodbye!', 'Good night!', 'Hello?'], answer: 0, speak: 'Thank you!', explain: '선물을 받으면 Thank you!라고 고맙다고 말해요.' });
   addQ('harum', { id: 'h-d6-6', day: 6, layout: 'text', prompt: '아침에 친구를 만났어요. 뭐라고 인사할까요?', choices: ['Good morning!', 'Good night!', 'Thank you!', 'Goodbye!'], answer: 0, speak: 'Good morning!', explain: '아침에 만나면 Good morning!이라고 인사해요.' });
+
+  // Day 7 — 가족과 내 몸 (6)
+  addQ('harum', { id: 'h-d7-1', day: 7, layout: 'picture', pic: 'eye', prompt: '이 그림은 영어로 뭐라고 할까요?', choices: ['eye', 'ear', 'nose', 'mouth'], answer: 0, speak: 'eye', explain: '눈은 영어로 eye(아이)예요. 두 눈을 가리키며 “eye!” 하고 말해 봐요!' });
+  addQ('harum', { id: 'h-d7-2', day: 7, layout: 'picture', pic: 'nose', prompt: '그림을 보고 알맞은 영어 단어를 골라요.', choices: ['nose', 'eye', 'mouth', 'ear'], answer: 0, speak: 'nose', explain: '코는 영어로 nose(노즈)예요. 냄새를 맡는 코! nose!' });
+  addQ('harum', { id: 'h-d7-3', day: 7, layout: 'picture', pic: 'mouth', prompt: '이 그림은 영어로 뭐라고 할까요?', choices: ['mouth', 'nose', 'eye', 'ear'], answer: 0, speak: 'mouth', explain: '입은 영어로 mouth(마우스)예요. 맛있는 걸 먹는 입! mouth!' });
+  addQ('harum', { id: 'h-d7-4', day: 7, layout: 'picture', pic: 'ear', prompt: '그림을 보고 알맞은 영어 단어를 골라요.', choices: ['ear', 'eye', 'nose', 'mouth'], answer: 0, speak: 'ear', explain: '귀는 영어로 ear(이어)예요. 소리를 듣는 귀! ear!' });
+  addQ('harum', { id: 'h-d7-5', day: 7, layout: 'text', ko: '엄마', prompt: '‘엄마’를 영어로 뭐라고 할까요?', choices: ['mom', 'dad', 'sister', 'brother'], answer: 0, speak: 'mom', explain: '엄마는 영어로 mom(맘)이에요. 아빠는 dad(대드)라고 해요.' });
+  addQ('harum', { id: 'h-d7-6', day: 7, layout: 'phrase', phrase: 'I love you, Mom!', prompt: '‘I love you, Mom!’은 무슨 뜻일까요?', choices: ['엄마, 사랑해요!', '엄마, 안녕!', '엄마, 고마워요!', '엄마, 잘 자요!'], answer: 0, speak: 'I love you, Mom!', explain: 'I love you는 ‘사랑해요’라는 뜻이에요. 엄마에게 I love you, Mom!이라고 말해 봐요!' });
   addQ('harum', { id: 'h-d6-7', day: 6, layout: 'phrase', phrase: 'How are you?', prompt: '‘How are you?’는 무슨 뜻일까요?', choices: ['어떻게 지내?', '이름이 뭐야?', '몇 살이야?', '무슨 색이야?'], answer: 0, speak: 'How are you?', explain: 'How are you?는 ‘어떻게 지내?’라고 안부를 물어보는 말이에요.' });
   addQ('harum', { id: 'h-d6-8', day: 6, layout: 'text', prompt: '친구가 ‘How are you?’라고 물어요. 뭐라고 대답할까요?', choices: ["I'm fine, thank you.", "I'm seven.", "It's a cat.", "Good night."], answer: 0, speak: "I'm fine, thank you.", explain: "How are you?라고 물어보면 I'm fine, thank you.라고 대답해요. ‘잘 지내, 고마워!’라는 뜻이에요." });
 
@@ -2174,15 +2220,23 @@ body.tm-open { overflow: hidden; }
   addQ('bomin', { id: 'b-d6-7', day: 6, layout: 'dialogue', dialogue: [{ who: '민아', side: 'them', text: 'Do you like apples?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ['Yes, I do.', 'Yes, I can.', 'Yes, I am.', "It's an apple."], answer: 0, speak: 'Yes, I do.', explain: "Do you ~?로 물으면 Yes, I do. 또는 No, I don't.로 대답해요." });
   addQ('bomin', { id: 'b-d6-8', day: 6, layout: 'sentence', phrase: 'I ___ a book every day.', sub: '나는 매일 책을 읽어요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['read', 'reads', 'reading', 'am read'], answer: 0, speak: 'I read a book every day.', explain: 'I 다음에는 동사 원형 read를 써요. every day는 ‘매일’이라는 뜻이에요.' });
 
+  // Day 7 — 장소와 길찾기 (6)
+  addQ('bomin', { id: 'b-d7-1', day: 7, layout: 'text', ko: '도서관', prompt: '‘도서관’을 영어로 뭐라고 할까요?', choices: ['library', 'hospital', 'park', 'bank'], answer: 0, speak: 'library', explain: '도서관은 영어로 library(라이브러리)예요. 책이 가득한 곳! library!' });
+  addQ('bomin', { id: 'b-d7-2', day: 7, layout: 'text', ko: '병원', prompt: '‘병원’을 영어로 뭐라고 할까요?', choices: ['hospital', 'library', 'bank', 'museum'], answer: 0, speak: 'hospital', explain: '병원은 영어로 hospital(하스피털)이에요. 아플 때 가는 곳! hospital!' });
+  addQ('bomin', { id: 'b-d7-3', day: 7, layout: 'spell', word: 'P _ R K', meaning: '공원', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['A', 'E', 'O', 'U'], answer: 0, speak: 'park', explain: 'park는 P-A-R-K예요. 빈칸에는 A가 들어가요!' });
+  addQ('bomin', { id: 'b-d7-4', day: 7, layout: 'spell', word: 'B _ N K', meaning: '은행', prompt: '빈칸에 들어갈 알파벳을 골라요.', choices: ['A', 'E', 'I', 'O'], answer: 0, speak: 'bank', explain: 'bank는 B-A-N-K예요. 빈칸에는 A가 들어가요!' });
+  addQ('bomin', { id: 'b-d7-5', day: 7, layout: 'sentence', phrase: 'The library is ___ the school.', sub: '도서관은 학교 옆에 있어요.', prompt: '빈칸에 알맞은 말을 골라요.', choices: ['next to', 'under', 'on', 'in'], answer: 0, speak: 'The library is next to the school.', explain: '‘~ 옆에’는 next to라고 해요. 도서관이 학교 옆에 있으니 The library is next to the school!' });
+  addQ('bomin', { id: 'b-d7-6', day: 7, layout: 'dialogue', dialogue: [{ who: '친구', side: 'them', text: 'Where is the park?' }, { who: '나', side: 'me', text: '___' }], prompt: '대화가 자연스럽게 이어지도록 알맞은 말을 골라요.', choices: ["It's next to the bank.", "It's sunny.", 'Yes, I can.', "I'm eight years old."], answer: 0, speak: "It's next to the bank.", explain: "Where is ~?에는 It's + 위치로 대답해요. ‘은행 옆에 있어’는 It's next to the bank.예요." });
+
   // ---------- 레벨테스트 (테스트 전용, lt-*) ----------
   // 각 8문제: Lv.1 알파벳·첫소리 2 · Lv.2 기초 단어·인사말 2
   //            · Lv.3 초3 필수 단어·문장 2 · Lv.4 초3~4 심화 문장·대화 2
   var LEVEL_AREAS = { 1: '알파벳·첫소리', 2: '그림 단어·인사말', 3: '필수 단어·문장', 4: '심화 문장·대화' };
   var LEVEL_INFO = {
     1: { name: '새싹 탐험가', desc: '알파벳과 첫소리부터 시작하면 딱 좋아요!', owner: 'harum', days: [1, 2] },
-    2: { name: '단어 사냥꾼', desc: '그림 단어와 인사말을 신나게 익혀 볼까요?', owner: 'harum', days: [3, 4, 5, 6] },
+    2: { name: '단어 사냥꾼', desc: '그림 단어와 인사말을 신나게 익혀 볼까요?', owner: 'harum', days: [3, 4, 5, 6, 7] },
     3: { name: '문장 마스터', desc: '초3 필수 단어와 문장을 본격적으로 시작해요!', owner: 'bomin', days: [1, 2, 3, 4] },
-    4: { name: '영어 챔피언', desc: '심화 문장과 의문문 대화에 도전해요!', owner: 'bomin', days: [5, 6] }
+    4: { name: '영어 챔피언', desc: '심화 문장과 의문문 대화에 도전해요!', owner: 'bomin', days: [5, 6, 7] }
   };
   var LEVEL_TESTS = {
     harum: [
@@ -2393,7 +2447,19 @@ body.tm-open { overflow: hidden; }
     "Yes, I do.": "./audio/s64.mp3",
     "I read a book every day.": "./audio/s65.mp3",
     "D, d": "./audio/s66.mp3",
-    "P, p": "./audio/s67.mp3"
+    "P, p": "./audio/s67.mp3",
+    "eye": "./audio/s68.mp3",
+    "nose": "./audio/s69.mp3",
+    "mouth": "./audio/s70.mp3",
+    "ear": "./audio/s71.mp3",
+    "mom": "./audio/s72.mp3",
+    "I love you, Mom!": "./audio/s73.mp3",
+    "library": "./audio/s74.mp3",
+    "hospital": "./audio/s75.mp3",
+    "park": "./audio/s76.mp3",
+    "bank": "./audio/s77.mp3",
+    "The library is next to the school.": "./audio/s78.mp3",
+    "It's next to the bank.": "./audio/s79.mp3"
   };
 
   var speakAudio = null;
@@ -3656,11 +3722,11 @@ body.tm-open { overflow: hidden; }
         '<span class="slot-sub">' + (on ? formatShortDate(date) + ' 받음' : '아직 없어요') + '</span>' +
       '</div>';
     }).join('');
-    return '<section class="book ' + (sets.length === 6 ? 'book--6' : 'book--4') + ' quiz--' + owner + '">' +
+    return '<section class="book book--' + sets.length + ' quiz--' + owner + '">' +
       '<div class="book-head">' +
         '<span class="book-avatar">' + svgIcon(owner === 'harum' ? 'chick' : 'owl') + '</span>' +
         '<div class="book-title"><h3>' + nameOf(owner) + '의 도장판</h3>' +
-          '<p>' + (owner === 'harum' ? '알파벳부터 인사말까지, ' : '단어부터 심화 문장까지, ') + sets.length + '개 도장을 모아 봐요!</p></div>' +
+          '<p>' + (owner === 'harum' ? '알파벳부터 가족·몸까지, ' : '필수 단어부터 길찾기까지, ') + sets.length + '개 도장을 모아 봐요!</p></div>' +
         '<span class="book-count mono">' + earned + '/' + sets.length + '</span>' +
       '</div>' +
       '<div class="slots">' + slots + '</div>' +
