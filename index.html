@@ -4293,12 +4293,13 @@ body.tm-open { overflow: hidden; }
     var lv = levelOf(p), tr = TRACKS[lv], theme = themeOf(p);
     var active = state.activeId === p.id;
     var age = AGE_BANDS[p.age] ? AGE_BANDS[p.age].label : '';
+    var ageLine = (age && tr.age.indexOf(age) === -1) ? (age + ' · ' + tr.age) : tr.age;
     return '<button type="button" class="profile-card quiz--' + theme + (active ? ' is-active' : '') + '" data-action="pick-profile" data-id="' + esc(p.id) + '">' +
       (active ? '<span class="profile-card-now">공부 중</span>' : '') +
       '<span class="profile-card-avatar">' + svgRef(avatarSym(p)) + '</span>' +
       '<span class="profile-card-name">' + esc(p.name) + '</span>' +
       '<span class="lv-badge ' + theme + '"><b>Lv.' + lv + '</b><span>' + esc(tr.short) + '</span></span>' +
-      '<span class="profile-card-meta">' + esc(age) + ' · ' + esc(tr.age) + '</span>' +
+      '<span class="profile-card-meta">' + esc(ageLine) + '</span>' +
       '<span class="profile-card-meta">완료 Day <b>' + countStamps(p) + '</b>개 · 별 <b>' + starCount(p) + '</b>개</span>' +
       '<span class="profile-card-meta">오답 ' + countWrong(p) + '개</span>' +
     '</button>';
